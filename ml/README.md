@@ -8,4 +8,4 @@
   | --- | --- | --- |
   | train | s01, s02, s04, s06 | s01–s02 góc bàn, s04 góc cửa sổ, s06 góc cửa sổ ánh sáng yếu |
   | val | s03 | chọn `best.pt` khi train (25/11: cắt bước chọn `conf`, T, K_min, p trên val) |
-  | test | s05, s07, s08 | góc cửa sổ; s07, s08 chụp ngày khác (29/11), s08 là phiên khó. Chỉ chạy `model.val(split="test")` một lần cuối |
+  | test | s05, s07, s08 | s05, s07 góc cửa sổ; s08 phòng khác, phiên khó; s07, s08 chụp ngày khác (29/11). Chỉ chạy `model.val(split="test")` một lần cuối |
