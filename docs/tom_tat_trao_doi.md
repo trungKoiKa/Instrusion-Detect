@@ -51,6 +51,7 @@ Các câu hỏi đã hỏi, câu trả lời đã thống nhất và lý do. Đ�
 | (25/11) **Cắt ảnh bằng chứng khi cảnh báo và log ghi vòng** (đề xuất mục 5) | Không ảnh hưởng 7 kịch bản và số liệu chương 3. Ghi thành hạn chế: chưa lưu ảnh lúc báo động, log chưa giới hạn dung lượng |
 | (25/11) **Cắt `tools/calibrate_zones.py`**: chỉnh khu bằng cách xem stream (`http://<ip-pi>:8080`, có vẽ vạch khu) rồi sửa `config/zones.yaml`; thay cho cách ghi ở dòng 17/11. **Bỏ `tools/latency_led.py`** | Stream đã vẽ vạch khu nên thấy ngay chỗ lệch. Độ trễ đã đo bằng video (dòng 24/11) |
 | (25/11) **Cắt việc lưu lại log Serial K5 đầy đủ**. **Giữ `deploy/safecam.service`** (Thăng làm) | K5 đã đạt ngày 23/11, có log phía Pi; lần thử chỉ lưu Serial tới `Mat WiFi`, ghi là giới hạn. Pi cắm điện phải tự chạy thì mới demo và chạy thật được |
+| (29/11) **Giữ s07, chụp thêm s08 vào test; chia tập thành 4/1/3** (test = s05, s07, s08). s07 chụp 29/11 19:11 ở góc cửa sổ, 220 ảnh. s08 là phiên khó: cố định camera, 20 giây đầu không người, mỗi 20 giây một điều kiện (xa, mép, nấp sau bàn, cúi/ngồi xổm, hai người che nhau) | Soát s07 thấy camera bị xê dịch giữa phiên (khoảng ảnh 40, 90, 130, 210), không có đoạn không người, phần lớn là người đứng giữa khung như s05. Vẫn giữ vì nhãn vẫn đúng, nhưng s07 không đủ để chứng minh điều kiện khó. s08 vào test, không vào train, vì `ft_seed2` đã train xong. Giới hạn: s07 có đoạn camera xê dịch, không giống lúc chạy thật |
 
 ## Giải thích đã đưa ra (để không phải hỏi lại)
 
@@ -64,7 +65,7 @@ Các câu hỏi đã hỏi, câu trả lời đã thống nhất và lý do. Đ�
 
 Cập nhật 25/11. Đã xong: mọi module Pi kể cả `stream` (83 test), lưu trạng thái quan sát vào `state.json`, Mosquitto có tài khoản và ACL (PR #36, #38), firmware MQTT (PR #37), lõi đầu-cuối chạy trên phần cứng thật với mô hình gốc. Còn trống: `deploy/safecam.service` (Thăng). Đã cắt: `tools/calibrate_zones.py`, `tools/latency_led.py`, chọn tham số trên val, ảnh bằng chứng, log ghi vòng (dòng 25/11).
 
-- **Việc chính (Trung Anh): so sánh mô hình gốc và fine-tune trên tập test.** Chụp s07 (phiên khó, góc cửa sổ, ngày khác) → gán nhãn → `build_dataset.py` → `model.val(split="test")` một lần cho gốc và fine-tune → ảnh so sánh → xuất NCNN, đo FPS trên Pi → ghi `docs/do_dac/`. Dự phòng: hết 27/11 chưa có s07 thì test chỉ trên s05, ghi giới hạn "tập test một phiên, cùng ngày".
+- **Việc chính (Trung Anh): so sánh mô hình gốc và fine-tune trên tập test.** Đã chụp s07 (29/11); chụp s08 (phiên khó) → gán nhãn s07, s08 → `build_dataset.py` → `model.val(split="test")` một lần cho gốc và fine-tune → ảnh so sánh → xuất NCNN, đo FPS trên Pi → ghi `docs/do_dac/`. Dự phòng: hết 27/11 chưa có s07 thì test chỉ trên s05, ghi giới hạn "tập test một phiên, cùng ngày".
 
 - (23/11) Đã thử xong 7 kịch bản sự cố trên Pi, 8/8 lần đạt, kể cả K7 phần cảnh báo quan sát. (24/11) Đã chạy nền 6,4 giờ, 0 báo động giả. (24/11) Đã đo độ trễ 8 lượt: trung bình 1,31 s, 7/8 dưới 2 s (`docs/do_dac/do_tre.md`). Còn bổ sung khoảng cách người tới camera lúc đo.
 - (23/11) Một lần báo động khi người đã rời khu (có thể đứng sát vạch khu 1/2 hoặc nhận nhầm vật). Nếu lặp lại: mọi người ra khỏi khung, xem còn `alarm` không, chụp ảnh khu 2.

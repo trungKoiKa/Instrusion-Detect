@@ -6,7 +6,7 @@ Kết quả:
     data/dataset/data.yaml
     data/dataset.zip            (tải file này lên Google Drive)
 
-Chia theo phiên (đã khóa 17/11), không chia theo ảnh.
+Chia theo phiên (đã khóa 17/11, thêm s08 vào test 29/11), không chia theo ảnh.
 Chạy từ thư mục gốc dự án:
     python tools/build_dataset.py
 """
@@ -25,7 +25,7 @@ OUT = ROOT / "data" / "dataset"
 SPLITS = {
     "train": ["s01", "s02", "s04", "s06"],
     "val": ["s03"],
-    "test": ["s05", "s07"],
+    "test": ["s05", "s07", "s08"],
 }
 
 
