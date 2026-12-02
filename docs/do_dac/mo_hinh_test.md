@@ -58,12 +58,24 @@ Fine-tune ghi trung bình ± độ lệch chuẩn của 3 seed (`np.std`, như l
 | s08 | ≥ 2 người | 71 | 12 | 25 |
 | s08 | nhỏ/xa | 7 | 4 | 7 |
 
-Có 39 ảnh `ft_seed2` sót người mà mô hình gốc thấy, và 15 ảnh ngược lại. Ảnh so sánh (nhãn, gốc, fine-tune): `runs/test/so_sanh/` trên Drive, có mặt người nên không lên git.
+Có 39 ảnh `ft_seed2` sót người mà mô hình gốc thấy, và 15 ảnh ngược lại.
+
+## Ảnh so sánh
+
+15 ảnh (12 ảnh `ft_seed2` sót nhiều nhất, 3 ảnh mô hình gốc sót), mỗi ảnh ghép nhãn | gốc | fine-tune, `conf` 0,25. Lưu ở `runs/test/so_sanh/` trên Drive và `data/so_sanh/`, có mặt người nên không lên git; đưa vào quyển phải làm mờ mặt.
+
+- **Gộp nhiều người vào một khung** (s07_0112, s08_0133, s08_0177, s08_0179): fine-tune vẽ một khung lớn bao 2–3 người đứng gần nhau, hoặc bao cả người ở xa lẫn người đi ngang sát camera; mô hình gốc vẽ từng người riêng.
+- **Bỏ sót người bị cắt ở mép phải** (s07_0003, 0010, 0035, 0036, 0082, 0110, 0112): người thứ hai ngồi sau bàn ở mép phải, mô hình gốc thấy, fine-tune không vẽ khung.
+- **Khung rộng hơn người** (s07_0035, 0036): khung fine-tune lấn sang nền bên trái, làm giảm mAP50-95.
+- **Báo nhầm ở ghế sofa** (s07_0003, 0010): fine-tune vẽ một khung ở góc dưới bên trái, chỗ không có người.
+- **Chỗ fine-tune tốt hơn** (s05_0088, s05_0201): người đứng nghiêng và người ngồi xếp bằng; mô hình gốc chỉ khoanh nửa trên (IoU dưới 0,5 nên tính là sót), fine-tune khoanh đủ cả người như nhãn. Ở s07_0098 fine-tune được tính là tìm thấy nhờ một khung lớn bao hai người, không phải tách đúng từng người.
+
+Các kiểu lỗi này khớp với tập train: gần như mỗi ảnh một người, khung cao khoảng 85% ảnh. Mô hình học thói quen "một khung to cho cả ảnh".
 
 ## Kết luận
 
 - **PCN2 không đạt ở vòng 1.** Cảnh bình thường không giảm (s05: mAP50-95 0,793 so với 0,784), nhưng ở điều kiện khó recall giảm: s07 từ 0,940 xuống 0,779, s08 từ 0,895 xuống 0,776. Cả 3 seed đều thấp hơn gốc.
-- **Chỗ thua nằm ở ảnh nhiều người.** Với ảnh một người, fine-tune sót bằng hoặc ít hơn gốc, kể cả ở phòng lạ s08 (23 so với 25). Với ảnh từ 2 người, fine-tune sót gấp khoảng 2,3 lần (60 so với 26), nhất là người thứ hai nhỏ hoặc ngồi sau bàn.
+- **Chỗ thua nằm ở ảnh nhiều người.** Với ảnh một người, fine-tune sót bằng hoặc ít hơn gốc, kể cả ở phòng lạ s08 (23 so với 25). Với ảnh từ 2 người, fine-tune sót gấp khoảng 2,3 lần (60 so với 26): nó gộp nhiều người vào một khung và bỏ sót người thứ hai bị cắt ở mép.
 - **Nguyên nhân hợp lý nhất:** tập train gần như mỗi ảnh một người to (839 khung / 864 ảnh), một phòng, nên mô hình học thuộc kiểu cảnh này. Val (s03) cùng kiểu nên không phát hiện được: trên val fine-tune hơn gốc (0,870 so với 0,831), trên test thì kém.
 - **Cả hai mô hình cùng yếu** với người nấp sau mép tường, đứng trong khung cửa tối ở s08 (sót khoảng 10% ảnh một người).
 - **Pi giữ mô hình gốc.**
