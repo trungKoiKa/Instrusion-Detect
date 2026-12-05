@@ -11,10 +11,18 @@
   | val | s03 (chọn `best.pt`) |
   | test | s05, s07, s08 |
 
-- **Vòng 2** (02/12, đang làm):
+- **Vòng 2** (02/12, xong 03/12; `v2b_seed0` thua gốc trên WiseNET):
 
   | Tập | Dữ liệu | Ghi chú |
   | --- | --- | --- |
   | train | s01, s02, s03, s05, s06 + khoảng 800 ảnh COCO 2017 | bỏ s04; COCO: 2–6 người, cảnh trong nhà, chỉ nhãn `person` |
   | val | s07, s08 | chọn `best.pt` và chọn giữa v2a, v2b theo luật viết trước |
   | test | khoảng 500 khung WiseNET | dự phòng Roboflow CCTV Indoor; chỉ chạy `model.val(split="test")` một lần cuối |
+
+- **Vòng 3** (03/12; luật chọn ở dòng 03/12 trong `docs/tom_tat_trao_doi.md`):
+
+  | Tập | Dữ liệu | Ghi chú |
+  | --- | --- | --- |
+  | train | s01, s02, s03, s05, s06, s07, s08 + 800 ảnh COCO cũ | bỏ s04 |
+  | val | s09 (220 ảnh, chụp bằng phím ở góc cửa sổ) | chọn seed; cổng: recall v3 không thấp hơn gốc |
+  | test | s10 (220 ảnh, gán tay hoàn toàn) | chỉ chạy một lần cho gốc, `v2b_seed0`, v3 |
