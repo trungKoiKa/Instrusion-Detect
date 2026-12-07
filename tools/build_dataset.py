@@ -6,8 +6,8 @@ Kết quả:
     data/dataset/data.yaml
     data/dataset.zip            (tải file này lên Google Drive)
 
-Chia theo phiên, không chia theo ảnh. Vòng 4 (06/12): bỏ s04; train thêm s11–s14;
-val s09, s10; test s15. COCO thêm vào train trên Colab, không qua script này.
+Chia theo phiên, không chia theo ảnh. Vòng 5 (07/12): bỏ s04; train thêm s11–s15;
+val s09, s10; test s16. COCO thêm vào train trên Colab, không qua script này.
 Chạy từ thư mục gốc dự án:
     python tools/build_dataset.py
 """
@@ -24,9 +24,9 @@ OUT = ROOT / "data" / "dataset"
 
 # Chia tập theo phiên, khớp bảng trong ml/README.md
 SPLITS = {
-    "train": ["s01", "s02", "s03", "s05", "s06", "s07", "s08", "s11", "s12", "s13", "s14"],
+    "train": ["s01", "s02", "s03", "s05", "s06", "s07", "s08", "s11", "s12", "s13", "s14", "s15"],
     "val": ["s09", "s10"],
-    "test": ["s15"],
+    "test": ["s16"],
 }
 
 
