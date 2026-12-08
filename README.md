@@ -84,7 +84,7 @@ flowchart LR
 
 ## Kết quả đo
 
-Tất cả đo trên phần cứng thật với **mô hình gốc** YOLO11n NCNN 320 px. Chi tiết, cách đo và giới hạn ở các file trong cột Nguồn.
+Đo trên phần cứng thật. Các phép đo dài (tốc độ 45 phút, độ trễ, chạy nền, 7 kịch bản sự cố, dịch vụ) làm với **mô hình gốc** YOLO11n NCNN 320 px; PCN6, PCN7 và lần chạy thử cuối làm với mô hình tinh chỉnh `v5_seed0` đang chạy trên Pi. Chi tiết, cách đo và giới hạn ở các file trong cột Nguồn; tổng hợp theo chỉ tiêu ở Bảng 3.16 của quyển.
 
 | Nội dung | Kết quả | Nguồn |
 | --- | --- | --- |
@@ -94,9 +94,12 @@ Tất cả đo trên phần cứng thật với **mô hình gốc** YOLO11n NCNN
 | Báo động giả khi chạy liên tục | 0 lần trong 6,4 giờ | [docs/do_dac/chay_nen.md](docs/do_dac/chay_nen.md) |
 | 7 kịch bản sự cố (K1, K4, K5, K7, K10, K12, K13) | 8/8 lần thử đạt | [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md) |
 | Tự khôi phục (systemd) | Chết: 14,2 s; treo (watchdog): 28,9 s; khởi động nguội: 65–90 s | [docs/do_dac/dich_vu.md](docs/do_dac/dich_vu.md) |
-| Fine-tune (trên tập val) | mAP50-95 0,831 → 0,870 ± 0,006 (3 seed) | [docs/tom_tat_trao_doi.md](docs/tom_tat_trao_doi.md) |
+| Chạy khi không có Internet (PCN6) | Rút dây WAN: vẫn báo động, còi kêu, ACK được; ESP32 không mất tín hiệu Pi | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
+| Phân quyền broker (PCN7) | Không tài khoản bị từ chối; ESP32 không ghi được `state`, Pi không ghi được `ack` | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
+| Fine-tune vòng 1–4 (tập test) | Không vượt mô hình gốc | [docs/do_dac/mo_hinh_test.md](docs/do_dac/mo_hinh_test.md), [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
+| Fine-tune vòng 5 (test s16, 261 người) | Recall 0,862 so với 0,828 của gốc, mAP50 0,907 so với 0,891 (trung bình 2 seed); mAP50-95 0,544 so với 0,659. Ở conf 0,25: gốc sót 18, `v5_seed0` sót 21 người | [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
 
-Kết quả so sánh mô hình gốc và fine-tune trên **tập test** đang được làm; kết luận về fine-tune sẽ lấy từ tập test, không lấy từ val.
+Kết luận về fine-tune (chỉ tiêu PCN2): **đạt có điều kiện**. Luật viết trước khi train lấy trung bình 3 seed và theo luật đó vòng 5 không đạt; nhóm đổi sang trung bình 2 seed sau khi xem tập test. Pi dùng `v5_seed0` từ 08/12 sau khi chạy thử; tốc độ trong dịch vụ khoảng 6,8–8,3 FPS.
 
 ## Phần cứng
 
@@ -228,12 +231,14 @@ Tham số đang dùng là giá trị tạm, chọn theo kinh nghiệm: `conf` 0,
 
 ## Dữ liệu và huấn luyện
 
-1. **Chụp ảnh tại hiện trường** bằng `tools/capture_frames.py`: mở camera qua `safecam.camera` nên đúng cấu hình lúc chạy thật, tự chụp 2 ảnh/giây, mỗi phiên 110 giây.
-2. **Gán nhãn trên CVAT**, một lớp `person`, xuất định dạng YOLO.
-3. **Gộp dataset** bằng `tools/build_dataset.py`: chia tập `train`, `val`, `test` **theo phiên chụp** (không chia ngẫu nhiên theo ảnh, để tránh ảnh gần giống nhau rơi vào cả train và test).
-4. **Fine-tune trên Google Colab** từ `yolo11n.pt` ở 320 px, augmentation mặc định, 3 seed; xuất NCNN và đo lại trên Pi.
+1. **Chụp ảnh tại hiện trường** bằng `tools/capture_frames.py`: mở camera qua `safecam.camera` nên đúng cấu hình lúc chạy thật. Phiên s01–s08 tự chụp 2 ảnh/giây trong 110 giây; từ s09 chụp bằng phím (`--manual`, tối đa 220 ảnh/phiên). Tổng 16 phiên, 3.500 ảnh dùng được.
+2. **Gán nhãn trên CVAT**, một lớp `person`, xuất định dạng YOLO. Khung nháp do mô hình YOLO vẽ sẵn rồi sửa tay từng ảnh (riêng s10 gán tay hoàn toàn).
+3. **Gộp dataset** bằng `tools/build_dataset.py`: chia tập `train`, `val`, `test` **theo phiên chụp** (không chia ngẫu nhiên theo ảnh, để tránh ảnh gần giống nhau rơi vào cả train và test). Từ vòng 2 trộn thêm ảnh COCO 2017 (2–6 người, trong nhà) vào train để mô hình không quên cách tách từng người; COCO không bao giờ vào val, test.
+4. **Fine-tune** từ `yolo11n.pt` ở 320 px, 1 lớp, augmentation mặc định, 3 seed; từ vòng 2 khóa xương sống (`freeze=10`). Vòng 1–4 train trên Google Colab, vòng 5 trên máy thuê có GPU. Chọn mô hình trên val theo luật viết trước, chạy test một lần; xuất NCNN và chạy thử trên Pi.
 
-Bảng chia tập và hướng dẫn: [ml/README.md](ml/README.md). Ảnh có người thật nên không đưa lên git; chỉ chụp người đã ký giấy đồng ý.
+Năm vòng fine-tune, cách chia tập từng vòng và luật chọn: [ml/README.md](ml/README.md), [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md).
+
+Ảnh có người thật nên không đưa lên git và không đưa vào quyển; chỉ chụp người đã ký giấy đồng ý.
 
 ## Kiểm thử
 
@@ -252,10 +257,12 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 
 - Mỗi dải dọc ứng với một hướng nhìn từ camera, không phải một ô cố định trên sàn.
 - Tham số `conf`, T, K_min, p chọn theo kinh nghiệm, chưa tối ưu trên tập val.
+- Fine-tune chỉ đạt PCN2 có điều kiện: mỗi vòng một phiên test khoảng 220 ảnh, luật chọn đổi sau khi xem test, kết quả chưa ổn định giữa các seed, khung kém khít hơn mô hình gốc.
+- Độ trễ, chạy nền và 7 kịch bản sự cố đo với mô hình gốc khi còn chạy tay; chưa đo lại với `v5_seed0` và dịch vụ systemd. Các phép thử dịch vụ mỗi phép một lần, chưa thử rút điện Pi.
 - Mỗi kịch bản sự cố thử một lần; độ trễ đo 8 lượt; chạy nền một buổi 6,4 giờ. Chưa có thống kê nhiều lần.
 - Không xử lý thiếu sáng và bóng tối.
 - Chưa lưu ảnh bằng chứng khi cảnh báo; log chưa giới hạn dung lượng.
-- Luồng hình không có mật khẩu, chỉ dùng trong mạng nội bộ.
+- Luồng hình không có mật khẩu và MQTT chưa mã hóa TLS, chỉ dùng trong mạng nội bộ có mật khẩu WiFi.
 - Pi không có RTC: khởi động khi chưa có Internet thì giờ trong log có thể sai.
 
 ## Tài liệu
@@ -266,8 +273,8 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 | [docs/tom_tat_trao_doi.md](docs/tom_tat_trao_doi.md) | Các quyết định đã chốt và lý do |
 | [docs/mqtt.md](docs/mqtt.md) | Bản tin MQTT, bảng đèn còi, chức năng nút |
 | [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md) | 7 kịch bản sự cố và kết quả thử |
-| [docs/do_dac/](docs/do_dac/) | Số đo: độ trễ, chạy nền, FPS khi bật stream, dịch vụ |
-| [docs/bao_cao/](docs/bao_cao/) | Bản nháp quyển báo cáo (Markdown, hình, Word) |
+| [docs/do_dac/](docs/do_dac/) | Số đo: độ trễ, chạy nền, FPS khi bật stream, dịch vụ, mạng nội bộ và phân quyền broker, mô hình trên tập test (vòng 1–5) |
+| [docs/bao_cao/](docs/bao_cao/) | Quyển báo cáo: từng chương bằng Markdown và Word, cả quyển ghép sẵn ở `word/quyen_bao_cao.docx` và `quyen_bao_cao.pdf` |
 
 ## Nhóm thực hiện
 
