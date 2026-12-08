@@ -178,7 +178,7 @@ Bảng 3.9: Kết quả vòng 5 theo từng seed
 | Seed 1 | 0,764 | 0,639 | 0,854 | 0,850 | 0,899 | 0,563 |
 | Seed 2 | 0,772 | 0,631 | 0,639 | 0,801 | 0,693 | 0,408 |
 
-**Vòng 1.** Ở cảnh bình thường, mô hình tinh chỉnh không kém đi (phiên s05: mAP50-95 0,793 so với 0,784), nhưng recall giảm ở hai phiên khó: s07 từ 0,940 xuống 0,779, s08 từ 0,895 xuống 0,776. Trên ảnh so sánh, mô hình tinh chỉnh gộp nhiều người đứng gần nhau vào một khung, bỏ sót người bị cắt ở mép khung và vẽ khung rộng hơn người. Nguyên nhân hợp lý nhất là tập train gần như mỗi ảnh một người to (839 khung người trên 864 ảnh), nên mô hình học thói quen vẽ một khung to cho cả ảnh.
+**Vòng 1.** Ở cảnh bình thường, mô hình tinh chỉnh không kém đi (phiên s05: mAP50-95 0,793 so với 0,784), nhưng recall giảm ở hai phiên khó: s07 từ 0,940 xuống 0,779, s08 từ 0,895 xuống 0,776. Khi xem kết quả trên từng ảnh test, mô hình tinh chỉnh gộp nhiều người đứng gần nhau vào một khung, bỏ sót người bị cắt ở mép khung và vẽ khung rộng hơn người. Nguyên nhân hợp lý nhất là tập train gần như mỗi ảnh một người to (839 khung người trên 864 ảnh), nên mô hình học thói quen vẽ một khung to cho cả ảnh.
 
 **Vòng 2.** Trộn COCO sửa được lỗi này: trên WiseNET, mAP50 tăng từ 0,014 của mô hình vòng 1 lên 0,573, nhưng vẫn thấp hơn mô hình gốc (0,619). WiseNET là cảnh khác hẳn dữ liệu tự chụp: camera nhìn từ trên xuống, một nửa số người cao dưới 20% ảnh.
 

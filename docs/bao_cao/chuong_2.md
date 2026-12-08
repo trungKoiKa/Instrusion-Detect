@@ -210,7 +210,7 @@ Công cụ có hai chế độ chụp. Chế độ tự động chụp 2 ảnh m
 
 Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau bàn ghế, cúi hoặc ngồi xổm; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng (bật tắt bớt đèn, mở đóng rèm, không làm tối) và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được nêu ở mục 3.3.3. Nhóm chụp tổng cộng 16 phiên (s01–s16), phần lớn ở góc cửa sổ là chỗ đặt camera khi chạy thật; danh sách phiên ở Bảng 3.5.
 
-Ảnh đầu tiên của mỗi phiên chụp tự động bị đen do camera vừa mở chưa kịp chỉnh phơi sáng, nên bị bỏ; các phiên này còn 219 ảnh. Người xuất hiện trong ảnh đều là thành viên nhóm hoặc người có giấy đồng ý, và khuôn mặt được làm mờ khi đưa ảnh vào quyển báo cáo.
+Ảnh đầu tiên của mỗi phiên chụp tự động bị đen do camera vừa mở chưa kịp chỉnh phơi sáng, nên bị bỏ; các phiên này còn 219 ảnh. Người xuất hiện trong ảnh đều là thành viên nhóm hoặc người có giấy đồng ý; quyển báo cáo không đưa ảnh có người.
 
 Ngoài ảnh tự chụp, nhóm dùng hai nguồn dữ liệu công khai (Bảng 2.6). Ảnh tự chụp phần lớn có một, hai người to trong một căn phòng. Nếu chỉ học dữ liệu này, mô hình dễ quên cách tách từng người trong ảnh nhiều người mà nó đã học từ COCO. Trộn lại một phần ảnh COCO vào tập train (phát lại dữ liệu cũ) giúp mô hình giữ kiến thức đó. Vì COCO là dữ liệu mô hình gốc đã học, COCO chỉ được đưa vào train, không dùng làm val hay test.
 
