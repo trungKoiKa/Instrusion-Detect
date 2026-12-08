@@ -212,7 +212,9 @@ Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `ma
 
 ![Hình 3.5: Các bản tin MQTT trong cùng lần thử với Hình 3.1, xem bằng mosquitto_sub với tài khoản safecam_dev](hinh/h3_log_mqtt.png)
 
-[cần bổ sung: ảnh bo ESP32 đã hàn và lắp; ảnh ba trạng thái đèn: xanh, đỏ nháy, vàng nháy]
+Hình 3.6 là trạm cảnh báo sau khi hàn linh kiện: module ESP32-WROOM-32, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm, jack nguồn DC, nút RESET, FLASH và đầu cắm nạp chương trình. Trong ảnh, đèn xanh lá đang sáng, tức hệ thống ở trạng thái bình thường. Đoạn dây đỏ trên bo nối lại đường mạch từ điện trở kéo lên R8 tới nút SW2 (GPIO35) bị đứt sau khi chế tạo.
+
+![Hình 3.6: Trạm cảnh báo ESP32 sau khi hàn linh kiện](hinh/h3_bo_esp32.jpg)
 
 **Thử phân quyền broker.** Ngày 08/12/2026, nhóm kiểm tra phân quyền bằng chính tài khoản cần kiểm. Kết nối không có tài khoản bị broker từ chối. Tài khoản `safecam_esp32` đăng nhập được nhưng không gửi được bản tin lên `safecam/cam01/state`, topic chỉ Pi được ghi: broker trả mã 135 (Not authorized) và bản tin không tới thiết bị nào. Cùng tài khoản đó gửi lên `safecam/alarm01/test`, thuộc nhánh ESP32 được ghi, thì thành công, chứng tỏ bản tin trước bị chặn do phân quyền chứ không do sai mật khẩu. Thử tương tự với tài khoản `safecam_pi`: gửi ACK giả lên `safecam/alarm01/ack` bị chặn (mã 135), gửi lên `safecam/cam01/test` thì thành công.
 
