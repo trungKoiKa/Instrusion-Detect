@@ -135,7 +135,7 @@ Chân đèn, nút, còi của bo ESP32: [hardware/sododaunoi_d.md](hardware/sodo
 
 - Raspberry Pi 4 chạy Raspberry Pi OS, Python 3, thẻ nhớ từ 32 GB.
 - Laptop có Python 3 (chạy test, chụp dữ liệu) và [PlatformIO](https://platformio.org/) (nạp ESP32).
-- Mô hình `yolo11n_ncnn_model/` ở gốc repo trên Pi (xuất từ `yolo11n.pt` bằng Ultralytics, `format="ncnn"`, `imgsz=320`).
+- Mô hình `v5_seed0_ncnn_model/` ở gốc repo trên Pi (xuất từ `best.pt` của `v5_seed0`, fine-tune vòng 5, bằng Ultralytics, `format="ncnn"`, `imgsz=320`). Mô hình gốc `yolo11n_ncnn_model/` (xuất từ `yolo11n.pt`) giữ lại để quay về nếu cần: đổi `model:` trong `config/detection.yaml`. Thư mục mô hình không lên git.
 
 ### 1. Lấy mã nguồn
 

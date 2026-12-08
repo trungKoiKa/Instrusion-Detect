@@ -1,4 +1,4 @@
-model: yolo11n_ncnn_model   # thư mục mô hình NCNN
+model: v5_seed0_ncnn_model  # thư mục mô hình NCNN (fine-tune vòng 5; gốc: yolo11n_ncnn_model)
 imgsz: 320                  # cỡ ảnh đưa vào YOLO
 conf: 0.25                  # ngưỡng tin cậy tạm thời
 
