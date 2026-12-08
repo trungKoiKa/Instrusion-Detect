@@ -24,7 +24,7 @@
 | AGPL | GNU Affero General Public License | Giấy phép công cộng GNU Affero |
 | AI | Artificial Intelligence | Trí tuệ nhân tạo |
 | AP | Average Precision | Độ chính xác trung bình của một lớp |
-| BOM | Bill of Materials | Bảng linh kiện |
+| ASCII | American Standard Code for Information Interchange | Bảng mã ký tự ASCII |
 | CN | – | Yêu cầu chức năng (mã yêu cầu trong Bảng 2.1) |
 | CNN | Convolutional Neural Network | Mạng nơ-ron tích chập |
 | CoAP | Constrained Application Protocol | Giao thức ứng dụng cho thiết bị hạn chế tài nguyên |
@@ -48,6 +48,7 @@
 | HOG | Histogram of Oriented Gradients | Biểu đồ hướng gradient |
 | HTTP | HyperText Transfer Protocol | Giao thức truyền siêu văn bản |
 | I2C | Inter-Integrated Circuit | Giao tiếp nối tiếp hai dây I2C |
+| IC | Integrated Circuit | Vi mạch tích hợp |
 | IoT | Internet of Things | Internet vạn vật |
 | IoU | Intersection over Union | Tỷ lệ giao trên hợp |
 | IP | Internet Protocol | Giao thức Internet |
@@ -56,10 +57,12 @@
 | LED | Light-Emitting Diode | Đi-ốt phát quang |
 | LWT | Last Will and Testament | Di chúc (bản tin báo thiết bị mất kết nối) |
 | mAP | Mean Average Precision | Trung bình AP của các lớp |
+| MJPEG | Motion JPEG | Luồng hình gồm các ảnh JPEG gửi liên tiếp |
 | MJPG | Motion JPEG | Định dạng video nén từng khung hình theo JPEG |
 | MLP | Multilayer Perceptron | Mạng nơ-ron nhiều lớp |
 | MQTT | Message Queuing Telemetry Transport | Giao thức truyền bản tin MQTT |
 | NMS | Non-Maximum Suppression | Triệt tiêu không cực đại |
+| NPN | Negative–Positive–Negative | Loại transistor lưỡng cực NPN |
 | NTP | Network Time Protocol | Giao thức đồng bộ thời gian mạng |
 | OLED | Organic Light-Emitting Diode | Đi-ốt phát quang hữu cơ |
 | ONNX | Open Neural Network Exchange | Định dạng trao đổi mạng nơ-ron mở |

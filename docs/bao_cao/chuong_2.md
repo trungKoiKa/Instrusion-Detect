@@ -45,8 +45,8 @@ Bảng 2.2: Yêu cầu phi chức năng và cách kiểm chứng
 | PCN3 | Đo được số lần báo động giả mỗi giờ khi chạy liên tục | Chạy nền nhiều giờ, đối chiếu từng sự kiện với người trực (mục 3.5.3) |
 | PCN4 | Xử lý đúng 7 kịch bản sự cố K1, K4, K5, K7, K10, K12, K13 | Thử trên phần cứng thật, có log (mục 3.5.4) |
 | PCN5 | Raspberry Pi xử lý tối thiểu 4 ảnh/giây, không bị hạ xung khi chạy lâu | Ghi FPS, CPU, RAM, nhiệt độ, cờ hạ xung ra file CSV (mục 3.2) |
-| PCN6 | Hoạt động khi không có Internet | Rút dây WAN của router, kiểm tra bản tin MQTT vẫn chạy (demo) |
-| PCN7 | Chỉ thiết bị có tài khoản mới gửi, nhận được bản tin; ESP32 không giả được trạng thái của Pi, Pi không giả được ACK | Thử kết nối không mật khẩu và gửi sai topic với từng tài khoản (mục 2.6.1) |
+| PCN6 | Hoạt động khi không có Internet | Rút dây WAN của router, kiểm tra bản tin MQTT vẫn chạy (mục 3.4) |
+| PCN7 | Chỉ thiết bị có tài khoản mới gửi, nhận được bản tin; ESP32 không giả được trạng thái của Pi, Pi không giả được ACK | Thử kết nối không mật khẩu và gửi sai topic với từng tài khoản (mục 3.4) |
 | PCN8 | Mất điện bất kỳ lúc nào không làm hỏng file trạng thái | Kịch bản K13 và kiểm thử tự động |
 
 Con số 4 ảnh/giây ở PCN5 không phải chọn tùy ý. Nó suy ra từ tham số cửa sổ thời gian ở mục 2.3.4: cửa sổ dài 2 giây cần ít nhất 8 ảnh mới được kết luận, tức Pi phải xử lý được ít nhất 8 / 2 = 4 ảnh mỗi giây.
@@ -382,6 +382,7 @@ Bảng 2.11: Tài khoản và quyền trên broker
 | `safecam_dev` | Laptop (MQTTX), chỉ dùng khi thử | `safecam/#` | `safecam/#` |
 
 Mật khẩu không nằm trong mã nguồn: trên Pi, mật khẩu đặt trong file `.env` (đọc bằng thư viện `python-dotenv`); trên ESP32, mật khẩu đặt trong file `secrets.h`. Cả hai file đều bị loại khỏi git, kho mã chỉ có file mẫu.
+
 ### 2.6.2 Danh sách topic
 
 Tên topic theo dạng `safecam/<thiết bị>/<loại>`: `cam01` là camera và Pi, `alarm01` là trạm cảnh báo. Cách đặt tên này cho phép thêm camera hoặc trạm cảnh báo khác về sau mà không phải đổi các topic cũ.
