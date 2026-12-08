@@ -24,7 +24,7 @@ Thử 08/12/2026 trên Pi, chương trình chạy dưới dạng dịch vụ `sa
 | 16:52:47 | Ping vẫn 0/3 gói | ping trên Pi |
 
 - **Đạt.** Khi không có Internet, người vào khu cấm vẫn làm còi kêu, nút xác nhận vẫn dùng được. ACK đi từ ESP32 qua broker trên Pi tới `main.py`, nên MQTT trong mạng nội bộ vẫn chạy.
-- ESP32 không lúc nào nháy đỏ vàng xen kẽ (không mất tín hiệu Pi). Pi giữ WiFi suốt từ 16:47:16, NetworkManager không ghi lần mất kết nối nào sau đó.
+- ESP32 không lúc nào nháy đỏ vàng xen kẽ (không mất tín hiệu Pi). Pi không mất WiFi trong lúc thử (NetworkManager không ghi lần mất kết nối nào).
 - FPS trong log 6,67–6,77 (16:51:27 → 16:58:28).
 
 ## PCN7: phân quyền broker
