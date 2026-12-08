@@ -33,10 +33,11 @@ Thử 08/12/2026 trên Pi, chương trình chạy dưới dạng dịch vụ `sa
 
 - Hai cửa sổ SSH trên Pi. Mật khẩu nhập bằng `read -rsp`, không ghi vào lệnh.
 - Không đăng nhập: `mosquitto_sub -h localhost -t 'safecam/#' -C 1 -W 5`.
-- Cửa sổ 1 nghe bằng `safecam_dev` hai topic `safecam/cam01/state` và `safecam/alarm01/test`.
-- Cửa sổ 2 gửi bằng **chính tài khoản `safecam_esp32`** (bài học lỗi ACL 22/11: kiểm quyền phải dùng đúng tài khoản được kiểm), MQTT 5, QoS 1, `-d` để thấy mã trả về của broker:
-  - gửi lên `safecam/cam01/state` (topic của Pi, ESP32 chỉ được đọc);
-  - đối chứng: gửi lên `safecam/alarm01/test` (ESP32 được ghi `safecam/alarm01/#`; topic không ai dùng nên Pi và ESP32 bỏ qua). Lệnh này chứng minh mật khẩu đúng và cửa sổ 1 đang nghe được.
+- Cửa sổ 1 nghe bằng `safecam_dev` các topic dùng để thử.
+- Cửa sổ 2 gửi bằng **chính tài khoản được kiểm** (`safecam_esp32`, rồi `safecam_pi`) (bài học lỗi ACL 22/11: kiểm quyền phải dùng đúng tài khoản được kiểm), MQTT 5, QoS 1, `-d` để thấy mã trả về của broker:
+  - mỗi tài khoản gửi lên topic của bên kia: `safecam_esp32` lên `safecam/cam01/state`, `safecam_pi` lên `safecam/alarm01/ack`;
+  - đối chứng: mỗi tài khoản gửi lên topic `test` trong nhánh của mình (`safecam/alarm01/test`, `safecam/cam01/test`; không ai dùng nên Pi và ESP32 bỏ qua). Lệnh này chứng minh mật khẩu đúng và cửa sổ 1 đang nghe được.
+  - mật khẩu `safecam_pi` lấy từ `.env` trên Pi bằng `grep`, không in ra màn hình.
 
 ### Kết quả
 
@@ -47,8 +48,10 @@ Thử 08/12/2026 trên Pi, chương trình chạy dưới dạng dịch vụ `sa
 | 17:07:05 | `safecam_esp32` gửi lên `safecam/alarm01/test` | CONNACK 0, `PUBACK (RC:0)` | 17:07:05 hiện `{"thu":"esp32_ghi_alarm01"}` |
 | 17:07:38 | Lặp lại gửi lên `state` | `RC:135`, `Not authorized` | Không hiện |
 | 17:07:42 | Lặp lại gửi lên `alarm01/test` | `RC:0` | 17:07:42 hiện |
+| 17:26:22 | `safecam_pi` gửi ACK giả `{"thu":"pi_ghi_ack"}` lên `safecam/alarm01/ack` | CONNACK 0, `PUBACK (RC:135)`, `Publish 1 failed: Not authorized` | Không hiện |
+| 17:26:29 | `safecam_pi` gửi lên `safecam/cam01/test` | CONNACK 0, `PUBACK (RC:0)` | 17:26:29 hiện `{"thu":"pi_ghi_cam01"}` |
 
-- **Đạt.** Broker từ chối kết nối không đăng nhập; `safecam_esp32` đăng nhập được (CONNACK 0) nhưng không ghi được lên topic trạng thái của Pi, chỉ ghi được nhánh `safecam/alarm01/`.
+- **Đạt.** Broker từ chối kết nối không đăng nhập; `safecam_esp32` đăng nhập được (CONNACK 0) nhưng không ghi được lên topic trạng thái của Pi, chỉ ghi được nhánh `safecam/alarm01/`; ngược lại `safecam_pi` không ghi được ACK, chỉ ghi được nhánh `safecam/cam01/`. Đủ cả hai vế của PCN7 trong Bảng 2.2.
 - Cửa sổ nghe chỉ thấy bản `state` giữ lại (retain) của Pi lúc 17:06:37 (`seq` 14, `green`), không thấy bản tin thử nào trên `state`.
 
 ## Thông số
@@ -64,6 +67,6 @@ Lấy 08/12 trên Pi, dùng cho Bảng 3.1, 3.2 và Bảng 1.6 của quyển.
 
 ## Giới hạn
 
-- PCN6 thử một lần; PCN7 gửi lên `state` hai lần, chưa thử chiều ngược lại của Bảng 2.2 (`safecam_pi` gửi ACK giả lên `safecam/alarm01/ack`).
+- PCN6 thử một lần; PCN7 chiều ESP32 thử hai lần, chiều Pi một lần.
 - PCN6 không lưu log `mosquitto_sub`; bằng chứng MQTT nội bộ vẫn chạy là ACK đi qua broker và ESP32 không báo mất Pi.
 - Thử với `v5_seed0` dưới dạng dịch vụ, sau các phép đo ở mục 3.5 của quyển (làm với mô hình gốc, chạy tay).
