@@ -11,6 +11,7 @@ Bản nháp từng chương viết bằng Markdown, xuất ra Word để nhóm s
 - `dao_duc.md`: Trách nhiệm đạo đức nghề nghiệp (đặt sau Kết luận, trước Tài liệu tham khảo).
 - `tai_lieu_tham_khao.md`: 5 tài liệu tham khảo của đề cương và các chỗ đã trích.
 - `word/`: file .docx xuất từ các file trên. **Khi đã sửa trên Word thì file Word là bản chính**, không xuất đè lên nữa.
+- `word/quyen_bao_cao.docx`, `quyen_bao_cao.pdf` (08/12): cả quyển ghép từ các file Word trên, có mục lục, danh mục hình, danh mục bảng, tài liệu tham khảo; phần đầu đánh số La Mã, từ Lời mở đầu đánh số Ả Rập. Chưa có bìa, trang lót, đề cương, bảng phân công, lời cảm ơn. Sửa một chương thì phải ghép lại; trên Word bấm Ctrl+A rồi F9 để cập nhật số trang.
 
 ## Quy ước trong bản nháp
 
