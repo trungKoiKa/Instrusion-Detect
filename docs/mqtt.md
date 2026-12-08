@@ -60,7 +60,7 @@ Mã sự kiện là chữ: `I` xâm nhập, `O` quan sát, vì hai loại đếm
 
 - Ưu tiên 1 đứng trên 2: đang cảnh báo xâm nhập mà mất kết nối thì ESP32 giữ đỏ nháy và còi.
 - Mất 3 nhịp `hb` liên tiếp (6 giây) thì ESP32 chuyển sang ưu tiên 2.
-- **SW1, SW2, SW4 cùng là nút ACK; SW3 chuyển trang màn hình OLED** (trang trạng thái ↔ trang kết nối), không ACK (đổi 08/12, trước đó cả 4 nút là ACK). Đang mất kết nối thì bấm nút chỉ tắt còi tại chỗ, nhớ các mã trong `pending`, có mạng lại thì gửi ACK (K5).
+- **SW1, SW2 là nút ACK; SW4 bấm nhanh là ACK (tính lúc nhả), giữ từ 1 giây thì chuyển trang màn hình OLED** (trang trạng thái ↔ trang kết nối), không ACK; SW3 cũng chuyển trang nhưng mạch SW3 trên bo đang hỏng (đổi 08/12, trước đó cả 4 nút là ACK). Đang mất kết nối thì bấm nút chỉ tắt còi tại chỗ, nhớ các mã trong `pending`, có mạng lại thì gửi ACK (K5).
 - Chân đèn, nút, còi: xem `hardware/sododaunoi_d.md`.
 
 ## Ví dụ theo kịch bản
