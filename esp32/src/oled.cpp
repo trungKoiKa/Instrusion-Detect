@@ -26,7 +26,8 @@ void screenParseState(JsonDocument &doc)
     scr.seq = doc["seq"] | 0;
 
     scr.zones[0] = '\0';
-    for (JsonVariant z : doc["intr"]["zones"].as<JsonArray>())
+    JsonArray zs = doc["intr"]["zones"]; // giu mang trong bien, tranh tham chieu toi doi tuong tam
+    for (JsonVariant z : zs)
     {
         char buf[5];
         snprintf(buf, sizeof(buf), scr.zones[0] ? ",%d" : "%d", z.as<int>());
