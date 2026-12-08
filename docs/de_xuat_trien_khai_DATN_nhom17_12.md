@@ -162,7 +162,7 @@ Có video quay sẵn để dự phòng.
 | 17/11 | Có dữ liệu đã gán nhãn, fine-tune lần đầu; giám sát camera chạy |
 | 24/11 | Kiểm thử 7 kịch bản sự cố, đo độ trễ, chạy nền 4–6 giờ; có số liệu chương 3 |
 | 01/12 | Hoàn thiện báo cáo, slide, video demo |
-| 06/12 | Nộp quyển |
+| 16/12 | Nộp quyển (dời từ 06/12) |
 
 Các mốc 13/10 và 27/10 trong bản trước đã trễ, nên lịch trên là lịch mới. Báo cáo viết song song: làm xong module nào thì viết phần chương 2 tương ứng.
 
