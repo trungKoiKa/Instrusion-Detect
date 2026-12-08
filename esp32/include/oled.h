@@ -44,4 +44,5 @@ extern ScreenData scr;
 void oledBegin();                            // goi trong setup()
 void screenParseState(JsonDocument &doc);    // goi sau khi doc state thanh cong
 void updateOled(OledMode mode);              // goi moi vong loop, tu gioi han ~8 khung/giay
-void oledNextPage();                         // SW3: trang 1 (trang thai) <-> trang 2 (ket noi)
+void oledNextPage();                         // trang 1 (trang thai) <-> trang 2 (ket noi)
+uint8_t oledPage();                          // 0: trang 1, 1: trang 2

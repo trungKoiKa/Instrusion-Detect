@@ -430,9 +430,10 @@ void refreshOled()
     updateOled(toOledMode(currentLight));
 }
 
-// SW4: bam nhanh (< 1 s) = ACK, tinh luc nha nut; giu >= 1 s = chuyen trang OLED, khong ACK.
-// Chuyen trang ngay khi du 1 s (khong cho nha) de nguoi bam thay man doi
-const uint32_t LONG_PRESS_MS = 1000;
+// SW4: giu >= 0,6 s = sang trang OLED khac, khong ACK (doi ngay khi du thoi gian).
+// Bam nhanh: dang o trang 2 thi ve trang 1; dang o trang 1 thi ACK (tinh luc nha nut).
+// Co canh bao chua xac nhan thi man tu ve trang 1, nen bam nhanh luc do luon la ACK
+const uint32_t LONG_PRESS_MS = 600;
 void handleSw4()
 {
     static bool lastPressed = false;
@@ -452,7 +453,10 @@ void handleSw4()
         }
         else if (!longDone)
         {
-            onButton(); // nha truoc 1 s: xac nhan nhu cac nut khac
+            if (oledPage() != 0)
+                oledNextPage(); // dang xem trang 2: bam nhanh de quay ve
+            else
+                onButton(); // trang 1: xac nhan nhu cac nut khac
         }
     }
     if (lastPressed && !longDone && now - pressStartMs >= LONG_PRESS_MS)
@@ -494,6 +498,6 @@ void loop()
     decideOutputs(); // chon den/coi: theo Pi hay "mat Pi"
     updateOutputs(); // khong con delay
     handlePageButton(); // SW3: chuyen trang OLED
-    handleSw4();        // SW4: bam nhanh = ACK, giu >= 1 s = chuyen trang OLED
+    handleSw4();        // SW4: bam nhanh = ACK (o trang 2 thi ve trang 1), giu 0,6 s = chuyen trang
     refreshOled();   // man hinh theo den, ~8 khung/giay
 }

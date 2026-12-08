@@ -179,8 +179,15 @@ static void drawHeader()
     oled.print("1/2");
 }
 
+uint8_t oledPage()
+{
+    return page;
+}
+
 void oledNextPage()
 {
+    if (!oledOk)
+        return; // khong co man hinh thi luon o trang 1, SW4 bam nhanh van la ACK
     page = (page + 1) % 2;
     pageSinceMs = millis();
     lastDraw = 0; // ve lai ngay, khong cho nhip sau
@@ -301,6 +308,14 @@ void updateOled(OledMode mode)
     if (!oledOk)
         return;
     uint32_t now = millis();
+    // Canh bao chua xac nhan thi luon ve trang 1, de nguoi truc khong bo lo.
+    // Kiem tra moi vong loop (truoc gioi han khung) de SW4 bam nhanh luc do chac chan la ACK
+    if (page != 0 && (mode == OledMode::RED_BLINK || mode == OledMode::YELLOW_BLINK ||
+                      now - pageSinceMs > PAGE_TIMEOUT_MS))
+    {
+        page = 0;
+        lastDraw = 0;
+    }
     if (lastDraw != 0 && now - lastDraw < OLED_REFRESH_MS)
         return; // khong chan loop()
     lastDraw = now;
@@ -314,10 +329,6 @@ void updateOled(OledMode mode)
         return;
     }
 
-    // Canh bao chua xac nhan thi luon ve trang 1, de nguoi truc khong bo lo
-    if (page != 0 && (mode == OledMode::RED_BLINK || mode == OledMode::YELLOW_BLINK ||
-                      now - pageSinceMs > PAGE_TIMEOUT_MS))
-        page = 0;
     if (page == 1)
     {
         drawConnPage(now);
