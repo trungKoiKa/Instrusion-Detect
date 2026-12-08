@@ -436,5 +436,5 @@ void loop()
     sendAcks();      // gui lap ACK moi giay
     decideOutputs(); // chon den/coi: theo Pi hay "mat Pi"
     updateOutputs(); // khong con delay
-    refreshOled();   // man hinh theo den, toi da 2 lan ve/giay
+    refreshOled();   // man hinh theo den, ~8 khung/giay
 }

@@ -20,7 +20,9 @@ const uint8_t OLED_SDA = 21;
 const uint8_t OLED_SCL = 22;
 const uint8_t OLED_ADDR = 0x3C;
 const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap nguoc tren bo)
-const uint32_t OLED_REFRESH_MS = 500; // ve lai toi da 2 lan/giay, du cho dong ho "X s truoc"
+const uint32_t OLED_REFRESH_MS = 120; // ~8 khung/giay cho hieu ung; moi lan ve ~25 ms
+const uint32_t SPLASH_MS = 2000;      // man hinh chao luc khoi dong
+uint32_t oledStartMs = 0;
 
 #if OLED_SH1106
 Adafruit_SH1106G oled(128, 64, &Wire, -1);
@@ -67,13 +69,81 @@ void oledBegin()
     }
     oled.setRotation(OLED_ROTATION);
     oled.setTextWrap(false); // chu dai thi cat, khong tran xuong dong duoi
-    oled.clearDisplay();
-    oled.setTextColor(OLED_WHITE);
+    oledStartMs = millis();
+}
+
+// ----- Bieu tuong 16x16, ve bang hinh co ban cua Adafruit GFX -----
+enum class Icon
+{
+    PERSON,     // xam nhap
+    LINK_LOST,  // mat Pi: song WiFi bi gach
+    CAMERA_OFF, // mat hinh / camera loi: camera bi gach
+    HOURGLASS,  // cho khu cam vang
+    CHECK       // an toan
+};
+
+static void drawIcon(Icon icon, int16_t x, int16_t y, uint16_t c, bool phase)
+{
+    switch (icon)
+    {
+    case Icon::PERSON:
+        oled.fillCircle(x + 8, y + 3, 3, c);
+        oled.fillRoundRect(x + 3, y + 8, 10, 8, 2, c);
+        break;
+    case Icon::LINK_LOST:
+        oled.fillCircle(x + 8, y + 14, 1, c);
+        oled.drawCircleHelper(x + 8, y + 14, 5, 1 | 2, c);
+        oled.drawCircleHelper(x + 8, y + 14, 9, 1 | 2, c);
+        oled.drawLine(x + 1, y + 1, x + 15, y + 15, c);
+        oled.drawLine(x + 2, y + 1, x + 15, y + 14, c);
+        break;
+    case Icon::CAMERA_OFF:
+        oled.drawRoundRect(x + 1, y + 5, 14, 10, 2, c);
+        oled.fillRect(x + 4, y + 3, 5, 2, c);
+        oled.drawCircle(x + 8, y + 10, 3, c);
+        oled.drawLine(x, y + 1, x + 15, y + 16, c);
+        oled.drawLine(x + 1, y + 1, x + 15, y + 15, c);
+        break;
+    case Icon::HOURGLASS:
+        oled.drawFastHLine(x + 2, y, 12, c);
+        oled.drawFastHLine(x + 2, y + 15, 12, c);
+        oled.drawTriangle(x + 3, y + 1, x + 12, y + 1, x + 8, y + 8, c);
+        oled.drawTriangle(x + 3, y + 14, x + 12, y + 14, x + 8, y + 8, c);
+        // cat chay: nua tren / nua duoi doi nhau theo nhip
+        if (phase)
+            oled.fillTriangle(x + 4, y + 2, x + 11, y + 2, x + 8, y + 7, c);
+        else
+            oled.fillTriangle(x + 4, y + 13, x + 11, y + 13, x + 8, y + 9, c);
+        break;
+    case Icon::CHECK:
+        oled.drawCircle(x + 8, y + 8, 7, c);
+        oled.drawLine(x + 4, y + 8, x + 7, y + 11, c);
+        oled.drawLine(x + 4, y + 9, x + 7, y + 12, c);
+        oled.drawLine(x + 7, y + 11, x + 12, y + 5, c);
+        oled.drawLine(x + 7, y + 12, x + 12, y + 6, c);
+        break;
+    }
+}
+
+// Tim nho o goc duoi phai, dap moi lan nhan nhip hb cua Pi
+static void drawHeart(int16_t x, int16_t y)
+{
+    oled.fillCircle(x - 2, y, 2, OLED_WHITE);
+    oled.fillCircle(x + 2, y, 2, OLED_WHITE);
+    oled.fillTriangle(x - 4, y + 1, x + 4, y + 1, x, y + 5, OLED_WHITE);
+}
+
+// Man hinh chao luc khoi dong: chu SafeCam va thanh tien trinh
+static void drawSplash(uint32_t elapsed)
+{
+    oled.setTextSize(2);
+    oled.setCursor(22, 8);
+    oled.print("SafeCam");
     oled.setTextSize(1);
-    oled.setCursor(0, 0);
-    oled.println("SafeCam alarm01");
-    oled.println("Dang khoi dong...");
-    oled.display();
+    oled.setCursor(22, 30);
+    oled.print("Tram canh bao");
+    oled.drawRect(14, 46, 100, 8, OLED_WHITE);
+    oled.fillRect(16, 48, (int16_t)(96 * elapsed / SPLASH_MS), 4, OLED_WHITE);
 }
 
 // Dong 1: tinh trang ket noi
@@ -85,19 +155,46 @@ static void drawHeader()
                 scr.wifiOk ? "OK" : "--",
                 scr.mqttOk ? "OK" : "--",
                 scr.piAlive ? "OK" : "--");
-    oled.drawFastHLine(0, 9, 128, OLED_WHITE);
 }
 
-// Tieu de chu to (size 2: toi da 10 ky tu), dao mau khi can bao dong
-static void drawTitle(const char *title, bool inverted)
+// Khung tieu de (y 10..31): bieu tuong + chu to (size 2: toi da 8 ky tu).
+// alarm = true: nen nhay dao mau cung nhip den, vien net dut chay vong quanh khung
+static void drawTitle(Icon icon, const char *title, bool alarm, bool phase)
 {
+    const int16_t X = 0, Y = 10, W = 128, H = 22;
+    bool inverted = alarm && phase;
+    uint16_t fg = inverted ? OLED_BLACK : OLED_WHITE;
+
     if (inverted)
+        oled.fillRect(X + 1, Y + 1, W - 2, H - 2, OLED_WHITE);
+
+    if (alarm)
     {
-        oled.fillRect(0, 12, 128, 18, OLED_WHITE);
-        oled.setTextColor(OLED_BLACK);
+        uint8_t off = (millis() / 80) % 8; // dich 1 diem anh moi 80 ms
+        for (int16_t i = 0; i < W; i++)
+        {
+            if (((i + off) & 7) < 4)
+                oled.drawPixel(X + i, Y, OLED_WHITE); // canh tren chay sang phai
+            if (((i + 8 - off) & 7) < 4)
+                oled.drawPixel(X + i, Y + H - 1, OLED_WHITE); // canh duoi chay sang trai
+        }
+        for (int16_t j = 0; j < H; j++)
+        {
+            if (((j + 8 - off) & 7) < 4)
+                oled.drawPixel(X, Y + j, OLED_WHITE);
+            if (((j + off) & 7) < 4)
+                oled.drawPixel(X + W - 1, Y + j, OLED_WHITE);
+        }
     }
+    else
+    {
+        oled.drawRoundRect(X, Y, W, H, 3, OLED_WHITE);
+    }
+
+    drawIcon(icon, X + 3, Y + 3, fg, phase);
+    oled.setTextColor(fg);
     oled.setTextSize(2);
-    oled.setCursor(2, 14);
+    oled.setCursor(X + 22, Y + 4);
     oled.print(title);
     oled.setTextColor(OLED_WHITE);
     oled.setTextSize(1);
@@ -120,18 +217,29 @@ void updateOled(OledMode mode)
     if (!oledOk)
         return;
     static uint32_t lastDraw = 0;
-    if (lastDraw != 0 && millis() - lastDraw < OLED_REFRESH_MS)
+    uint32_t now = millis();
+    if (lastDraw != 0 && now - lastDraw < OLED_REFRESH_MS)
         return; // khong chan loop()
-    lastDraw = millis();
+    lastDraw = now;
 
-    bool phase = ((millis() / 500) % 2) == 0; // nhay cung nhip voi LED
     oled.clearDisplay();
+
+    if (now - oledStartMs < SPLASH_MS)
+    {
+        drawSplash(now - oledStartMs);
+        oled.display();
+        return;
+    }
+
+    bool phase = ((now / 500) % 2) == 0;      // nhay cung nhip voi LED
+    const char *dots[] = {"", ".", "..", "..."}; // dau cham chay cho dong "cho"
+    const char *d = dots[(now / 400) % 4];
     drawHeader();
 
     switch (mode)
     {
     case OledMode::RED_BLINK: // Uu tien 1: dang canh bao xam nhap
-        drawTitle("XAM NHAP!", phase);
+        drawTitle(Icon::PERSON, "XAM NHAP", true, phase);
         line(0, "Su kien: %s", scr.intrId);
         line(1, "Khu: %s", scr.zones);
         if (scr.buzzerMutedLocal)
@@ -140,15 +248,15 @@ void updateOled(OledMode mode)
         break;
 
     case OledMode::LINK_LOST: // Uu tien 2: mat tin hieu tu Pi
-        drawTitle("MAT PI", phase);
+        drawTitle(Icon::LINK_LOST, "MAT PI", true, phase);
         if (!scr.wifiOk)
-            line(0, "Mat WiFi");
+            line(0, "Mat WiFi%s", d);
         else if (!scr.mqttOk)
             line(0, "Mat ket noi broker");
         else
             line(0, "Pi khong gui nhip hb");
         if (scr.lastHbMs)
-            line(1, "Nhip cuoi: %lus truoc", (unsigned long)((millis() - scr.lastHbMs) / 1000));
+            line(1, "Nhip cuoi: %lus truoc", (unsigned long)((now - scr.lastHbMs) / 1000));
         else
             line(1, "Chua nhan nhip nao");
         if (scr.ackQueued)
@@ -157,7 +265,7 @@ void updateOled(OledMode mode)
         break;
 
     case OledMode::YELLOW_BLINK: // Uu tien 3: canh bao quan sat chua xac nhan
-        drawTitle("MAT HINH", phase);
+        drawTitle(Icon::CAMERA_OFF, "MAT HINH", true, phase);
         line(0, "Su kien: %s", scr.obsId);
         line(1, "Camera bi che/mat anh");
         if (scr.buzzerMutedLocal)
@@ -166,25 +274,27 @@ void updateOled(OledMode mode)
         break;
 
     case OledMode::RED: // Uu tien 4: xam nhap da xac nhan, cho vang
-        drawTitle("DA BAM NUT", false);
-        line(0, "Xam nhap %s", scr.intrId);
+        drawTitle(Icon::HOURGLASS, "CHO VANG", false, phase);
+        line(0, "Da xac nhan %s", scr.intrId);
         line(1, "Khu: %s", scr.zones);
-        line(2, "Cho khu cam vang...");
+        line(2, "Cho khu cam vang%s", d);
         break;
 
     case OledMode::YELLOW: // Uu tien 5: mat quan sat, da xac nhan
-        drawTitle("CAMERA LOI", false);
-        line(0, "Su kien: %s (da XN)", scr.obsId);
-        line(1, "Cho camera nhin lai");
+        drawTitle(Icon::CAMERA_OFF, "CAMERA", false, phase);
+        line(0, "Mat hinh %s (da XN)", scr.obsId);
+        line(1, "Cho camera nhin lai%s", d);
         break;
 
     case OledMode::GREEN: // Uu tien 6: binh thuong
     default:
-        drawTitle("AN TOAN", false);
+        drawTitle(Icon::CHECK, "AN TOAN", false, phase);
         line(0, "Khong co canh bao");
         if (scr.lastHbMs)
-            line(1, "Pi: nhip %lus truoc", (unsigned long)((millis() - scr.lastHbMs) / 1000));
+            line(1, "Pi: nhip %lus truoc", (unsigned long)((now - scr.lastHbMs) / 1000));
         line(3, "seq %lu", (unsigned long)scr.seq);
+        if (scr.piAlive && now - scr.lastHbMs < 300)
+            drawHeart(121, 58); // tim dap theo nhip hb (2 s/lan)
         break;
     }
     oled.display();
