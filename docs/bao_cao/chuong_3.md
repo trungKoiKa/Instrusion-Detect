@@ -1,6 +1,6 @@
 # CHƯƠNG 3: TRIỂN KHAI VÀ ĐÁNH GIÁ HOẠT ĐỘNG HỆ THỐNG
 
-Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ mục 3.3 (huấn luyện, đánh giá mô hình tinh chỉnh và chạy thử nó trên Pi) và phép thử chạy khi không có Internet ở mục 3.4, mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Hệ thống chỉ chuyển sang mô hình tinh chỉnh sau các thử nghiệm đó. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
+Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ mục 3.3 (huấn luyện, đánh giá mô hình tinh chỉnh và chạy thử nó trên Pi), các phép thử ngày 08/12 ở mục 3.4 (chạy khi không có Internet, phân quyền broker) và hai ảnh log ở Hình 3.1, Hình 3.4, mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Hệ thống chỉ chuyển sang mô hình tinh chỉnh sau các thử nghiệm đó. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
 
 ## 3.1 Mô hình thực nghiệm
 
@@ -31,6 +31,7 @@ Bảng 3.2: Phần mềm và phiên bản
 | Broker MQTT | Mosquitto 2.0.21 |
 | Thư viện MQTT trên Pi | paho-mqtt 2.1.0 |
 | Firmware ESP32 | Arduino framework trên PlatformIO, PubSubClient 2.8, ArduinoJson 7 |
+
 ## 3.2 Triển khai trên Raspberry Pi và đo hiệu năng
 
 ### 3.2.1 Chương trình chính
@@ -82,7 +83,7 @@ FPS trong Bảng 3.4 là số ảnh vòng lặp chính xử lý được mỗi g
 
 ## 3.3 Huấn luyện và đánh giá mô hình
 
-Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết quả so với mô hình gốc (PCN2). Vòng 1 làm theo thiết kế ở mục 2.4; mỗi vòng sau được thêm vào khi vòng trước không vượt được mô hình gốc trên tập test. Mọi chỉ số precision (P), recall (R), mAP50 và mAP50-95 được tính bằng hàm `model.val` của Ultralytics, chỉ lớp người, ảnh 320 px. P và R lấy ở ngưỡng tin cậy cho F1 cao nhất, không phải ngưỡng conf = 0,25 dùng trên Pi. Kết quả của nhiều seed ghi dạng trung bình ± độ lệch chuẩn.
+Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết quả so với mô hình gốc (PCN2). Vòng 1 làm theo thiết kế ở mục 2.4; mỗi vòng sau được thêm vào khi vòng trước không vượt được mô hình gốc trên tập test. Mọi chỉ số precision (P), recall (R), mAP50 và mAP50-95 được tính bằng hàm `model.val` của Ultralytics, chỉ lớp người, ảnh 320 px. P và R lấy ở ngưỡng tin cậy cho F1 cao nhất, không phải ngưỡng conf = 0,25 dùng trên Pi. Kết quả của nhiều seed ghi dạng trung bình ± độ lệch chuẩn, độ lệch chuẩn tính theo cách chia cho số seed (hàm `np.std`).
 
 ### 3.3.1 Bộ dữ liệu
 
@@ -196,7 +197,7 @@ Khi đọc Bảng 3.8 cần lưu ý thêm ba điểm. Thứ nhất, từ vòng 3
 
 ### 3.3.4 Chạy thử mô hình tinh chỉnh trên Raspberry Pi
 
-Mô hình `v5_seed0` được xuất sang NCNN ngay trên Pi (Ultralytics 8.4.194, NCNN 1.0.20261020), đầu ra chỉ có một lớp người. Đo bằng cùng phần mềm, 50 lần suy luận trên ảnh 640×480, mô hình gốc đạt 10,17 ảnh/giây (91,6 ms mỗi ảnh), `v5_seed0` đạt 10,72 ảnh/giây (86,9 ms). Hai mô hình cùng kiến trúc nên nhanh như nhau. Khi chạy trong chương trình chính, tốc độ khoảng 6,8–8,3 ảnh/giây, vẫn trên mức tối thiểu 4 ảnh/giây (PCN5). Các số đo này cao hơn số đo ở mục 3.2.2 vì phần mềm trên Pi đã được cập nhật và cách đo khác, nên không so trực tiếp với Bảng 3.3.
+Mô hình `v5_seed0` được xuất sang NCNN ngay trên Pi (Ultralytics 8.4.194, NCNN 1.0.20261020), đầu ra chỉ có một lớp người. Đo bằng cùng phần mềm, 50 lần suy luận trên ảnh 640×480, mô hình gốc đạt 10,17 ảnh/giây (91,6 ms mỗi ảnh), `v5_seed0` đạt 10,72 ảnh/giây (86,9 ms). Hai mô hình cùng kiến trúc nên nhanh như nhau. Hai số này cao hơn số đo ở mục 3.2.2 vì phần mềm trên Pi đã được cập nhật và cách đo khác, nên không so trực tiếp với Bảng 3.3. Khi chạy trong chương trình chính dưới dạng dịch vụ, tốc độ khoảng 6,8–8,3 ảnh/giây, vẫn trên mức tối thiểu 4 ảnh/giây (PCN5).
 
 Ngày 08/12/2026, nhóm chạy thử hệ thống với `v5_seed0`. Khi khung hình trống và khi người đi lại ở khu 0, 1, hệ thống không báo động, chỉ lên trạng thái nghi ngờ 2–4 giây rồi về bình thường. Người đi vào khu 2 làm hệ thống báo động (sự kiện I81), bấm nút thì xác nhận được. Người ngồi sau sofa, cúi người và đứng ở xa trong khu cấm đều được báo động (I82, I83, I84; I85 và I86 là các lần thử lại); ngồi ở khu 0, 1 thì không báo. Hai cảnh báo quan sát trong buổi thử, O24 lúc chương trình khởi động lại khi camera đang mở và O25 khi người đứng sát camera, đều được xác nhận đúng. Sau buổi thử, nhóm giữ `v5_seed0` làm mô hình của hệ thống.
 
@@ -258,7 +259,7 @@ Bảng 3.11: Tổng hợp độ trễ cảnh báo
 
 | Chỉ số | Giá trị |
 | --- | --- |
-| Trung bình ± độ lệch chuẩn | 1,31 ± 0,50 s |
+| Trung bình ± độ lệch chuẩn (chia n − 1) | 1,31 ± 0,50 s |
 | Trung vị | 1,35 s |
 | Nhỏ nhất / lớn nhất | 0,67 s / 2,30 s |
 | Số lượt dưới 2 s | 7/8 (87,5%) |
@@ -357,7 +358,7 @@ Các kịch bản ở mục 3.5.4 cho thấy trạng thái được khôi phục
 - **Watchdog.** Vòng lặp chính gửi tín hiệu `WATCHDOG=1` ở cùng chỗ gửi heartbeat `hb`, tức mỗi 2 giây. Nếu 15 giây không nhận được tín hiệu này, systemd coi chương trình bị treo, dừng hẳn tiến trình rồi chạy lại. Heartbeat để ESP32 báo cho người trực biết Pi không còn theo dõi, còn watchdog để Pi tự sửa lỗi treo.
 - **Tắt gọn.** Lệnh `systemctl stop` gửi tín hiệu SIGTERM; chương trình đổi tín hiệu này thành ngắt như khi bấm Ctrl+C, nên đóng camera và ngắt MQTT đúng cách trước khi thoát.
 
-Ngày 27/11/2026, nhóm thử dịch vụ trên Pi với mô hình gốc. Thời điểm ra tay được in ngay trên dòng lệnh, thời điểm khôi phục lấy từ log của systemd (`journalctl`, giờ có mili giây) ở dòng `Sẵn sàng`. Kết quả ở Bảng 3.15.
+Ngày 27/11/2026, nhóm thử dịch vụ trên Pi với mô hình gốc. Thời điểm thao tác được in ngay trên dòng lệnh, thời điểm khôi phục lấy từ log của systemd (`journalctl`, giờ có mili giây) ở dòng `Sẵn sàng`. Kết quả ở Bảng 3.15.
 
 Bảng 3.15: Kết quả thử dịch vụ systemd (27/11, mô hình gốc)
 
@@ -386,17 +387,17 @@ Bảng 3.16: Đối chiếu yêu cầu và kết quả
 | Mã | Chỉ tiêu | Kết quả | Đạt |
 | --- | --- | --- | --- |
 | PCN1 | Độ trễ, 95% số lần dưới 2 s | Trung bình 1,31 s, 7/8 lượt dưới 2 s | Chưa chứng minh được (8 lượt, đo theo đèn) |
-| PCN2 | Recall tăng trên điều kiện khó | Vòng 1–4 không vượt mô hình gốc. Vòng 5, test s16: recall 0,862 so với 0,828, mAP50 0,907 so với 0,891 (trung bình 2 seed); trung bình 3 seed có mAP50 thấp hơn gốc 0,055 | Đạt có điều kiện (đổi luật sau khi xem test) |
+| PCN2 | Recall tăng trên điều kiện khó | Vòng 1–4 không vượt mô hình gốc. Vòng 5, test s16: recall 0,862 so với 0,828, mAP50 0,907 so với 0,891 (trung bình 2 seed); trung bình 3 seed có mAP50 thấp hơn gốc 0,055. Ở conf = 0,25 trên Pi, `v5_seed0` sót 21 người, gốc sót 18 (trên 261 người) | Đạt có điều kiện (đổi luật sau khi xem test) |
 | PCN3 | Đo báo động giả mỗi giờ | 0 lần trong 6,4 giờ (≤ khoảng 0,47 lần/giờ, độ tin cậy 95%) | Đã đo |
 | PCN4 | 7 kịch bản sự cố | 8/8 lần thử đạt | Đạt |
-| PCN5 | ≥ 4 ảnh/giây, không hạ xung | 7,47 ảnh/giây khi chỉ chạy YOLO; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung trong 45 phút đo và 6,4 giờ chạy | Đạt |
+| PCN5 | ≥ 4 ảnh/giây, không hạ xung | 7,47 ảnh/giây khi chỉ chạy YOLO; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình với mô hình gốc, khoảng 6,8–8,3 ảnh/giây với `v5_seed0` khi chạy dịch vụ; không hạ xung trong 45 phút đo và 6,4 giờ chạy | Đạt |
 | PCN6 | Hoạt động khi không có Internet | Rút dây WAN: vẫn báo động, còi kêu, xác nhận được; ESP32 không mất tín hiệu từ Pi | Đạt (thử 1 lần) |
 | PCN7 | Tài khoản và phân quyền broker | Không tài khoản: bị từ chối; ESP32 ghi lên topic trạng thái của Pi và Pi ghi lên topic ACK của ESP32: đều bị chặn | Đạt |
 | PCN8 | Mất điện không hỏng file trạng thái | K13 đạt, kiểm thử tự động đạt | Đạt |
 
-Các yêu cầu về độ tin cậy khi có sự cố (PCN4, PCN8) và về tài nguyên của Raspberry Pi (PCN5) đã đạt. Với PCN5, tốc độ 7,47 ảnh/giây gần gấp đôi mức tối thiểu 4 ảnh/giây; chương trình chính chạy đủ thành phần đạt 8,2–8,3 ảnh/giây, kể cả khi bật luồng hình; nhiệt độ không vượt 51,1 °C khi có tản nhiệt và quạt. Yêu cầu PCN3 chỉ đòi hỏi đo được số báo động giả mỗi giờ; phép đo cho kết quả 0 lần trong 6,4 giờ, nhưng chỉ đủ kết luận tỷ lệ không quá khoảng 0,47 lần/giờ. Với PCN1, độ trễ trung bình 1,31 giây thấp hơn mức 2 giây, nhưng 8 lượt đo chưa đủ để khẳng định 95% số lần dưới 2 giây, và có một lượt 2,30 giây. Độ trễ này chủ yếu do luật cửa sổ T giây quyết định, nên có thể điều chỉnh qua T và p, đổi lại hệ thống dễ báo giả hơn.
+Các yêu cầu về độ tin cậy khi có sự cố (PCN4, PCN8) và về tài nguyên của Raspberry Pi (PCN5) đã đạt. Với PCN5, tốc độ 7,47 ảnh/giây gần gấp đôi mức tối thiểu 4 ảnh/giây; chương trình chính chạy đủ thành phần đạt 8,2–8,3 ảnh/giây với mô hình gốc, kể cả khi bật luồng hình, và khoảng 6,8–8,3 ảnh/giây với `v5_seed0` khi chạy dịch vụ; nhiệt độ không vượt 51,1 °C khi có tản nhiệt và quạt. Yêu cầu PCN3 chỉ đòi hỏi đo được số báo động giả mỗi giờ; phép đo cho kết quả 0 lần trong 6,4 giờ, nhưng chỉ đủ kết luận tỷ lệ không quá khoảng 0,47 lần/giờ. Với PCN1, độ trễ trung bình 1,31 giây thấp hơn mức 2 giây, nhưng 8 lượt đo chưa đủ để khẳng định 95% số lần dưới 2 giây, và có một lượt 2,30 giây. Độ trễ này chủ yếu do luật cửa sổ T giây quyết định, nên có thể điều chỉnh qua T và p, đổi lại hệ thống dễ báo giả hơn.
 
-Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: vòng 1–4 đều không vượt mô hình gốc trên tập test. Vòng 5 đạt khi tính trung bình hai seed: trên phiên s16 chụp tại phòng đặt camera, recall tăng từ 0,828 lên 0,862 và mAP50 từ 0,891 lên 0,907. Theo luật viết trước (trung bình ba seed) thì vòng 5 không đạt, và mAP50-95 giảm từ 0,659 xuống 0,544, tức khung kém khít. Vì vậy nhóm đánh giá PCN2 đạt có điều kiện: mô hình tinh chỉnh tìm thấy nhiều người hơn ở điều kiện khó tại hiện trường, nhưng kết quả dựa trên một phiên test, một cách tính được đổi sau khi xem test, và chưa ổn định giữa các seed. Vế cảnh bình thường không giảm chưa được đo riêng ở vòng 5; khi chạy thử trên Pi, mô hình tinh chỉnh vẫn báo động đúng khi người vào khu cấm và không báo khi người ở khu 0, 1 (mục 3.3.4).
+Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: vòng 1–4 đều không vượt mô hình gốc trên tập test. Vòng 5 đạt khi tính trung bình hai seed: trên phiên s16 chụp tại phòng đặt camera, recall tăng từ 0,828 lên 0,862 và mAP50 từ 0,891 lên 0,907. Theo luật viết trước (trung bình ba seed) thì vòng 5 không đạt, và mAP50-95 giảm từ 0,659 xuống 0,544, tức khung kém khít. Vì vậy nhóm đánh giá PCN2 đạt có điều kiện. Recall tăng khi đo ở ngưỡng cho F1 cao nhất; còn ở ngưỡng conf = 0,25 dùng trên Pi, hai mô hình bỏ sót gần như nhau (gốc 18, `v5_seed0` 21 trên 261 người) và `v5_seed0` có ít khung thừa hơn (69 so với 94, mục 3.3.3). Kết quả cũng dựa trên một phiên test, một cách tính được đổi sau khi xem test, và chưa ổn định giữa các seed. Vế cảnh bình thường không giảm chưa được đo riêng ở vòng 5; khi chạy thử trên Pi, mô hình tinh chỉnh vẫn báo động đúng khi người vào khu cấm và không báo khi người ở khu 0, 1 (mục 3.3.4).
 
 Hai yêu cầu PCN6 và PCN7 cũng đạt (mục 3.4). Hệ thống vẫn báo động và nhận xác nhận khi router mất Internet, vì broker chạy ngay trên Pi và bản tin chỉ đi qua router. Broker chỉ nhận thiết bị có tài khoản; ESP32 không giả được trạng thái do Pi gửi, và Pi cũng không giả được ACK của ESP32. Mỗi phép thử chỉ làm một lần.
 
@@ -405,7 +406,7 @@ Hai yêu cầu PCN6 và PCN7 cũng đạt (mục 3.4). Hệ thống vẫn báo �
 Các hạn chế của hệ thống:
 
 - **Khu cấm theo hướng nhìn.** Mỗi khu là một dải dọc của khung hình, ứng với một hướng nhìn từ camera chứ không phải một vùng trên sàn (mục 2.3.3). Hệ thống chỉ phù hợp khi khu cấm nằm về một phía của căn phòng theo hướng nhìn của camera. Người đứng sát ranh giới hai khu có thể bị xếp sang khu bên cạnh, vì tay chân vung ra làm lệch tâm khung người.
-- **Mô hình và dữ liệu.** Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh đang dùng (`v5_seed0`) chỉ hơn mô hình gốc về recall và mAP50, còn khung vẽ kém khít hơn, và kết quả chưa ổn định giữa các seed. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
+- **Mô hình và dữ liệu.** Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh đang dùng (`v5_seed0`) chỉ hơn mô hình gốc về recall và mAP50 khi đo ở ngưỡng cho F1 cao nhất; ở ngưỡng conf = 0,25 trên Pi, hai mô hình bỏ sót gần như nhau. Khung của `v5_seed0` kém khít hơn, và kết quả chưa ổn định giữa các seed. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
 - **Tham số cửa sổ.** Các thử nghiệm dùng tham số tạm T = 2 s, K_min = 5, p = 0,5, n_min = 8, conf = 0,25, chọn theo kinh nghiệm và chưa được tối ưu (mục 3.5.1). Bộ tham số này quyết định cả số báo động giả lẫn độ trễ cảnh báo, nên cần chọn lại theo từng nơi lắp đặt.
 - **Giám sát camera.** Phương pháp dựa trên độ chi tiết ảnh không phát hiện được vật che mỏng hoặc che một phần, và có thể coi người đứng sát camera là camera bị che. Hệ thống chưa phát hiện được camera bị che ngắn nhưng lặp lại nhiều lần, camera bị mờ hay bị xoay hướng. Người đã ở trong khu cấm từ lúc chương trình khởi động được báo kèm nhãn "xâm nhập sau mất quan sát".
 - **Vận hành.** Chương trình đã chạy dưới dạng dịch vụ systemd có watchdog (mục 3.5.5), nhưng mỗi phép thử dịch vụ chỉ làm một lần và chưa thử rút điện. Sau khi bật Pi, chương trình cần 65–90 giây mới sẵn sàng, trong thời gian đó hệ thống chưa canh gác. Một lần vòng lặp chính bị treo đã được watchdog chạy lại nhưng chưa rõ nguyên nhân, và Pi chưa lưu log qua các lần khởi động nên khó tìm lại lỗi cũ. Raspberry Pi 4 không có đồng hồ thời gian thực, nên nếu khởi động lúc router không có Internet thì giờ trong log và bản tin có thể sai cho tới khi đồng bộ được. Hệ thống chưa lưu ảnh bằng chứng khi có cảnh báo, và log của chương trình mới chỉ in ra màn hình, chưa được ghi ra file theo kiểu ghi vòng để giới hạn dung lượng trên thẻ nhớ. Khi Pi tắt hẳn mà WiFi vẫn còn, đèn của trạm ESP32 ngừng nháy vài giây mỗi lần thử kết nối lại broker (mục 2.6.5).
@@ -429,6 +430,6 @@ Các hạn chế của phép đánh giá:
 
 ## 3.7 Kết luận chương 3
 
-Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng thật và đo các chỉ tiêu đặt ra. Raspberry Pi 4 chạy YOLO11n NCNN ở ảnh 320 điểm ảnh đạt trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 8,2 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo ESP32: cả 8 lần thử 7 kịch bản sự cố đều đúng, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây; chương trình chạy dưới dạng dịch vụ tự khởi động cùng Pi và tự chạy lại khi bị dừng hoặc bị treo; hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được kết nối không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Năm vòng tinh chỉnh YOLO11n cho thấy vượt mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: mô hình vòng 5 tăng recall ở điều kiện khó tại phòng đặt camera, nhưng chỉ đạt khi đổi cách tính sau khi đã xem kết quả test, và khung vẽ kém khít hơn mô hình gốc.
+Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng thật và đo các chỉ tiêu đặt ra. Raspberry Pi 4 chạy YOLO11n NCNN ở ảnh 320 điểm ảnh đạt trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 6,8–8,3 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo ESP32: cả 8 lần thử 7 kịch bản sự cố đều đúng, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây; chương trình chạy dưới dạng dịch vụ tự khởi động cùng Pi và tự chạy lại khi bị dừng hoặc bị treo; hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được kết nối không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Năm vòng tinh chỉnh YOLO11n cho thấy vượt mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: mô hình vòng 5 tăng recall ở điều kiện khó tại phòng đặt camera khi đo ở ngưỡng cho F1 cao nhất, nhưng chỉ đạt khi đổi cách tính sau khi đã xem kết quả test; ở ngưỡng dùng trên Pi, nó bỏ sót gần như mô hình gốc, ít khung thừa hơn nhưng khung vẽ kém khít hơn.
 
 Đối chiếu với Bảng 2.2, các yêu cầu PCN3 đến PCN8 đã đạt (PCN3 chỉ yêu cầu đo được số báo động giả), PCN2 đạt có điều kiện, còn PCN1 chưa chứng minh được vì số lượt đo ít. Phần lớn phép thử chỉ làm một lần, và các phép đo dài (độ trễ, chạy liên tục, kịch bản sự cố) làm với mô hình gốc trước khi hệ thống chuyển sang mô hình tinh chỉnh; các giới hạn này đã nêu ở mục 3.6.2. Phần Kết luận tiếp theo tổng kết những gì đồ án đã làm được so với đề cương và hướng phát triển của hệ thống.
