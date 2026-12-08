@@ -288,7 +288,7 @@ Bảng 1.6: Thông số chính của Raspberry Pi 4 Model B
 | --- | --- |
 | Bộ xử lý | Broadcom BCM2711, 4 nhân ARM Cortex-A72 64 bit |
 | Xung nhịp | 1,5 GHz trên các bo đời đầu; 1,8 GHz trên các bo đời sau (bo của nhóm chạy 1.800 MHz) |
-| RAM | 1, 2, 4 hoặc 8 GB LPDDR4 tùy phiên bản [cần bổ sung: bo của nhóm có bao nhiêu GB] |
+| RAM | 1, 2, 4 hoặc 8 GB LPDDR4 tùy phiên bản (bo của nhóm có 4 GB) |
 | Kết nối mạng | Gigabit Ethernet; WiFi 802.11ac băng tần 2,4 GHz và 5 GHz; Bluetooth 5.0 |
 | Cổng USB | 2 cổng USB 3.0, 2 cổng USB 2.0 |
 | Hiển thị | 2 cổng micro-HDMI |

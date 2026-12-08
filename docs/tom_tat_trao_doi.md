@@ -84,14 +84,15 @@ Các câu hỏi đã hỏi, câu trả lời đã thống nhất và lý do. Đ�
 
 ## Còn chờ / việc tiếp theo
 
-Cập nhật 06/12. Đã xong: mọi module Pi kể cả `stream` (83 test), lưu trạng thái quan sát vào `state.json`, Mosquitto có tài khoản và ACL (PR #36, #38), firmware MQTT (PR #37), lõi đầu-cuối chạy trên phần cứng thật với mô hình gốc. (27/11) `deploy/safecam.service` xong, thử trên Pi (`docs/do_dac/dich_vu.md`). Đã cắt: `tools/calibrate_zones.py`, `tools/latency_led.py`, chọn tham số trên val, ảnh bằng chứng, log ghi vòng (dòng 25/11).
+Cập nhật 08/12. Đã xong: mọi module Pi kể cả `stream` (83 test), lưu trạng thái quan sát vào `state.json`, Mosquitto có tài khoản và ACL (PR #36, #38), firmware MQTT (PR #37), lõi đầu-cuối chạy trên phần cứng thật với mô hình gốc. (27/11) `deploy/safecam.service` xong, thử trên Pi (`docs/do_dac/dich_vu.md`). Đã cắt: `tools/calibrate_zones.py`, `tools/latency_led.py`, chọn tham số trên val, ảnh bằng chứng, log ghi vòng (dòng 25/11).
 
 - (02/12) Vòng 1 xong (PR #58): kết quả test và ảnh so sánh trong `docs/do_dac/mo_hinh_test.md`.
-- (03/12) Vòng 2 xong (nhánh `feat/finetune-v2`): `v2b_seed0` thua gốc trên WiseNET (dòng 03/12). Còn ghi kết quả vào `docs/do_dac/`.
-- (05/12) Vòng 3 xong: `v3_seed1` thua gốc trên test s10, Pi giữ gốc (dòng 05/12). Còn ghi kết quả vòng 2, 3 vào `docs/do_dac/`.
-- (06/12) Vòng 4 xong: cổng val đạt sát, test s15 không đạt, Pi giữ gốc (dòng 06/12). Còn ghi kết quả vòng 4 vào `docs/do_dac/`.
-- **Việc chính (Trung Anh): vòng 5** (dòng 06/12). ~~Ghi luật~~ (06/12) → ~~chụp **s16**~~ (07/12, 220 ảnh, nhiều góc nhìn, nhóm giữ) → ~~gán nháp + soát tay → `build_dataset.py` → gộp COCO → train v5, 3 seed → cổng val (đạt) → test s16~~ (07/12, luật 3 seed không đạt, nhóm đổi sang 2 seed, chọn `v5_seed0`) → ~~tải `runs_v5.zip`, xóa máy thuê → xuất NCNN, chạy thử `v5_seed0` trên Pi~~ (08/12, đạt) → nhánh `feat/model-v5` đổi `model:` trong `config/detection.yaml`, PR; Pi `git checkout config/detection.yaml && git pull` → (nếu kịp) chạy nền 4–6 giờ với v5 → ghi `docs/do_dac/`. Mốc dừng trưa 12/12; hạn nộp 16/12.
+- (03/12) Vòng 2 xong (nhánh `feat/finetune-v2`): `v2b_seed0` thua gốc trên WiseNET (dòng 03/12). Kết quả đã ghi (PR #61).
+- (05/12) Vòng 3 xong: `v3_seed1` thua gốc trên test s10, Pi giữ gốc (dòng 05/12). Kết quả đã ghi (PR #61).
+- (06/12) Vòng 4 xong: cổng val đạt sát, test s15 không đạt, Pi giữ gốc (dòng 06/12). Kết quả đã ghi (PR #61).
+- **Việc chính (Trung Anh): vòng 5** (dòng 06/12). ~~Ghi luật~~ (06/12) → ~~chụp **s16**~~ (07/12, 220 ảnh, nhiều góc nhìn, nhóm giữ) → ~~gán nháp + soát tay → `build_dataset.py` → gộp COCO → train v5, 3 seed → cổng val (đạt) → test s16~~ (07/12, luật 3 seed không đạt, nhóm đổi sang 2 seed, chọn `v5_seed0`) → ~~tải `runs_v5.zip`, xóa máy thuê → xuất NCNN, chạy thử `v5_seed0` trên Pi~~ (08/12, đạt) → ~~nhánh `feat/model-v5` đổi `model:` trong `config/detection.yaml`~~ (PR #59) → ~~ghi `docs/do_dac/`~~ (PR #61, `mo_hinh_vong2_5.md`) → Pi `git checkout config/detection.yaml && git pull` → (nếu kịp) chạy nền 4–6 giờ với v5. Mốc dừng trưa 12/12; hạn nộp 16/12.
 - **Phương án A (song song):** viết mục 3.3.3, PCN2, kết luận trong quyển từ `docs/do_dac/mo_hinh_test.md`; không đưa ảnh s04 vào quyển hay slide.
+- (08/12) Đã merge: PR #59 (Pi dùng `v5_seed0`), #60 (dữ liệu và fine-tune vòng 2–5), #61 (kết quả vòng 2–5, `docs/do_dac/mo_hinh_vong2_5.md`), #62 (bảng chia tập vòng 4, 5 trong `ml/README.md`), #63 (mục 3.3 và PCN2 trong quyển), #64 (chương 1 theo bản Word nhóm sửa tay), #65 (mục 2.4 chương 2), #66 (mục 3.5.5 dịch vụ systemd).
 
 - (23/11) Đã thử xong 7 kịch bản sự cố trên Pi, 8/8 lần đạt, kể cả K7 phần cảnh báo quan sát. (24/11) Đã chạy nền 6,4 giờ, 0 báo động giả. (24/11) Đã đo độ trễ 8 lượt: trung bình 1,31 s, 7/8 dưới 2 s (`docs/do_dac/do_tre.md`). Còn bổ sung khoảng cách người tới camera lúc đo.
 - (23/11) Một lần báo động khi người đã rời khu (có thể đứng sát vạch khu 1/2 hoặc nhận nhầm vật). Nếu lặp lại: mọi người ra khỏi khung, xem còn `alarm` không, chụp ảnh khu 2.
