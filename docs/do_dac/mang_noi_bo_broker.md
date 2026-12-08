@@ -32,7 +32,7 @@ Thử 08/12/2026 trên Pi, chương trình chạy dưới dạng dịch vụ `sa
 
 - Khoảng 16:52–16:56 dây WAN bị cắm nhầm vào cổng LAN nên router vẫn chưa có Internet (Pi và laptop cùng nhận `Destination Host Unreachable` từ `192.168.2.1`). Cắm đúng cổng WAN thì có lại: 17:02:53 ping nhận 3/3 gói, 38–45 ms.
 - SSH từ laptop bị `Connection reset` sau lần ping 16:51:29 dù Pi không mất WiFi: lỗi phía laptop, không ảnh hưởng hệ thống.
-- Trước lần thử, khoảng 16:43–16:47, Pi khởi động lại (dịch vụ `Starting` 16:44:24, `Sẵn sàng` 16:45:55, khôi phục `alarm` I87) và mất WiFi từ 16:46:14 tới 16:47:15; có lại WiFi thì ESP32 gửi ACK `I87`, `O26`. Chưa rõ nguyên nhân, không tính vào PCN6.
+- Trước lần thử, khoảng 16:43–16:47, Pi khởi động lại do dây nguồn của Pi bị lỏng, nhóm đã cắm lại (dịch vụ `Starting` 16:44:24, `Sẵn sàng` 16:45:55, khôi phục `alarm` I87). Pi mất WiFi từ 16:46:14 tới 16:47:15; có lại WiFi thì ESP32 gửi ACK `I87`, `O26`. Không tính vào PCN6.
 
 ## PCN7: phân quyền broker
 
