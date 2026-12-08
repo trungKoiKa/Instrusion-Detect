@@ -9,6 +9,7 @@
 const uint8_t OLED_SDA = 21;
 const uint8_t OLED_SCL = 22;
 const uint8_t OLED_ADDR = 0x3C;
+const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap nguoc tren bo)
 const uint32_t OLED_REFRESH_MS = 500; // ve lai toi da 2 lan/giay, du cho dong ho "X s truoc"
 
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
@@ -46,6 +47,7 @@ void oledBegin()
         Serial.println("[OLED] khong tim thay man hinh");
         return;
     }
+    oled.setRotation(OLED_ROTATION);
     oled.setTextWrap(false); // chu dai thi cat, khong tran xuong dong duoi
     oled.clearDisplay();
     oled.setTextColor(SSD1306_WHITE);
