@@ -1,6 +1,6 @@
 # CHƯƠNG 3: TRIỂN KHAI VÀ ĐÁNH GIÁ HOẠT ĐỘNG HỆ THỐNG
 
-Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ mục 3.3 (huấn luyện, đánh giá mô hình tinh chỉnh và chạy thử nó trên Pi), mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Hệ thống chỉ chuyển sang mô hình tinh chỉnh sau các thử nghiệm đó. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
+Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ mục 3.3 (huấn luyện, đánh giá mô hình tinh chỉnh và chạy thử nó trên Pi) và phép thử chạy khi không có Internet ở mục 3.4, mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Hệ thống chỉ chuyển sang mô hình tinh chỉnh sau các thử nghiệm đó. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
 
 ## 3.1 Mô hình thực nghiệm
 
@@ -18,10 +18,10 @@ Bảng 3.1: Phần cứng dùng trong thử nghiệm
 
 | Thiết bị | Thông số |
 | --- | --- |
-| Máy tính nhúng | Raspberry Pi 4, có tản nhiệt và quạt, nguồn 5 V 3 A, thẻ nhớ 32 GB [cần bổ sung: dung lượng RAM] |
+| Máy tính nhúng | Raspberry Pi 4 Model B, RAM 4 GB, có tản nhiệt và quạt, nguồn 5 V 3 A, thẻ nhớ 32 GB |
 | Camera | Logitech C270, USB, MJPG 640×480 30 fps |
 | Trạm cảnh báo | Bo mạch tự thiết kế, module ESP32-WROOM-32, 3 LED, còi, 4 nút |
-| Mạng | Router WiFi [cần bổ sung: tên router hoặc ghi "hotspot điện thoại"] |
+| Mạng | Router WiFi sẵn có, Pi và ESP32 cùng nối vào mạng WiFi nội bộ |
 
 Bảng 3.2: Phần mềm và phiên bản
 
@@ -32,8 +32,8 @@ Bảng 3.2: Phần mềm và phiên bản
 | NCNN | 1.0.20261020 |
 | PyTorch (CPU) | 2.15.0 |
 | OpenCV | 5.0.0.93 khi đo hiệu năng ngày 31/10; 4.14.0.94 từ ngày 23/11 (xem mục 3.2) |
-| Broker MQTT | Mosquitto [cần bổ sung: phiên bản, lấy bằng `mosquitto -h`] |
-| Thư viện MQTT trên Pi | paho-mqtt [cần bổ sung: phiên bản] |
+| Broker MQTT | Mosquitto 2.0.21 |
+| Thư viện MQTT trên Pi | paho-mqtt 2.1.0 |
 | Firmware ESP32 | Arduino framework trên PlatformIO, PubSubClient 2.8, ArduinoJson 7 |
 ## 3.2 Triển khai trên Raspberry Pi và đo hiệu năng
 
@@ -218,9 +218,11 @@ Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `ma
 
 [cần bổ sung: ảnh bo ESP32 đã hàn và lắp; ảnh ba trạng thái đèn: xanh, đỏ nháy, vàng nháy]
 
-[cần bổ sung: kết quả thử phân quyền: kết nối không mật khẩu bị từ chối; `safecam_esp32` gửi lên `safecam/cam01/state` bị chặn]
+**Thử phân quyền broker.** Ngày 08/12/2026, nhóm kiểm tra phân quyền bằng chính tài khoản cần kiểm. Kết nối không có tài khoản bị broker từ chối. Tài khoản `safecam_esp32` đăng nhập được nhưng không gửi được bản tin lên `safecam/cam01/state`, topic chỉ Pi được ghi: broker trả mã 135 (Not authorized) và bản tin không tới thiết bị nào. Cùng tài khoản đó gửi lên `safecam/alarm01/test`, thuộc nhánh ESP32 được ghi, thì thành công, chứng tỏ bản tin trước bị chặn do phân quyền chứ không do sai mật khẩu.
 
 Ngày 23/11/2026, nhóm chạy lõi hệ thống đầu cuối trên phần cứng thật với mô hình gốc. Người đi vào khu 2 hoặc 3 làm ESP32 nháy đỏ và còi kêu; bấm nút thì ESP32 gửi ACK một lần, Pi xác nhận, ESP32 ngừng gửi; người rời khu thì đèn về xanh. Nhóm lặp lại chu trình này nhiều lần trước khi thử các kịch bản sự cố. Người chỉ thoáng qua khu cấm thì trạng thái lên nghi ngờ rồi về bình thường, không báo động. Che camera làm ESP32 nháy vàng, bấm nút thì đèn vàng sáng, bỏ che thì về xanh. Dừng `main.py` làm ESP32 chuyển sang đỏ vàng xen kẽ, chạy lại thì về xanh.
+
+**Chạy khi không có Internet.** Ngày 08/12/2026, nhóm rút dây WAN của router; router vẫn bật và phát WiFi, nhưng lệnh `ping` từ Pi tới 8.8.8.8 không còn nhận được phản hồi. Người đi vào khu 3 vẫn làm hệ thống báo động: còi kêu, đèn đỏ nháy; bấm nút thì sự kiện được xác nhận, người rời khu thì sự kiện kết thúc. Trạm ESP32 không lần nào báo mất tín hiệu từ Pi. Phép thử dùng mô hình `v5_seed0`, chương trình chạy dưới dạng dịch vụ.
 
 ## 3.5 Đánh giá hoạt động hệ thống
 
@@ -394,15 +396,15 @@ Bảng 3.16: Đối chiếu yêu cầu và kết quả
 | PCN3 | Đo báo động giả mỗi giờ | 0 lần trong 6,4 giờ (≤ khoảng 0,47 lần/giờ, độ tin cậy 95%) | Đã đo |
 | PCN4 | 7 kịch bản sự cố | 8/8 lần thử đạt | Đạt |
 | PCN5 | ≥ 4 ảnh/giây, không hạ xung | 7,47 ảnh/giây khi chỉ chạy YOLO; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung trong 45 phút đo và 6,4 giờ chạy | Đạt |
-| PCN6 | Hoạt động khi không có Internet | [cần bổ sung: thử rút WAN] | [cần bổ sung] |
-| PCN7 | Tài khoản và phân quyền broker | [cần bổ sung: kết quả thử quyền] | [cần bổ sung] |
+| PCN6 | Hoạt động khi không có Internet | Rút dây WAN: vẫn báo động, còi kêu, xác nhận được; ESP32 không mất tín hiệu từ Pi | Đạt (thử 1 lần) |
+| PCN7 | Tài khoản và phân quyền broker | Không tài khoản: bị từ chối; `safecam_esp32` ghi lên topic trạng thái của Pi: bị chặn | Đạt phần đã thử (chưa thử Pi gửi ACK giả) |
 | PCN8 | Mất điện không hỏng file trạng thái | K13 đạt, kiểm thử tự động đạt | Đạt |
 
 Các yêu cầu về độ tin cậy khi có sự cố (PCN4, PCN8) và về tài nguyên của Raspberry Pi (PCN5) đã đạt. Với PCN5, tốc độ 7,47 ảnh/giây gần gấp đôi mức tối thiểu 4 ảnh/giây; chương trình chính chạy đủ thành phần đạt 8,2–8,3 ảnh/giây, kể cả khi bật luồng hình; nhiệt độ không vượt 51,1 °C khi có tản nhiệt và quạt. Yêu cầu PCN3 chỉ đòi hỏi đo được số báo động giả mỗi giờ; phép đo cho kết quả 0 lần trong 6,4 giờ, nhưng chỉ đủ kết luận tỷ lệ không quá khoảng 0,47 lần/giờ. Với PCN1, độ trễ trung bình 1,31 giây thấp hơn mức 2 giây, nhưng 8 lượt đo chưa đủ để khẳng định 95% số lần dưới 2 giây, và có một lượt 2,30 giây. Độ trễ này chủ yếu do luật cửa sổ T giây quyết định, nên có thể điều chỉnh qua T và p, đổi lại hệ thống dễ báo giả hơn.
 
 Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: vòng 1–4 đều không vượt mô hình gốc trên tập test. Vòng 5 đạt khi tính trung bình hai seed: trên phiên s16 chụp tại phòng đặt camera, recall tăng từ 0,828 lên 0,862 và mAP50 từ 0,891 lên 0,907. Theo luật viết trước (trung bình ba seed) thì vòng 5 không đạt, và mAP50-95 giảm từ 0,659 xuống 0,544, tức khung kém khít. Vì vậy nhóm đánh giá PCN2 đạt có điều kiện: mô hình tinh chỉnh tìm thấy nhiều người hơn ở điều kiện khó tại hiện trường, nhưng kết quả dựa trên một phiên test, một cách tính được đổi sau khi xem test, và chưa ổn định giữa các seed. Vế cảnh bình thường không giảm chưa được đo riêng ở vòng 5; khi chạy thử trên Pi, mô hình tinh chỉnh vẫn báo động đúng khi người vào khu cấm và không báo khi người ở khu 0, 1 (mục 3.3.4).
 
-[cần bổ sung: PCN6, PCN7 sau khi thử rút dây WAN và thử phân quyền broker]
+Hai yêu cầu PCN6 và PCN7 cũng đạt (mục 3.4). Hệ thống vẫn báo động và nhận xác nhận khi router mất Internet, vì broker chạy ngay trên Pi và bản tin chỉ đi qua router. Broker chỉ nhận thiết bị có tài khoản, và ESP32 không giả được trạng thái do Pi gửi. Vế còn lại của PCN7, Pi không giả được ACK, chưa được thử; mỗi phép thử chỉ làm một lần.
 
 ### 3.6.2 Hạn chế
 
@@ -433,4 +435,6 @@ Các hạn chế của phép đánh giá:
 
 ## 3.7 Kết luận chương 3
 
-[cần bổ sung sau khi hoàn thành 3.6]
+Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng thật và đo các chỉ tiêu đặt ra. Raspberry Pi 4 chạy YOLO11n NCNN ở ảnh 320 điểm ảnh đạt trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 8,2 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo ESP32: cả 8 lần thử 7 kịch bản sự cố đều đúng, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây; chương trình chạy dưới dạng dịch vụ tự khởi động cùng Pi và tự chạy lại khi bị dừng hoặc bị treo; hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được kết nối không có tài khoản cũng như việc ESP32 ghi lên topic của Pi. Năm vòng tinh chỉnh YOLO11n cho thấy vượt mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: mô hình vòng 5 tăng recall ở điều kiện khó tại phòng đặt camera, nhưng chỉ đạt khi đổi cách tính sau khi đã xem kết quả test, và khung vẽ kém khít hơn mô hình gốc.
+
+Đối chiếu với Bảng 2.2, các yêu cầu PCN3 đến PCN8 đã đạt (PCN3 chỉ yêu cầu đo được số báo động giả, PCN7 mới thử chiều ESP32), PCN2 đạt có điều kiện, còn PCN1 chưa chứng minh được vì số lượt đo ít. Phần lớn phép thử chỉ làm một lần, và các phép đo dài (độ trễ, chạy liên tục, kịch bản sự cố) làm với mô hình gốc trước khi hệ thống chuyển sang mô hình tinh chỉnh; các giới hạn này đã nêu ở mục 3.6.2. Phần Kết luận tiếp theo tổng kết những gì đồ án đã làm được so với đề cương và hướng phát triển của hệ thống.
