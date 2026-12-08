@@ -8,10 +8,6 @@ Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên ph�
 
 Hệ thống được lắp trong một phòng ở, camera đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m. Khung hình chia 4 khu dọc theo các mốc 160, 320, 480 điểm ảnh; khu 2 và 3 là khu cấm. Trạm cảnh báo ESP32 đặt trên bàn người trực, Raspberry Pi và router WiFi đặt gần camera.
 
-![Hình 3.1: Bố trí hiện trường: vị trí camera, vạch chia khu và trạm cảnh báo](hinh/h3_1_hien_truong.png)
-
-[cần bổ sung: ảnh hiện trường; ảnh chụp từ luồng hình (mục 2.3.5) có 4 khu và khung người, làm mờ mặt; kích thước phòng, khoảng cách từ camera tới tường đối diện]
-
 ### 3.1.2 Phần cứng và phần mềm
 
 Bảng 3.1: Phần cứng dùng trong thử nghiệm
@@ -39,9 +35,9 @@ Bảng 3.2: Phần mềm và phiên bản
 
 ### 3.2.1 Chương trình chính
 
-[cần bổ sung: ảnh chụp màn hình log `main.py` khi chạy, gồm các dòng `Sẵn sàng`, `Xâm nhập: alarm khu [2]`, `ACK: ...`, `Quan sát: lost ...`]
+Chương trình chính chạy bằng lệnh `python -m safecam.main` từ thư mục `pi/`. Trong giai đoạn phát triển, chương trình được chạy tay trong một phiên `tmux` để không bị dừng khi mất kết nối SSH; các phép đo ở mục 3.2.2, 3.2.3 và 3.5.2 đến 3.5.4 đều làm theo cách này. Từ ngày 27/11/2026, chương trình được cài thành dịch vụ systemd (`deploy/safecam.service`): Pi cắm điện là chương trình tự chạy, chương trình bị dừng đột ngột hoặc bị treo thì tự chạy lại. Cách hoạt động và kết quả thử dịch vụ được trình bày ở mục 3.5.5. Hình 3.1 là một đoạn log của chương trình chính khi chạy dưới dạng dịch vụ ngày 08/12/2026: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
 
-Chương trình chính chạy bằng lệnh `python -m safecam.main` từ thư mục `pi/`. Trong giai đoạn phát triển, chương trình được chạy tay trong một phiên `tmux` để không bị dừng khi mất kết nối SSH; các phép đo ở mục 3.2.2, 3.2.3 và 3.5.2 đến 3.5.4 đều làm theo cách này. Từ ngày 27/11/2026, chương trình được cài thành dịch vụ systemd (`deploy/safecam.service`): Pi cắm điện là chương trình tự chạy, chương trình bị dừng đột ngột hoặc bị treo thì tự chạy lại. Cách hoạt động và kết quả thử dịch vụ được trình bày ở mục 3.5.5.
+![Hình 3.1: Log của chương trình chính khi che camera rồi đi vào khu 2 (08/12, mô hình v5_seed0)](hinh/h3_log_main.png)
 
 ### 3.2.2 Hiệu năng YOLO11n trên Raspberry Pi 4
 
@@ -212,11 +208,13 @@ Buổi thử này chỉ cho thấy mô hình tinh chỉnh chạy được trong 
 
 Broker Mosquitto được cài trên Pi bằng gói `mosquitto` của hệ điều hành, chép file cấu hình `deploy/mosquitto/safecam.conf` vào `/etc/mosquitto/conf.d/` và file phân quyền `safecam.acl` vào `/etc/mosquitto/`. Ba tài khoản `safecam_pi`, `safecam_esp32`, `safecam_dev` được tạo bằng `mosquitto_passwd`. Các bước cài đặt chi tiết nằm trong `deploy/README.md`.
 
-Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `main.py` trên Pi, cửa sổ `mosquitto_sub` đăng nhập bằng tài khoản `safecam_dev` để xem mọi bản tin, và cổng Serial của ESP32 trên laptop.
+Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `main.py` trên Pi, cửa sổ `mosquitto_sub` đăng nhập bằng tài khoản `safecam_dev` để xem mọi bản tin, và cổng Serial của ESP32 trên laptop. Hình 3.5 là các bản tin nhận được trong cùng lần thử với Hình 3.1: mỗi khi trạng thái đổi, Pi gửi `state` mới, kèm `event` khi mở sự kiện; bấm nút thì ESP32 gửi `ack`, và Pi gửi lại `state` có mã vừa xác nhận trong `acked`.
 
-[cần bổ sung: ảnh log `mosquitto_sub` hoặc MQTTX khi có một sự kiện hoàn chỉnh: `event`, `state` alarm, `ack`, `state` acked]
+![Hình 3.5: Các bản tin MQTT trong cùng lần thử với Hình 3.1, xem bằng mosquitto_sub với tài khoản safecam_dev](hinh/h3_log_mqtt.png)
 
-[cần bổ sung: ảnh bo ESP32 đã hàn và lắp; ảnh ba trạng thái đèn: xanh, đỏ nháy, vàng nháy]
+Hình 3.6 là trạm cảnh báo sau khi hàn linh kiện: module ESP32-WROOM-32, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm, jack nguồn DC, nút RESET, FLASH và đầu cắm nạp chương trình. Trong ảnh, đèn xanh lá đang sáng, tức hệ thống ở trạng thái bình thường. Đoạn dây đỏ trên bo nối lại đường mạch từ điện trở kéo lên R8 tới nút SW2 (GPIO35) bị đứt sau khi chế tạo.
+
+![Hình 3.6: Trạm cảnh báo ESP32 sau khi hàn linh kiện](hinh/h3_bo_esp32.jpg)
 
 **Thử phân quyền broker.** Ngày 08/12/2026, nhóm kiểm tra phân quyền bằng chính tài khoản cần kiểm. Kết nối không có tài khoản bị broker từ chối. Tài khoản `safecam_esp32` đăng nhập được nhưng không gửi được bản tin lên `safecam/cam01/state`, topic chỉ Pi được ghi: broker trả mã 135 (Not authorized) và bản tin không tới thiết bị nào. Cùng tài khoản đó gửi lên `safecam/alarm01/test`, thuộc nhánh ESP32 được ghi, thì thành công, chứng tỏ bản tin trước bị chặn do phân quyền chứ không do sai mật khẩu. Thử tương tự với tài khoản `safecam_pi`: gửi ACK giả lên `safecam/alarm01/ack` bị chặn (mã 135), gửi lên `safecam/cam01/test` thì thành công.
 
@@ -243,7 +241,7 @@ Phép đo này xác định thời gian từ lúc người bước vào khu cấ
 - tA: khung đầu tiên mà đường giữa thân người (giữa hai vai) đã qua băng dính. Nhóm lấy giữa thân thay cho tay chân vì Pi xét khu theo tâm ngang của khung người (mục 2.3.3).
 - tB: khung đầu tiên đèn đỏ của ESP32 sáng.
 
-Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3. [cần bổ sung: khoảng cách từ người tới camera lúc thử]
+Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3.
 
 Bảng 3.10: Độ trễ cảnh báo của 8 lượt đo (24/11, mô hình gốc)
 
@@ -322,8 +320,6 @@ Bảng 3.13: Kết quả chạy liên tục 6,4 giờ (23–24/11, mô hình g�
 Sự kiện I22 xảy ra 3 giây sau khi chương trình khởi động, vì lúc đó có người đang ở trong khu 3. Sự kiện I23 xảy ra khi một thành viên nhóm đi vào khu 3. Cả hai được người trực xác nhận trong vòng 10 giây. Ba lần nghi ngờ cho thấy cửa sổ 2 giây đã làm đúng việc của nó: có những lần YOLO thấy người trong vài ảnh nhưng không đủ K_min ảnh, nên không gây báo động.
 
 Kết quả 0 báo động giả trong 6,4 giờ không có nghĩa là tỷ lệ báo giả bằng 0. Theo quy tắc "ba chia n" dùng cho trường hợp không quan sát thấy sự kiện nào, với độ tin cậy 95%, tỷ lệ báo giả thật không quá khoảng 3 / 6,4 ≈ 0,47 lần mỗi giờ. Phép thử cũng chỉ diễn ra một buổi tối, trong một phòng, ít người qua lại, và nguyên nhân từng sự kiện dựa vào lời người trực vì hệ thống chưa lưu ảnh bằng chứng.
-
-Trong một lần thử khác ngày 23/11, nhóm ghi nhận một lần báo động khi người đã rời khu, có thể do người đứng sát vạch giữa khu 1 và khu 2 hoặc do mô hình nhận nhầm vật [cần bổ sung: nếu lặp lại thì ghi nguyên nhân đã xác định].
 
 ### 3.5.4 Kịch bản sự cố
 
