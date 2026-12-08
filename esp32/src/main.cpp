@@ -5,6 +5,7 @@
 #include <vector>
 #include "pins.h"
 #include "secrets.h"
+#include "oled.h"
 
 // Kieu den va coi (docs/mqtt.md). LINK_LOST VA SHORT_BEEP do ESP32 tu bat khi mat Pi
 enum class Light
@@ -197,6 +198,7 @@ void handleState(const byte *payload, unsigned int len)
     }
     piLight = l; // chi ghi dieu Pi muon; decideOutputs() moi bat den
     piBuzzer = b;
+    screenParseState(doc); // OLED: lay ma su kien, khu, seq de hien thi
 
     pending.clear();
     for (JsonVariantConst v : doc["pending"].as<JsonArrayConst>())
@@ -388,6 +390,41 @@ void setup()
     mqtt.setCallback(onMessage);
     mqtt.setBufferSize(512); // mac dinh 256 byte: state dai hon bi bo ma khong bao loi
     Serial.println("alarm01: buoc 6 - nut ACK");
+    oledBegin(); // khong co man hinh thi chi in loi, van chay tiep
+}
+
+// OLED: doi kieu den dang bat sang kieu man hinh
+OledMode toOledMode(Light l)
+{
+    switch (l)
+    {
+    case Light::RED:
+        return OledMode::RED;
+    case Light::RED_BLINK:
+        return OledMode::RED_BLINK;
+    case Light::YELLOW:
+        return OledMode::YELLOW;
+    case Light::YELLOW_BLINK:
+        return OledMode::YELLOW_BLINK;
+    case Light::LINK_LOST:
+        return OledMode::LINK_LOST;
+    case Light::GREEN:
+    default:
+        return OledMode::GREEN;
+    }
+}
+
+// OLED: chep tinh trang ESP32 vao scr roi ve theo dung den dang bat
+void refreshOled()
+{
+    uint32_t now = millis();
+    scr.wifiOk = WiFi.status() == WL_CONNECTED;
+    scr.mqttOk = mqtt.connected();
+    scr.lastHbMs = gotHb ? lastHbMs : 0;
+    scr.piAlive = scr.mqttOk && gotHb && (now - lastHbMs < HB_TIMEOUT_MS); // giong decideOutputs()
+    scr.ackQueued = (uint8_t)ackIds.size();
+    scr.buzzerMutedLocal = localMute;
+    updateOled(toOledMode(currentLight));
 }
 
 void loop()
@@ -399,4 +436,5 @@ void loop()
     sendAcks();      // gui lap ACK moi giay
     decideOutputs(); // chon den/coi: theo Pi hay "mat Pi"
     updateOutputs(); // khong con delay
+    refreshOled();   // man hinh theo den, toi da 2 lan ve/giay
 }

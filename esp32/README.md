@@ -18,3 +18,7 @@ Bo nạp qua header P1 (TX0, RX0, GND), không có DTR/RTS nên không tự vào
 4. Bấm RESET để chạy code mới; xem log: `pio device monitor`.
 
 Mới khởi động, chưa có `hb` thì bo báo mất Pi vài giây: đúng thiết kế, không báo "bình thường" khi chưa nghe thấy Pi.
+
+## Màn hình OLED
+
+`src/oled.cpp`, `include/oled.h`: OLED 0,96" SSD1306 128×64, I2C `0x3C`, cắm vào header OLED (GND – 3V3 – SCL – SDA; SDA GPIO21, SCL GPIO22). Màn hình chỉ hiển thị, không đổi logic: nội dung chọn theo đúng kiểu đèn đang bật (an toàn, xâm nhập, mất hình, đã bấm nút, camera lỗi, mất Pi), kèm mã sự kiện, khu, tình trạng WiFi/MQTT/Pi. Vẽ lại tối đa 2 lần/giây. Không cắm màn hình thì Serial in `[OLED] khong tim thay man hinh`, firmware chạy như cũ. Màn 1,3" (SH1106) thì đổi sang thư viện `Adafruit_SH110X`.

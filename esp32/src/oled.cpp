@@ -1,0 +1,170 @@
+// Man hinh OLED: chon noi dung theo dung kieu den da quyet dinh => man hinh luon khop voi den
+// Font mac dinh khong co dau tieng Viet => hien thi khong dau.
+#include "oled.h"
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <stdarg.h>
+
+const uint8_t OLED_SDA = 21;
+const uint8_t OLED_SCL = 22;
+const uint8_t OLED_ADDR = 0x3C;
+const uint32_t OLED_REFRESH_MS = 500; // ve lai toi da 2 lan/giay, du cho dong ho "X s truoc"
+
+Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+bool oledOk = false;
+ScreenData scr;
+
+void screenParseState(JsonDocument &doc)
+{
+    // id co the la null: toan tu | tra ve gia tri mac dinh
+    strlcpy(scr.intrSt, doc["intr"]["st"] | "none", sizeof(scr.intrSt));
+    strlcpy(scr.intrId, doc["intr"]["id"] | "", sizeof(scr.intrId));
+    strlcpy(scr.obsSt, doc["obs"]["st"] | "ok", sizeof(scr.obsSt));
+    strlcpy(scr.obsId, doc["obs"]["id"] | "", sizeof(scr.obsId));
+    scr.pendingCount = doc["pending"].size();
+    scr.seq = doc["seq"] | 0;
+
+    scr.zones[0] = '\0';
+    for (JsonVariant z : doc["intr"]["zones"].as<JsonArray>())
+    {
+        char buf[5];
+        snprintf(buf, sizeof(buf), scr.zones[0] ? ",%d" : "%d", z.as<int>());
+        strlcat(scr.zones, buf, sizeof(scr.zones));
+    }
+}
+
+void oledBegin()
+{
+    Wire.begin(OLED_SDA, OLED_SCL);
+    Wire.setClock(400000); // 400 kHz: ve 1 khung ~25 ms
+    oledOk = oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR);
+    if (!oledOk)
+    {
+        // Khong co man hinh thi bo qua, firmware van chay nhu cu
+        Serial.println("[OLED] khong tim thay man hinh");
+        return;
+    }
+    oled.setTextWrap(false); // chu dai thi cat, khong tran xuong dong duoi
+    oled.clearDisplay();
+    oled.setTextColor(SSD1306_WHITE);
+    oled.setTextSize(1);
+    oled.setCursor(0, 0);
+    oled.println("SafeCam alarm01");
+    oled.println("Dang khoi dong...");
+    oled.display();
+}
+
+// Dong 1: tinh trang ket noi
+static void drawHeader()
+{
+    oled.setTextSize(1);
+    oled.setCursor(0, 0);
+    oled.printf("W:%s M:%s Pi:%s",
+                scr.wifiOk ? "OK" : "--",
+                scr.mqttOk ? "OK" : "--",
+                scr.piAlive ? "OK" : "--");
+    oled.drawFastHLine(0, 9, 128, SSD1306_WHITE);
+}
+
+// Tieu de chu to (size 2: toi da 10 ky tu), dao mau khi can bao dong
+static void drawTitle(const char *title, bool inverted)
+{
+    if (inverted)
+    {
+        oled.fillRect(0, 12, 128, 18, SSD1306_WHITE);
+        oled.setTextColor(SSD1306_BLACK);
+    }
+    oled.setTextSize(2);
+    oled.setCursor(2, 14);
+    oled.print(title);
+    oled.setTextColor(SSD1306_WHITE);
+    oled.setTextSize(1);
+}
+
+// row 0..3 cho 4 dong nho phia duoi (y = 33, 41, 49, 57), toi da 21 ky tu
+static void line(uint8_t row, const char *fmt, ...)
+{
+    char buf[22];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    oled.setCursor(0, 33 + row * 8);
+    oled.print(buf);
+}
+
+void updateOled(OledMode mode)
+{
+    if (!oledOk)
+        return;
+    static uint32_t lastDraw = 0;
+    if (lastDraw != 0 && millis() - lastDraw < OLED_REFRESH_MS)
+        return; // khong chan loop()
+    lastDraw = millis();
+
+    bool phase = ((millis() / 500) % 2) == 0; // nhay cung nhip voi LED
+    oled.clearDisplay();
+    drawHeader();
+
+    switch (mode)
+    {
+    case OledMode::RED_BLINK: // Uu tien 1: dang canh bao xam nhap
+        drawTitle("XAM NHAP!", phase);
+        line(0, "Su kien: %s", scr.intrId);
+        line(1, "Khu: %s", scr.zones);
+        if (scr.buzzerMutedLocal)
+            line(2, "Da tat coi tai cho");
+        line(3, "Bam nut de xac nhan");
+        break;
+
+    case OledMode::LINK_LOST: // Uu tien 2: mat tin hieu tu Pi
+        drawTitle("MAT PI", phase);
+        if (!scr.wifiOk)
+            line(0, "Mat WiFi");
+        else if (!scr.mqttOk)
+            line(0, "Mat ket noi broker");
+        else
+            line(0, "Pi khong gui nhip hb");
+        if (scr.lastHbMs)
+            line(1, "Nhip cuoi: %lus truoc", (unsigned long)((millis() - scr.lastHbMs) / 1000));
+        else
+            line(1, "Chua nhan nhip nao");
+        if (scr.ackQueued)
+            line(2, "ACK cho gui: %u ma", (unsigned)scr.ackQueued);
+        line(3, "Kiem tra Pi/router");
+        break;
+
+    case OledMode::YELLOW_BLINK: // Uu tien 3: canh bao quan sat chua xac nhan
+        drawTitle("MAT HINH", phase);
+        line(0, "Su kien: %s", scr.obsId);
+        line(1, "Camera bi che/mat anh");
+        if (scr.buzzerMutedLocal)
+            line(2, "Da tat coi tai cho");
+        line(3, "Bam nut de xac nhan");
+        break;
+
+    case OledMode::RED: // Uu tien 4: xam nhap da xac nhan, cho vang
+        drawTitle("DA BAM NUT", false);
+        line(0, "Xam nhap %s", scr.intrId);
+        line(1, "Khu: %s", scr.zones);
+        line(2, "Cho khu cam vang...");
+        break;
+
+    case OledMode::YELLOW: // Uu tien 5: mat quan sat, da xac nhan
+        drawTitle("CAMERA LOI", false);
+        line(0, "Su kien: %s (da XN)", scr.obsId);
+        line(1, "Cho camera nhin lai");
+        break;
+
+    case OledMode::GREEN: // Uu tien 6: binh thuong
+    default:
+        drawTitle("AN TOAN", false);
+        line(0, "Khong co canh bao");
+        if (scr.lastHbMs)
+            line(1, "Pi: nhip %lus truoc", (unsigned long)((millis() - scr.lastHbMs) / 1000));
+        line(3, "seq %lu", (unsigned long)scr.seq);
+        break;
+    }
+    oled.display();
+}
