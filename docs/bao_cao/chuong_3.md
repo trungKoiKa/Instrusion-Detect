@@ -105,7 +105,9 @@ Từ vòng 2, phiên s04 không được dùng nữa vì người trong ảnh kh
 
 Ngoài dữ liệu tự chụp, nhóm dùng hai nguồn công khai. Từ vòng 2, tập train được trộn thêm ảnh COCO 2017: khoảng 800 ảnh ở vòng 2, 3 và khoảng 3.000 ảnh ở vòng 4, 5, chỉ lấy ảnh cảnh trong nhà có 2–6 người, bỏ ảnh đám đông, chỉ giữ nhãn người. COCO là dữ liệu mà mô hình gốc đã học; trộn lại giúp mô hình không quên cách tách từng người khi học dữ liệu mới, nên COCO chỉ vào train, không dùng làm val hay test. Vòng 2 dùng 477 khung hình của bộ dữ liệu WiseNET (giấy phép CC0, camera trong nhà, 1.146 người) làm tập test.
 
-[cần bổ sung: Hình 3.3, ví dụ ảnh của từng điều kiện khó (người xa, bị che, quay lưng ở mép khung, cúi/ngồi), làm mờ mặt; không dùng ảnh s04 và ảnh người không mặc áo trong s09]
+Hình 3.3 là ví dụ ảnh trong các phiên train cho từng điều kiện khó mà nhóm muốn mô hình nhận tốt hơn; khung xanh lá là nhãn, mặt người đã được làm mờ.
+
+![Hình 3.3: Ví dụ các điều kiện khó trong tập train (phiên s08, s13), khung xanh lá là nhãn](hinh/h3_3_dieu_kien_kho.png)
 
 ### 3.3.2 Các vòng tinh chỉnh và luật chọn mô hình
 
@@ -194,7 +196,9 @@ Trên toàn tập test, mAP50-95 của mô hình tinh chỉnh thấp hơn mô h�
 
 Khi đọc Bảng 3.8 cần lưu ý thêm ba điểm. Thứ nhất, từ vòng 3 mỗi tập test chỉ có một phiên khoảng 220 ảnh, nên recall dao động khoảng ±0,02; chênh lệch nhỏ hơn mức này không đủ để kết luận. Ở vòng 5, recall trung bình 2 seed tăng 0,034, còn trung bình 3 seed chỉ tăng 0,014. Thứ hai, các phiên test đều lệch so với luật chụp đã đặt: s10 có camera bị xoay nhiều góc và cùng trang phục với s09 (val), nên cổng val gần trùng với test; s15 như đã nêu ở trên; s16 được nhóm cố ý đổi góc camera giữa phiên (ảnh 2–94 và 95–220 là hai góc nhìn), nhãn vẽ nháp bằng mô hình gốc, và áo phông trắng có thể trùng với s15 nay đã ở trong train. Thứ ba, P và R lấy ở ngưỡng cho F1 cao nhất, nên không phản ánh đúng số người bị bỏ sót ở ngưỡng conf = 0,25 trên Pi.
 
-[cần bổ sung: Hình so sánh kết quả phát hiện của mô hình gốc và `v5_seed0` trên cùng ảnh s16 cho từng điều kiện khó, làm mờ mặt]
+Hình 3.5 so sánh kết quả của mô hình gốc và `v5_seed0` trên cùng ảnh s16, ở ngưỡng conf = 0,25 như khi chạy trên Pi. Khung xanh dương là phát hiện khớp với một nhãn (IoU ≥ 0,5), khung đỏ là phát hiện không khớp nhãn nào. `v5_seed0` nhận được người ở xa trong khung cửa mà mô hình gốc bỏ sót, và không vẽ khung lên chiếc ghế như mô hình gốc khi người cúi sau bàn. Ngược lại, với người ló nửa ở mép khung, khung của `v5_seed0` kéo dài xuống quá phần được gán nhãn nên không khớp; với hai người che nhau, mỗi mô hình có ảnh nhận đủ cả hai người và có ảnh sót một người. Trên cả 220 ảnh s16 ở ngưỡng này, mô hình gốc nhận đúng 243 trong 261 người, sót 18, có 94 khung không khớp nhãn; `v5_seed0` nhận đúng 240, sót 21, có 69 khung không khớp. Khung không khớp gồm cả khung trùng và khung lệch so với nhãn, không chỉ khung đặt lên đồ vật. Như vậy ở ngưỡng dùng trên Pi, hai mô hình bỏ sót gần như nhau và `v5_seed0` có ít khung thừa hơn; mức tăng recall ở Bảng 3.8, đo ở ngưỡng cho F1 cao nhất, không còn thấy rõ ở ngưỡng 0,25.
+
+![Hình 3.5: Kết quả phát hiện của mô hình gốc và v5_seed0 trên cùng ảnh s16 (conf = 0,25); xanh lá là nhãn, xanh dương là phát hiện khớp nhãn, đỏ là phát hiện không khớp](hinh/h3_5_so_sanh_goc_v5.png)
 
 ### 3.3.4 Chạy thử mô hình tinh chỉnh trên Raspberry Pi
 
@@ -208,13 +212,13 @@ Buổi thử này chỉ cho thấy mô hình tinh chỉnh chạy được trong 
 
 Broker Mosquitto được cài trên Pi bằng gói `mosquitto` của hệ điều hành, chép file cấu hình `deploy/mosquitto/safecam.conf` vào `/etc/mosquitto/conf.d/` và file phân quyền `safecam.acl` vào `/etc/mosquitto/`. Ba tài khoản `safecam_pi`, `safecam_esp32`, `safecam_dev` được tạo bằng `mosquitto_passwd`. Các bước cài đặt chi tiết nằm trong `deploy/README.md`.
 
-Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `main.py` trên Pi, cửa sổ `mosquitto_sub` đăng nhập bằng tài khoản `safecam_dev` để xem mọi bản tin, và cổng Serial của ESP32 trên laptop. Hình 3.5 là các bản tin nhận được trong cùng lần thử với Hình 3.1: mỗi khi trạng thái đổi, Pi gửi `state` mới, kèm `event` khi mở sự kiện; bấm nút thì ESP32 gửi `ack`, và Pi gửi lại `state` có mã vừa xác nhận trong `acked`.
+Khi thử nghiệm, nhóm theo dõi đồng thời ba nguồn log: log của `main.py` trên Pi, cửa sổ `mosquitto_sub` đăng nhập bằng tài khoản `safecam_dev` để xem mọi bản tin, và cổng Serial của ESP32 trên laptop. Hình 3.6 là các bản tin nhận được trong cùng lần thử với Hình 3.1: mỗi khi trạng thái đổi, Pi gửi `state` mới, kèm `event` khi mở sự kiện; bấm nút thì ESP32 gửi `ack`, và Pi gửi lại `state` có mã vừa xác nhận trong `acked`.
 
-![Hình 3.5: Các bản tin MQTT trong cùng lần thử với Hình 3.1, xem bằng mosquitto_sub với tài khoản safecam_dev](hinh/h3_log_mqtt.png)
+![Hình 3.6: Các bản tin MQTT trong cùng lần thử với Hình 3.1, xem bằng mosquitto_sub với tài khoản safecam_dev](hinh/h3_log_mqtt.png)
 
-Hình 3.6 là trạm cảnh báo sau khi hàn linh kiện: module ESP32-WROOM-32, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm, jack nguồn DC, nút RESET, FLASH và đầu cắm nạp chương trình. Trong ảnh, đèn xanh lá đang sáng, tức hệ thống ở trạng thái bình thường. Đoạn dây đỏ trên bo nối lại đường mạch từ điện trở kéo lên R8 tới nút SW2 (GPIO35) bị đứt sau khi chế tạo.
+Hình 3.7 là trạm cảnh báo sau khi hàn linh kiện: module ESP32-WROOM-32, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm, jack nguồn DC, nút RESET, FLASH và đầu cắm nạp chương trình. Trong ảnh, đèn xanh lá đang sáng, tức hệ thống ở trạng thái bình thường. Đoạn dây đỏ trên bo nối lại đường mạch từ điện trở kéo lên R8 tới nút SW2 (GPIO35) bị đứt sau khi chế tạo.
 
-![Hình 3.6: Trạm cảnh báo ESP32 sau khi hàn linh kiện](hinh/h3_bo_esp32.jpg)
+![Hình 3.7: Trạm cảnh báo ESP32 sau khi hàn linh kiện](hinh/h3_bo_esp32.jpg)
 
 **Thử phân quyền broker.** Ngày 08/12/2026, nhóm kiểm tra phân quyền bằng chính tài khoản cần kiểm. Kết nối không có tài khoản bị broker từ chối. Tài khoản `safecam_esp32` đăng nhập được nhưng không gửi được bản tin lên `safecam/cam01/state`, topic chỉ Pi được ghi: broker trả mã 135 (Not authorized) và bản tin không tới thiết bị nào. Cùng tài khoản đó gửi lên `safecam/alarm01/test`, thuộc nhánh ESP32 được ghi, thì thành công, chứng tỏ bản tin trước bị chặn do phân quyền chứ không do sai mật khẩu. Thử tương tự với tài khoản `safecam_pi`: gửi ACK giả lên `safecam/alarm01/ack` bị chặn (mã 135), gửi lên `safecam/cam01/test` thì thành công.
 
