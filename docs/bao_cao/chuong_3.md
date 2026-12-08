@@ -149,7 +149,9 @@ Bảng 3.7: Kết quả trên tập val
 
 Ở vòng 1, val s03 quá dễ: mỗi ảnh một người cao khoảng 85% khung hình, mô hình gốc đã đạt mAP50 0,995, nên val không phân biệt được hai mô hình (recall của mô hình gốc trên s03 không được ghi lại). Từ vòng 2, val được thay bằng các phiên khó hơn. Ở vòng 2, trên val s07 và s08 gộp, v2a đạt mAP50-95 0,809 ± 0,006, recall 0,910; v2b đạt 0,804 ± 0,008, recall 0,930; chênh 0,005 nhỏ hơn một độ lệch chuẩn nên nhóm chọn v2b theo recall, lấy seed 0. Ở vòng 3, cổng đạt nhờ seed 1 có recall cao bất thường so với hai seed còn lại (0,720 và 0,703). Ở vòng 4, cổng đạt sát: chênh 0,012, nhỏ hơn mức dao động khoảng ±0,02 của tập val. Ở vòng 5, cả 3 seed đều có recall trên val cao hơn mô hình gốc.
 
-[cần bổ sung: đường cong loss và mAP theo epoch của `v5_seed0`]
+Hình 3.4 vẽ quá trình huấn luyện của `v5_seed0`, mô hình được đưa lên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5_seed0` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
+
+![Hình 3.4: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5_seed0](hinh/h3_4_duong_cong_v5.png)
 
 ### 3.3.3 So sánh mô hình gốc và mô hình tinh chỉnh trên tập test
 
