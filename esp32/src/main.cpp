@@ -391,6 +391,7 @@ void setup()
     mqtt.setBufferSize(512); // mac dinh 256 byte: state dai hon bi bo ma khong bao loi
     Serial.println("alarm01: buoc 6 - nut ACK");
     oledBegin(); // khong co man hinh thi chi in loi, van chay tiep
+    pinMode(BTN_NEXT, INPUT_PULLUP); // SW3: them keo len trong chip (GPIO32 co), phong duong R9 hong
 }
 
 // OLED: doi kieu den dang bat sang kieu man hinh
@@ -436,6 +437,12 @@ void handlePageButton()
     static uint32_t lastChangeMs = 0;
     bool pressed = digitalRead(BTN_NEXT) == LOW;
     uint32_t now = millis();
+    static bool lastRaw = false; // in muc chan moi khi doi, de biet nut co toi chip khong
+    if (pressed != lastRaw)
+    {
+        lastRaw = pressed;
+        Serial.printf("SW3 (GPIO32): %s\n", pressed ? "nhan" : "nha");
+    }
     if (pressed != lastPressed && now - lastChangeMs > DEBOUNCE_MS)
     {
         lastChangeMs = now;
