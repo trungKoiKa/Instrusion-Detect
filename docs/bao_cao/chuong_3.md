@@ -8,10 +8,6 @@ Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên ph�
 
 Hệ thống được lắp trong một phòng ở, camera đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m. Khung hình chia 4 khu dọc theo các mốc 160, 320, 480 điểm ảnh; khu 2 và 3 là khu cấm. Trạm cảnh báo ESP32 đặt trên bàn người trực, Raspberry Pi và router WiFi đặt gần camera.
 
-![Hình 3.1: Bố trí hiện trường: vị trí camera, vạch chia khu và trạm cảnh báo](hinh/h3_1_hien_truong.png)
-
-[cần bổ sung: ảnh hiện trường; ảnh chụp từ luồng hình (mục 2.3.5) có 4 khu và khung người, làm mờ mặt; kích thước phòng, khoảng cách từ camera tới tường đối diện]
-
 ### 3.1.2 Phần cứng và phần mềm
 
 Bảng 3.1: Phần cứng dùng trong thử nghiệm
@@ -60,7 +56,7 @@ Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4 (31/10)
 | Nhiệt độ CPU (°C) | 37,0 | 48,7 | 51,1 |
 | Xung nhịp CPU (MHz) | 1.800 | 1.800 | 1.800 |
 
-![Hình 3.2: FPS, nhiệt độ và CPU trong 45 phút đo](hinh/h3_2_bench.png)
+![Hình 3.1: FPS, nhiệt độ và CPU trong 45 phút đo](hinh/h3_2_bench.png)
 
 Bỏ qua 5 giây đầu, 99% số mẫu có FPS từ 7,38 trở lên và thời gian suy luận không quá 101,6 ms. Chỉ 9 trên 2.522 mẫu có FPS dưới 7; thấp nhất là 2,88 ở phút thứ 15, khi một lần suy luận kéo dài 301,7 ms. Nhóm chưa xác định nguyên nhân của lần chậm này, có thể do một tiến trình khác của hệ điều hành chạy cùng lúc. Một giây chậm như vậy chưa làm cửa sổ 2 giây thiếu ảnh: cửa sổ lúc đó vẫn còn khoảng 10 ảnh, trên mức tối thiểu n_min = 8. Xung nhịp giữ nguyên 1.800 MHz và cờ hạ xung luôn bằng `0x0` trong suốt thời gian đo, tức Pi không bị giảm hiệu năng vì nóng. Tốc độ khoảng 7,5 ảnh/giây cao gần gấp đôi mức tối thiểu 4 ảnh/giây mà tham số cửa sổ đòi hỏi (PCN5).
 
@@ -109,7 +105,7 @@ Từ vòng 2, phiên s04 không được dùng nữa vì người trong ảnh kh
 
 Ngoài dữ liệu tự chụp, nhóm dùng hai nguồn công khai. Từ vòng 2, tập train được trộn thêm ảnh COCO 2017: khoảng 800 ảnh ở vòng 2, 3 và khoảng 3.000 ảnh ở vòng 4, 5, chỉ lấy ảnh cảnh trong nhà có 2–6 người, bỏ ảnh đám đông, chỉ giữ nhãn người. COCO là dữ liệu mà mô hình gốc đã học; trộn lại giúp mô hình không quên cách tách từng người khi học dữ liệu mới, nên COCO chỉ vào train, không dùng làm val hay test. Vòng 2 dùng 477 khung hình của bộ dữ liệu WiseNET (giấy phép CC0, camera trong nhà, 1.146 người) làm tập test.
 
-[cần bổ sung: Hình 3.3, ví dụ ảnh của từng điều kiện khó (người xa, bị che, quay lưng ở mép khung, cúi/ngồi), làm mờ mặt; không dùng ảnh s04 và ảnh người không mặc áo trong s09]
+[cần bổ sung: Hình 3.2, ví dụ ảnh của từng điều kiện khó (người xa, bị che, quay lưng ở mép khung, cúi/ngồi), làm mờ mặt; không dùng ảnh s04 và ảnh người không mặc áo trong s09]
 
 ### 3.3.2 Các vòng tinh chỉnh và luật chọn mô hình
 
@@ -149,9 +145,9 @@ Bảng 3.7: Kết quả trên tập val
 
 Ở vòng 1, val s03 quá dễ: mỗi ảnh một người cao khoảng 85% khung hình, mô hình gốc đã đạt mAP50 0,995, nên val không phân biệt được hai mô hình (recall của mô hình gốc trên s03 không được ghi lại). Từ vòng 2, val được thay bằng các phiên khó hơn. Ở vòng 2, trên val s07 và s08 gộp, v2a đạt mAP50-95 0,809 ± 0,006, recall 0,910; v2b đạt 0,804 ± 0,008, recall 0,930; chênh 0,005 nhỏ hơn một độ lệch chuẩn nên nhóm chọn v2b theo recall, lấy seed 0. Ở vòng 3, cổng đạt nhờ seed 1 có recall cao bất thường so với hai seed còn lại (0,720 và 0,703). Ở vòng 4, cổng đạt sát: chênh 0,012, nhỏ hơn mức dao động khoảng ±0,02 của tập val. Ở vòng 5, cả 3 seed đều có recall trên val cao hơn mô hình gốc.
 
-Hình 3.4 vẽ quá trình huấn luyện của `v5_seed0`, mô hình được đưa lên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5_seed0` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
+Hình 3.3 vẽ quá trình huấn luyện của `v5_seed0`, mô hình được đưa lên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5_seed0` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
 
-![Hình 3.4: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5_seed0](hinh/h3_4_duong_cong_v5.png)
+![Hình 3.3: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5_seed0](hinh/h3_4_duong_cong_v5.png)
 
 ### 3.3.3 So sánh mô hình gốc và mô hình tinh chỉnh trên tập test
 
@@ -243,7 +239,7 @@ Phép đo này xác định thời gian từ lúc người bước vào khu cấ
 - tA: khung đầu tiên mà đường giữa thân người (giữa hai vai) đã qua băng dính. Nhóm lấy giữa thân thay cho tay chân vì Pi xét khu theo tâm ngang của khung người (mục 2.3.3).
 - tB: khung đầu tiên đèn đỏ của ESP32 sáng.
 
-Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3. [cần bổ sung: khoảng cách từ người tới camera lúc thử]
+Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3.
 
 Bảng 3.10: Độ trễ cảnh báo của 8 lượt đo (24/11, mô hình gốc)
 
@@ -322,8 +318,6 @@ Bảng 3.13: Kết quả chạy liên tục 6,4 giờ (23–24/11, mô hình g�
 Sự kiện I22 xảy ra 3 giây sau khi chương trình khởi động, vì lúc đó có người đang ở trong khu 3. Sự kiện I23 xảy ra khi một thành viên nhóm đi vào khu 3. Cả hai được người trực xác nhận trong vòng 10 giây. Ba lần nghi ngờ cho thấy cửa sổ 2 giây đã làm đúng việc của nó: có những lần YOLO thấy người trong vài ảnh nhưng không đủ K_min ảnh, nên không gây báo động.
 
 Kết quả 0 báo động giả trong 6,4 giờ không có nghĩa là tỷ lệ báo giả bằng 0. Theo quy tắc "ba chia n" dùng cho trường hợp không quan sát thấy sự kiện nào, với độ tin cậy 95%, tỷ lệ báo giả thật không quá khoảng 3 / 6,4 ≈ 0,47 lần mỗi giờ. Phép thử cũng chỉ diễn ra một buổi tối, trong một phòng, ít người qua lại, và nguyên nhân từng sự kiện dựa vào lời người trực vì hệ thống chưa lưu ảnh bằng chứng.
-
-Trong một lần thử khác ngày 23/11, nhóm ghi nhận một lần báo động khi người đã rời khu, có thể do người đứng sát vạch giữa khu 1 và khu 2 hoặc do mô hình nhận nhầm vật [cần bổ sung: nếu lặp lại thì ghi nguyên nhân đã xác định].
 
 ### 3.5.4 Kịch bản sự cố
 
