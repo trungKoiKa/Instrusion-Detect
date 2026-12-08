@@ -204,51 +204,59 @@ Nhóm không đưa điều kiện thiếu sáng vào phạm vi. Xử lý ảnh t
 
 ### 2.4.2 Thu thập dữ liệu theo phiên
 
-Dữ liệu được chụp bằng chính chiếc C270, đặt đúng vị trí triển khai. Nhóm viết công cụ `tools/capture_frames.py` để tự chụp 2 ảnh mỗi giây trong 110 giây, tức khoảng 220 ảnh cho mỗi lần chạy. Mỗi lần chạy gọi là một **phiên**. Công cụ mở camera qua đúng mô-đun `camera.py` của chương trình chính, nên ảnh thu được có cùng định dạng, độ phân giải và tần số điện lưới như lúc chạy thật.
+Dữ liệu được chụp bằng chính chiếc C270. Nhóm viết công cụ `tools/capture_frames.py`; công cụ mở camera qua đúng mô-đun `camera.py` của chương trình chính, nên ảnh thu được có cùng định dạng, độ phân giải và tần số điện lưới như lúc chạy thật. Mỗi lần chạy công cụ gọi là một **phiên**; ảnh của mỗi phiên lưu trong một thư mục riêng, tên ảnh mang tên phiên.
 
-Nhóm chọn tự chụp theo nhịp thay vì quay video rồi tách ảnh, vì ba lý do. Thứ nhất, không cần thêm bước tách ảnh. Thứ hai, 2 ảnh/giây cho ít ảnh gần trùng hơn so với video 30 ảnh/giây, đỡ công gán nhãn. Thứ ba, chụp tự động theo nhịp thay vì bấm phím giúp tránh việc chỉ chụp lúc người đứng yên tạo dáng.
+Công cụ có hai chế độ chụp. Chế độ tự động chụp 2 ảnh mỗi giây trong 110 giây, khoảng 220 ảnh mỗi phiên. Nhóm chọn chụp theo nhịp thay vì quay video rồi tách ảnh, vì ba lý do. Thứ nhất, không cần thêm bước tách ảnh. Thứ hai, 2 ảnh/giây cho ít ảnh gần trùng hơn so với video 30 ảnh/giây, đỡ công gán nhãn. Thứ ba, chụp theo nhịp tránh việc chỉ chụp lúc người đứng yên tạo dáng. Chế độ thứ hai (`--manual`) hiện hình trực tiếp, người chụp bấm phím để lấy ảnh, tối đa 220 ảnh mỗi phiên. Từ phiên s09, nhóm chuyển sang chế độ này để người chụp thấy cảnh và bảo đảm mỗi phiên có đủ các cảnh khó; quy định là bấm đều tay suốt trình tự, kể cả lúc người đang đi, cúi hoặc bị che. Đổi lại, người chụp có thể vô tình bấm nhiều hơn ở cảnh dễ.
 
-Mỗi phiên đi theo cùng một trình tự: vài giây đầu không có người (làm mẫu nền), sau đó đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau bàn ghế, cúi hoặc ngồi xổm. Giữa các phiên, nhóm đổi ánh sáng (bật tắt bớt đèn, mở đóng rèm) và đổi trang phục. Bảng 2.6 mô tả các phiên.
+Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau bàn ghế, cúi hoặc ngồi xổm; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng (bật tắt bớt đèn, mở đóng rèm, không làm tối) và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được nêu ở mục 3.3.3. Nhóm chụp tổng cộng 16 phiên (s01–s16), phần lớn ở góc cửa sổ là chỗ đặt camera khi chạy thật; danh sách phiên ở Bảng 3.5.
 
-Bảng 2.6: Các phiên chụp dữ liệu
+Ảnh đầu tiên của mỗi phiên chụp tự động bị đen do camera vừa mở chưa kịp chỉnh phơi sáng, nên bị bỏ; các phiên này còn 219 ảnh. Người xuất hiện trong ảnh đều là thành viên nhóm hoặc người có giấy đồng ý, và khuôn mặt được làm mờ khi đưa ảnh vào quyển báo cáo.
 
-| Phiên | Vị trí camera | Ghi chú |
+Ngoài ảnh tự chụp, nhóm dùng hai nguồn dữ liệu công khai (Bảng 2.6). Ảnh tự chụp phần lớn có một, hai người to trong một căn phòng. Nếu chỉ học dữ liệu này, mô hình dễ quên cách tách từng người trong ảnh nhiều người mà nó đã học từ COCO. Trộn lại một phần ảnh COCO vào tập train (phát lại dữ liệu cũ) giúp mô hình giữ kiến thức đó. Vì COCO là dữ liệu mô hình gốc đã học, COCO chỉ được đưa vào train, không dùng làm val hay test.
+
+Bảng 2.6: Các nguồn dữ liệu
+
+| Nguồn | Mô tả | Dùng cho |
 | --- | --- | --- |
-| s01, s02, s03 | Góc bàn máy tính | Ánh sáng và trang phục khác nhau |
-| s04, s05 | Góc cửa sổ (vị trí chạy thật) | Ánh sáng và trang phục khác nhau |
-| s06 | Góc cửa sổ | Cố ý để ánh sáng yếu |
-| s07 | Góc cửa sổ | Chụp ngày khác, xê dịch đồ đạc, đổi góc camera nhẹ, gồm các tư thế khó nhất [cần bổ sung: ngày chụp, mô tả thực tế của phiên s07] |
-
-Ảnh đầu tiên của mỗi phiên bị đen do camera vừa mở chưa kịp chỉnh phơi sáng, nên bị bỏ; mỗi phiên còn 219 ảnh. Người xuất hiện trong ảnh đều là thành viên nhóm hoặc người có giấy đồng ý, và khuôn mặt được làm mờ khi đưa ảnh vào quyển báo cáo.
+| Ảnh tự chụp bằng C270 | 16 phiên s01–s16, khoảng 220 ảnh mỗi phiên, chụp tại hiện trường | train, val, test |
+| COCO 2017 (đã lọc) | Ảnh cảnh trong nhà có 2–6 người, bỏ ảnh đám đông, chỉ giữ nhãn người | Chỉ train (từ vòng 2) |
+| WiseNET | Khung hình từ camera giám sát trong nhà, giấy phép CC0 | Chỉ test, ở vòng 2 |
 
 ### 2.4.3 Gán nhãn và chia tập theo phiên
 
-Nhóm gán nhãn trên CVAT với một nhãn duy nhất là `person`, xuất ra định dạng YOLO 1.1. Nhóm không dùng Roboflow vì bản miễn phí công khai bộ dữ liệu, trong khi ảnh có người thật. Quy trình gán nhãn gồm hai bước: chạy chức năng gán nhãn tự động của CVAT, sau đó soát và sửa tay từng ảnh. Bước soát tay là bắt buộc vì gán tự động bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
+Nhóm gán nhãn trên CVAT với một nhãn duy nhất là `person`, xuất ra định dạng YOLO 1.1. Nhóm không dùng Roboflow vì bản miễn phí công khai bộ dữ liệu, trong khi ảnh có người thật. Mọi người nhìn thấy trong ảnh đều có khung, kể cả người chỉ lộ một phần, và khung ôm phần nhìn thấy. Quy trình gồm hai bước: một mô hình YOLO vẽ khung nháp, sau đó người gán nhãn soát và sửa tay từng ảnh. Với s01–s09, khung nháp do chức năng gán nhãn tự động của CVAT vẽ; từ s11, chức năng này không dùng được, nên nhóm viết một script chạy mô hình YOLO11n gốc để vẽ khung nháp rồi nạp vào CVAT. Bước soát tay là bắt buộc vì khung nháp bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
+
+Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho tập test: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót, nên nhãn nghiêng về mô hình gốc. Vì vậy phiên test s10 được gán tay hoàn toàn. Hai phiên test s15, s16 vẫn được vẽ nháp bằng mô hình gốc rồi sửa tay; nhóm ghi điều này thành giới hạn khi đọc kết quả (mục 3.3.3).
+
 Khi soát, nhóm bỏ 12 ảnh hỏng: 11 ảnh của phiên s02 lúc camera bị cầm lên xoay, và 1 ảnh của phiên s04 bị nhòe. Camera chạy thật đặt cố định nên ảnh camera bị xoay không đại diện cho thực tế.
 
-Điểm quan trọng nhất của bước này là **chia tập theo phiên chứ không chia theo từng ảnh**. Hai ảnh liên tiếp trong một phiên chỉ cách nhau nửa giây, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như "đã thấy đáp án", và điểm số trên test sẽ cao giả. Nhóm chia 7 phiên thành ba tập như Bảng 2.7 và khóa cách chia từ trước khi huấn luyện.
+Điểm quan trọng nhất của bước này là **chia tập theo phiên chứ không chia theo từng ảnh**. Hai ảnh liên tiếp trong một phiên chụp cách nhau khoảng một giây hoặc ít hơn, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như "đã thấy đáp án", và điểm số trên test sẽ cao giả. Mỗi phiên vì vậy chỉ thuộc một tập, với vai trò như Bảng 2.7.
 
-Bảng 2.7: Chia tập dữ liệu theo phiên
+Bảng 2.7: Vai trò của ba tập dữ liệu
 
-| Tập | Phiên | Số ảnh | Dùng để |
-| --- | --- | --- | --- |
-| train | s01, s02, s04, s06 | 864 (có 25 ảnh nền) | Huấn luyện |
-| val | s03 | 219 | Chọn mô hình tốt nhất, chọn ngưỡng và tham số cửa sổ |
-| test | s05, s07 | 219 + [cần bổ sung: số ảnh s07] | Đánh giá cuối cùng, chỉ chạy một lần |
+| Tập | Dùng để | Quy tắc |
+| --- | --- | --- |
+| train | Huấn luyện | Phiên tự chụp và ảnh COCO; phiên ánh sáng yếu s06 chỉ nằm ở train |
+| val | Chọn cấu hình, chọn seed, xét điều kiện trước khi chạy test | Chỉ phiên tự chụp, cùng camera với lúc chạy thật |
+| test | Đánh giá cuối cùng | Chọn và khóa trước khi huấn luyện; chưa mô hình nào chạy trên tập này; chỉ chạy một lần |
 
-Cách chia có chủ đích: tập train có cả hai vị trí camera; phiên ánh sáng yếu s06 chỉ nằm trong train vì đề tài không đánh giá thiếu sáng; tập test đặt ở góc cửa sổ, nơi hệ thống chạy thật, và có một phiên chụp ngày khác để kiểm tra mô hình có học thuộc riêng một buổi chụp hay không. Nhóm kiểm tra thêm bằng mã băm ảnh (dHash) và không thấy ảnh trùng giữa các tập. Tuy vậy, s05 có cùng phông nền với s04 và s06, nên kết quả trên s05 có thể cao hơn thực tế; đó là lý do phiên s07 khác ngày được thêm vào tập test.
+Vòng tinh chỉnh đầu tiên chia tám phiên đầu như sau: train gồm s01, s02, s04, s06 (864 ảnh, có 25 ảnh nền); val là s03; test gồm s05, s07, s08. Tập train có cả hai vị trí camera; phiên ánh sáng yếu s06 chỉ nằm trong train vì đề tài không đánh giá thiếu sáng; tập test có một phiên chụp ngày khác (s07) và một phiên ở phòng khác (s08) để kiểm tra mô hình có học thuộc riêng một buổi chụp, một căn phòng hay không. Nhóm kiểm tra thêm bằng mã băm ảnh (dHash) và không thấy ảnh trùng giữa các tập. Tuy vậy, s05 có cùng phông nền với s04 và s06, nên kết quả trên s05 có thể cao hơn thực tế. Ở các vòng sau, một phiên đã dùng làm test chỉ còn được đưa vào train hoặc val, và tập test mới luôn là phiên chụp sau; cách chia của từng vòng ở Bảng 3.6.
 
-Công cụ `tools/build_dataset.py` gộp ảnh gốc và nhãn xuất từ CVAT thành cấu trúc thư mục `images/` và `labels/` theo từng tập, tạo file `data.yaml` và nén thành một file zip để tải lên Google Drive.
+Công cụ `tools/build_dataset.py` gộp ảnh gốc và nhãn xuất từ CVAT thành cấu trúc thư mục `images/` và `labels/` theo cách chia của từng vòng, tạo file `data.yaml` và nén thành một file zip để tải lên máy huấn luyện.
 
 ### 2.4.4 Cấu hình huấn luyện và phương pháp đánh giá
 
-Nhóm huấn luyện trên Google Colab, xuất phát từ trọng số `yolo11n.pt` đã học trên COCO (học chuyển giao), với ảnh 320 px và một lớp `person`. Với lượng dữ liệu nhỏ như của nhóm, tinh chỉnh từ mô hình đã học sẵn cho kết quả tốt hơn nhiều so với huấn luyện từ đầu.
+Nhóm huấn luyện trên máy có GPU (Google Colab, sau đó một máy thuê), xuất phát từ trọng số `yolo11n.pt` đã học trên COCO (học chuyển giao), với ảnh 320 px và một lớp `person`. Với lượng dữ liệu nhỏ như của nhóm, tinh chỉnh từ mô hình đã học sẵn cho kết quả tốt hơn nhiều so với huấn luyện từ đầu.
 
 Nhóm giữ nguyên các phép tăng cường dữ liệu mặc định của Ultralytics: thay đổi độ sáng, màu, lật ngang, phóng to thu nhỏ, ghép 4 ảnh (mosaic). Các phép này chỉ áp lên ảnh train trong lúc huấn luyện, không sinh thêm file. Phép ghép ảnh và phóng thu tạo ra người nhỏ và người bị cắt mép, hợp với điều kiện người xa và người bị che. Hai phép xoay ảnh (`degrees`) và lật dọc (`flipud`) mặc định đã tắt, phù hợp với camera đặt ngang cố định.
 
-Trước khi huấn luyện, nhóm kiểm tra dữ liệu bằng hàm `check_det_dataset` của Ultralytics và xem ảnh `train_batch0.jpg` để chắc chắn nhãn khớp với người trong ảnh. Các tham số huấn luyện khác: [cần bổ sung: số epoch, batch, loại GPU Colab, thời gian huấn luyện].
+Ngoài trộn COCO, cách thứ hai để mô hình không quên kiến thức đã học là khóa các lớp đầu, tức phần xương sống trích đặc trưng, và chỉ cập nhật các lớp sau. Ultralytics làm việc này bằng tham số `freeze=10`, khóa 10 lớp đầu của YOLO11n. Nhóm thử cả hai cách, không khóa và khóa, rồi chọn trên tập val.
 
-Kết quả huấn luyện có tính ngẫu nhiên, nên mô hình tinh chỉnh được huấn luyện 3 lần với 3 seed khác nhau; báo cáo dùng giá trị trung bình và độ lệch chuẩn. Mô hình tốt nhất được chọn theo tập val. Phép đánh giá cuối cùng chạy `model.val(split="test")` đúng một lần cho cả mô hình gốc và mô hình tinh chỉnh, với các chỉ số precision, recall, mAP50 và mAP50-95. Mô hình được chọn sau đó xuất sang NCNN và đo lại tốc độ trên Pi.
+Trước khi huấn luyện, nhóm kiểm tra dữ liệu bằng hàm `check_det_dataset` của Ultralytics và xem ảnh `train_batch0.jpg` để chắc chắn nhãn khớp với người trong ảnh. Các vòng dùng batch 16, tối đa 100 epoch; điều kiện dừng sớm, GPU và thời gian huấn luyện của từng vòng ghi ở mục 3.3.2.
+
+Kết quả huấn luyện có tính ngẫu nhiên, nên mỗi cấu hình được huấn luyện 3 lần với 3 seed khác nhau; báo cáo dùng giá trị trung bình và độ lệch chuẩn. Các chỉ số là precision, recall, mAP50 và mAP50-95, tính bằng hàm `model.val` của Ultralytics trên lớp người, ảnh 320 px. Với hệ thống báo động, recall quan trọng nhất vì bỏ sót người nguy hiểm hơn một lần nhận nhầm, và nhận nhầm thoáng qua còn bị cửa sổ T giây chặn lại (mục 2.3.4).
+
+Để không chọn mô hình theo cảm tính sau khi thấy số, nhóm viết luật chọn trước khi huấn luyện. Mô hình chỉ được chọn trên tập val. Từ vòng 3, trước khi chạy test, mô hình còn phải qua một cổng trên val: recall không thấp hơn mô hình gốc. Tập test chạy đúng một lần cho cả mô hình gốc và mô hình tinh chỉnh. Mô hình tinh chỉnh chỉ thay mô hình gốc trên Pi khi trên tập test recall cao hơn mô hình gốc và mAP50 không thấp hơn mô hình gốc quá 0,01. Mô hình được chọn sau đó xuất sang NCNN và chạy thử trên Pi. Luật cụ thể của từng vòng, và lần luật bị đổi sau khi xem kết quả test, được trình bày ở mục 3.3.2.
 
 ## 2.5 Quản lý trạng thái sự kiện
 
@@ -512,6 +520,6 @@ Bộ đệm bản tin của PubSubClient mặc định chỉ 256 byte. Bản tin
 
 ## 2.8 Kết luận chương 2
 
-Chương 2 đã trình bày thiết kế của hệ thống từ yêu cầu tới từng khối. Raspberry Pi 4 đọc camera bằng một luồng riêng để luôn xử lý ảnh mới nhất, chạy YOLO11n định dạng NCNN ở ảnh 320 px, xác định người theo 4 khu dọc và chỉ báo động khi cửa sổ 2 giây có đủ bằng chứng. Hai máy trạng thái độc lập theo dõi xâm nhập và khả năng quan sát của camera, với nguyên tắc khung hình không nhìn được thì không bao giờ được coi là vắng người. Trạng thái được ghi nguyên tử ra file để khôi phục sau khi khởi động lại. Pi và trạm cảnh báo ESP32 trao đổi qua broker Mosquitto cục bộ có tài khoản và phân quyền; ESP32 chỉ làm theo đèn, còi Pi gửi, tự phát hiện mất tín hiệu qua heartbeat và gửi lặp ACK cho tới khi Pi xác nhận. Song song, nhóm chuẩn bị bộ dữ liệu 7 phiên chụp tại hiện trường, chia theo phiên, để tinh chỉnh mô hình cho các điều kiện quan sát khó.
+Chương 2 đã trình bày thiết kế của hệ thống từ yêu cầu tới từng khối. Raspberry Pi 4 đọc camera bằng một luồng riêng để luôn xử lý ảnh mới nhất, chạy YOLO11n định dạng NCNN ở ảnh 320 px, xác định người theo 4 khu dọc và chỉ báo động khi cửa sổ 2 giây có đủ bằng chứng. Hai máy trạng thái độc lập theo dõi xâm nhập và khả năng quan sát của camera, với nguyên tắc khung hình không nhìn được thì không bao giờ được coi là vắng người. Trạng thái được ghi nguyên tử ra file để khôi phục sau khi khởi động lại. Pi và trạm cảnh báo ESP32 trao đổi qua broker Mosquitto cục bộ có tài khoản và phân quyền; ESP32 chỉ làm theo đèn, còi Pi gửi, tự phát hiện mất tín hiệu qua heartbeat và gửi lặp ACK cho tới khi Pi xác nhận. Song song, nhóm thiết kế quy trình dữ liệu và tinh chỉnh mô hình cho các điều kiện quan sát khó: chụp dữ liệu theo phiên tại hiện trường, chia tập theo phiên, trộn ảnh COCO vào tập train và viết luật chọn mô hình trước khi huấn luyện.
 
 Chương 3 trình bày việc triển khai thiết kế này trên phần cứng thật và các kết quả đo: hiệu năng trên Pi, kết quả tinh chỉnh mô hình, báo động giả khi chạy liên tục và kết quả thử các kịch bản sự cố.
