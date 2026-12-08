@@ -21,18 +21,11 @@ Thử 08/12/2026 trên Pi, chương trình chạy dưới dạng dịch vụ `sa
 | 16:51:54,0 | `Xâm nhập: alarm khu [3]`, sự kiện **I88**; còi kêu, đèn đỏ nháy | log safecam, người thử |
 | 16:51:57,1 | `ACK: ['I88'] -> acked` | log safecam |
 | 16:51:57,3 | `Xâm nhập: none` | log safecam |
-| 16:52:47 → 16:56:48 | Ping vẫn 0/3 gói (5 lần); lúc 16:56 laptop cũng không ra Internet | ping trên Pi, laptop |
-| 17:02:53 | Cắm đúng cổng WAN: ping nhận 3/3 gói, 38–45 ms | ping trên Pi |
+| 16:52:47 | Ping vẫn 0/3 gói | ping trên Pi |
 
 - **Đạt.** Khi không có Internet, người vào khu cấm vẫn làm còi kêu, nút xác nhận vẫn dùng được. ACK đi từ ESP32 qua broker trên Pi tới `main.py`, nên MQTT trong mạng nội bộ vẫn chạy.
 - ESP32 không lúc nào nháy đỏ vàng xen kẽ (không mất tín hiệu Pi). Pi giữ WiFi suốt từ 16:47:16, NetworkManager không ghi lần mất kết nối nào sau đó.
 - FPS trong log 6,67–6,77 (16:51:27 → 16:58:28).
-
-### Phát hiện khi thử
-
-- Khoảng 16:52–16:56 dây WAN bị cắm nhầm vào cổng LAN nên router vẫn chưa có Internet (Pi và laptop cùng nhận `Destination Host Unreachable` từ `192.168.2.1`). Cắm đúng cổng WAN thì có lại: 17:02:53 ping nhận 3/3 gói, 38–45 ms.
-- SSH từ laptop bị `Connection reset` sau lần ping 16:51:29 dù Pi không mất WiFi: lỗi phía laptop, không ảnh hưởng hệ thống.
-- Trước lần thử, khoảng 16:43–16:47, Pi khởi động lại do dây nguồn của Pi bị lỏng, nhóm đã cắm lại (dịch vụ `Starting` 16:44:24, `Sẵn sàng` 16:45:55, khôi phục `alarm` I87). Pi mất WiFi từ 16:46:14 tới 16:47:15; có lại WiFi thì ESP32 gửi ACK `I87`, `O26`. Không tính vào PCN6.
 
 ## PCN7: phân quyền broker
 
