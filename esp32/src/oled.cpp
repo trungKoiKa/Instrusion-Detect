@@ -21,6 +21,10 @@ const uint8_t OLED_SDA = 21;
 const uint8_t OLED_SCL = 22;
 const uint8_t OLED_ADDR = 0x3C;
 const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap nguoc tren bo)
+// Lat guong bang lenh cua chip (setRotation khong lat guong duoc).
+// Chu nguoc trai-phai thi doi OLED_MIRROR_X; chu lon dau thi doi OLED_MIRROR_Y
+const bool OLED_MIRROR_X = true;
+const bool OLED_MIRROR_Y = false;
 const uint32_t OLED_REFRESH_MS = 120; // ~8 khung/giay cho hieu ung; moi lan ve ~25 ms
 const uint32_t SPLASH_MS = 2000;      // man hinh chao luc khoi dong
 uint32_t oledStartMs = 0;
@@ -74,6 +78,14 @@ void oledBegin()
         return;
     }
     oled.setRotation(OLED_ROTATION);
+    // Mac dinh thu vien dat 0xA1 (cot dao) va 0xC8 (hang dao); lat thi gui lenh nguoc lai
+#if OLED_SH1106
+    oled.oled_command(OLED_MIRROR_X ? 0xA0 : 0xA1);
+    oled.oled_command(OLED_MIRROR_Y ? 0xC0 : 0xC8);
+#else
+    oled.ssd1306_command(OLED_MIRROR_X ? 0xA0 : 0xA1);
+    oled.ssd1306_command(OLED_MIRROR_Y ? 0xC0 : 0xC8);
+#endif
     oled.setTextWrap(false); // chu dai thi cat, khong tran xuong dong duoi
     oledStartMs = millis();
 }
