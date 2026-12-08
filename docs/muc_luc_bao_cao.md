@@ -91,6 +91,7 @@ Cột "Bằng chứng" cho biết đã có gì trong repo (24/11) và còn thi�
 | 3.5.2 Độ trễ cảnh báo | A | `docs/do_dac/do_tre.md`: 8 lượt, video 30 fps, trung bình 1,31 s, 7/8 dưới 2 s. **Thiếu:** khoảng cách người tới camera |
 | 3.5.3 Chạy liên tục và báo động giả | A | `docs/do_dac/chay_nen.md`: 6,4 giờ, 0 báo động giả |
 | 3.5.4 Kịch bản sự cố K1, K4, K5, K7, K10, K12, K13 | T | `docs/kich_ban_su_co.md`: 8/8 lần đạt |
+| 3.5.5 Dịch vụ tự chạy và tự khôi phục | T | Đã viết từ `docs/do_dac/dich_vu.md` (27/11): `kill -9` 14,2 s, treo 28,9 s, khởi động lại Pi 64,6 s |
 | 3.6 Đánh giá chung, hạn chế và hướng phát triển (bảng yêu cầu / kết quả đo / đạt hay không) | A + T | Lấy từ 3.2–3.5 |
 | 3.7 Kết luận chương 3 | A + T | |
 
@@ -111,4 +112,4 @@ Cột "Bằng chứng" cho biết đã có gì trong repo (24/11) và còn thi�
 - Độ trễ đo 8 lượt, một người, một hướng đi, đo tới đèn (cận trên của còi): chưa chứng minh được 95% dưới 2 s.
 - Số đo hiệu năng ngày 31/10 chỉ chạy YOLO, chưa chạy đủ mọi thành phần, và dùng OpenCV 5.0 (bản hiện đã chặn). Khi chạy đủ thành phần chỉ có FPS của `main.py` (`stream_fps.md`, mỗi trường hợp một lần 5 phút).
 - Tham số cửa sổ chọn theo kinh nghiệm, không chọn trên val.
-- Chưa có `safecam.service` (tự chạy khi cắm điện, watchdog), chưa có ảnh bằng chứng và log ghi vòng: không viết như đã làm.
+- `safecam.service` có từ 27/11: mỗi phép thử một lần, chưa thử rút điện; độ trễ, chạy nền, kịch bản sự cố đo trước khi có dịch vụ, không viết như đã đo lại. Chưa có ảnh bằng chứng và log ghi vòng: không viết như đã làm.
