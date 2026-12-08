@@ -1,6 +1,6 @@
 # CHƯƠNG 3: TRIỂN KHAI VÀ ĐÁNH GIÁ HOẠT ĐỘNG HỆ THỐNG
 
-Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ phần đánh giá mô hình ở mục 3.3, mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
+Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên phần cứng thật và các kết quả đo. Trừ mục 3.3 (huấn luyện, đánh giá mô hình tinh chỉnh và chạy thử nó trên Pi), mọi thử nghiệm trên phần cứng trong chương này dùng **mô hình YOLO11n gốc** (chưa tinh chỉnh) với các tham số tạm ở Bảng 2.5. Hệ thống chỉ chuyển sang mô hình tinh chỉnh sau các thử nghiệm đó. Với mỗi kết quả, nhóm ghi rõ điều kiện đo và giới hạn của phép đo.
 
 ## 3.1 Mô hình thực nghiệm
 
@@ -64,7 +64,7 @@ Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4 (31/10)
 
 Bỏ qua 5 giây đầu, 99% số mẫu có FPS từ 7,38 trở lên và thời gian suy luận không quá 101,6 ms. Chỉ 9 trên 2.522 mẫu có FPS dưới 7; thấp nhất là 2,88 ở phút thứ 15, khi một lần suy luận kéo dài 301,7 ms. Nhóm chưa xác định nguyên nhân của lần chậm này, có thể do một tiến trình khác của hệ điều hành chạy cùng lúc. Một giây chậm như vậy chưa làm cửa sổ 2 giây thiếu ảnh: cửa sổ lúc đó vẫn còn khoảng 10 ảnh, trên mức tối thiểu n_min = 8. Xung nhịp giữ nguyên 1.800 MHz và cờ hạ xung luôn bằng `0x0` trong suốt thời gian đo, tức Pi không bị giảm hiệu năng vì nóng. Tốc độ khoảng 7,5 ảnh/giây cao gần gấp đôi mức tối thiểu 4 ảnh/giây mà tham số cửa sổ đòi hỏi (PCN5).
 
-Phép đo này có hai giới hạn. Thứ nhất, chỉ chạy riêng YOLO, chưa chạy đủ các thành phần (luồng camera, tính độ chi tiết ảnh, MQTT, ghi file). Thứ hai, phép đo dùng OpenCV 5.0, trong khi hệ thống chạy thật dùng OpenCV 4.14 (Bảng 3.2). Hai giới hạn này được bù một phần: mục 3.2.3 đo tốc độ của chương trình chính khi chạy đủ thành phần với OpenCV 4.14, và trong 6,4 giờ chạy liên tục (mục 3.5.3) nhiệt độ cao nhất là 48,7 °C, không hạ xung. Các chỉ số CPU, RAM và thời gian suy luận thì chỉ có trong phép đo này.
+Phép đo này có hai giới hạn. Thứ nhất, chỉ chạy riêng YOLO, chưa chạy đủ các thành phần (luồng camera, tính độ chi tiết ảnh, MQTT, ghi file). Thứ hai, phép đo dùng OpenCV 5.0, trong khi hệ thống chạy thật dùng OpenCV 4.14 (Bảng 3.2). Hai giới hạn này được bù một phần: mục 3.2.3 đo tốc độ của chương trình chính khi chạy đủ thành phần với OpenCV 4.14, và trong 6,4 giờ chạy liên tục (mục 3.5.3) nhiệt độ cao nhất là 48,7 °C, không hạ xung. Các chỉ số CPU, RAM và thời gian suy luận thì chỉ có trong phép đo này. Mô hình tinh chỉnh `v5_seed0` có cùng kiến trúc và chạy nhanh như mô hình gốc (mục 3.3.4).
 
 ### 3.2.3 Ảnh hưởng của luồng hình tới tốc độ
 
@@ -86,41 +86,127 @@ FPS trong Bảng 3.4 là số ảnh vòng lặp chính xử lý được mỗi g
 
 ## 3.3 Huấn luyện và đánh giá mô hình
 
+Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết quả so với mô hình gốc (PCN2). Vòng 1 làm theo thiết kế ở mục 2.4; mỗi vòng sau được thêm vào khi vòng trước không vượt được mô hình gốc trên tập test. Mọi chỉ số precision (P), recall (R), mAP50 và mAP50-95 được tính bằng hàm `model.val` của Ultralytics, chỉ lớp người, ảnh 320 px. P và R lấy ở ngưỡng tin cậy cho F1 cao nhất, không phải ngưỡng conf = 0,25 dùng trên Pi. Kết quả của nhiều seed ghi dạng trung bình ± độ lệch chuẩn.
+
 ### 3.3.1 Bộ dữ liệu
 
-Sau khi gán nhãn và loại 12 ảnh hỏng, bộ dữ liệu gồm 864 ảnh train (có 25 ảnh không có người), 219 ảnh val và 219 ảnh test của phiên s05 [cần bổ sung: số ảnh và số khung người của s07; tổng số khung người mỗi tập].
+Nhóm chụp tổng cộng 16 phiên bằng chính camera C270, được 3.500 ảnh dùng được (Bảng 3.5). Tám phiên đầu (s01–s08) chụp tự động 2 ảnh mỗi giây như mục 2.4.2; mỗi phiên bỏ ảnh đầu bị đen, và 12 ảnh hỏng bị loại khi gán nhãn (mục 2.4.3). Từ phiên s09, nhóm dùng chế độ `--manual` của `tools/capture_frames.py`: người chụp xem hình trực tiếp và bấm phím để chụp, tối đa 220 ảnh mỗi phiên, bấm đều tay suốt trình tự, kể cả lúc người đang đi, cúi hoặc bị che. Cách này giúp mỗi phiên có đủ các cảnh khó, đổi lại người chụp có thể vô tình bấm nhiều hơn ở cảnh dễ.
 
-[cần bổ sung: Hình 3.3, ví dụ ảnh của từng điều kiện khó (người xa, bị che, quay lưng ở mép khung, cúi/ngồi), làm mờ mặt]
+Bảng 3.5: Các phiên chụp dữ liệu
 
-### 3.3.2 Kết quả huấn luyện trên tập val
+| Phiên | Ngày chụp | Chỗ chụp | Cách chụp | Số ảnh | Gán nhãn |
+| --- | --- | --- | --- | --- | --- |
+| s01–s03 | 17/11 | Góc bàn máy tính | Tự động 2 ảnh/giây | 646 | CVAT tự gán, sửa tay |
+| s04–s06 | 17/11 | Góc cửa sổ | Tự động 2 ảnh/giây | 656 | CVAT tự gán, sửa tay |
+| s07 | 29/11 | Góc cửa sổ | Tự động 2 ảnh/giây | 219 | CVAT tự gán, sửa tay |
+| s08 | 29/11 | Phòng khác | Tự động 2 ảnh/giây | 219 | CVAT tự gán, sửa tay |
+| s09, s10 | 05/12 | Góc cửa sổ | Bấm phím | 440 | s09 CVAT tự gán, sửa tay; s10 gán tay hoàn toàn |
+| s11–s14 | 05/12 | Góc cửa sổ | Bấm phím | 880 | Vẽ nháp bằng YOLO11n, sửa tay |
+| s15 | 06/12 | Hành lang khác, ngược sáng | Bấm phím | 220 | Vẽ nháp bằng YOLO11n, sửa tay |
+| s16 | 07/12 | Góc cửa sổ, hai góc camera | Bấm phím | 220 | Vẽ nháp bằng YOLO11n, sửa tay |
 
-Bảng 3.5: Kết quả trên tập val (phiên s03, 18/11)
+Từ vòng 2, phiên s04 không được dùng nữa vì người trong ảnh không mặc áo, không phù hợp để đưa vào bộ dữ liệu. Với s11–s16, chức năng tự gán nhãn của CVAT không dùng được, nên nhóm viết một script chạy mô hình YOLO11n gốc (conf = 0,25, ảnh 640 px) để vẽ khung nháp, rồi soát và sửa tay từng ảnh. Với hai phiên test s15 và s16, nhãn nháp do chính mô hình gốc vẽ nên có thể nghiêng về mô hình gốc: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót.
 
-| Mô hình | mAP50 | mAP50-95 | Recall |
-| --- | --- | --- | --- |
-| YOLO11n gốc | 0,995 | 0,831 | [cần bổ sung] |
-| YOLO11n tinh chỉnh (3 seed) | [cần bổ sung] | 0,870 ± 0,006 | 1,0 |
+Ngoài dữ liệu tự chụp, nhóm dùng hai nguồn công khai. Từ vòng 2, tập train được trộn thêm ảnh COCO 2017: khoảng 800 ảnh ở vòng 2, 3 và khoảng 3.000 ảnh ở vòng 4, 5, chỉ lấy ảnh cảnh trong nhà có 2–6 người, bỏ ảnh đám đông, chỉ giữ nhãn người. COCO là dữ liệu mà mô hình gốc đã học; trộn lại giúp mô hình không quên cách tách từng người khi học dữ liệu mới, nên COCO chỉ vào train, không dùng làm val hay test. Vòng 2 dùng 477 khung hình của bộ dữ liệu WiseNET (giấy phép CC0, camera trong nhà, 1.146 người) làm tập test.
 
-Mô hình tinh chỉnh với seed 2 cho kết quả tốt nhất trên val và được chọn làm mô hình tinh chỉnh chính. Với mô hình này, mAP50-95 trên tập train là 0,926 và trên tập val là 0,880; khoảng cách không lớn nên chưa thấy dấu hiệu học thuộc (overfitting) rõ ràng.
+[cần bổ sung: Hình 3.3, ví dụ ảnh của từng điều kiện khó (người xa, bị che, quay lưng ở mép khung, cúi/ngồi), làm mờ mặt; không dùng ảnh s04 và ảnh người không mặc áo trong s09]
 
-Cần đọc các con số trên val một cách thận trọng. Mô hình gốc đã đạt mAP50 0,995 trên val, sát mức tối đa 1,0, vì phiên s03 tương đối dễ: mỗi ảnh chỉ có một người, cao khoảng 85% khung hình. Ngoài ra, tập val được dùng để chọn trọng số tốt nhất nên điểm của mô hình tinh chỉnh trên val bị thiên lệch lên. Kết luận về tác dụng của tinh chỉnh phải lấy từ tập test.
+### 3.3.2 Các vòng tinh chỉnh và luật chọn mô hình
 
-[cần bổ sung: đường cong loss và mAP theo epoch của seed 2]
+Mọi vòng huấn luyện xuất phát từ trọng số `yolo11n.pt`, ảnh 320 px, một lớp `person`, batch 16, tăng cường dữ liệu mặc định, mỗi cấu hình 3 seed. Vòng 1 không khóa lớp nào, tối đa 100 epoch và dừng sớm nếu 20 epoch liền không tiến bộ. Vòng 2 so sánh hai cấu hình: không khóa (v2a) và khóa 10 lớp đầu, tức phần xương sống (`freeze=10`, v2b); từ vòng 3 dùng cấu hình khóa và train đủ 100 epoch. Vòng 1–3 train trên Google Colab với GPU Tesla T4, vòng 5 trên một máy thuê có GPU RTX 5060 Ti, mỗi seed khoảng 25 phút. Ở vòng 4, seed 0 và 1 train trên Colab; seed 2 train 87 epoch trên Colab, hết lượt dùng nên train tiếp tới epoch 100 trên máy thuê. Bảng 3.6 tóm tắt dữ liệu của từng vòng.
+
+Bảng 3.6: Các vòng tinh chỉnh
+
+| Vòng | Train | Val | Test | Thay đổi chính |
+| --- | --- | --- | --- | --- |
+| 1 | s01, s02, s04, s06 (864 ảnh) | s03 | s05, s07, s08 (657 ảnh, 774 người) | Theo thiết kế ở mục 2.4 |
+| 2 | s01, s02, s03, s05, s06 + 800 ảnh COCO | s07, s08 | WiseNET (477 ảnh, 1.146 người) | Bỏ s04, trộn COCO, thử khóa xương sống |
+| 3 | Thêm s07, s08 (tổng 2.322 ảnh) | s09 | s10 (220 ảnh, 518 người) | Chụp thêm hai phiên tại chỗ đặt camera |
+| 4 | Thêm s11–s14, COCO tăng lên khoảng 3.000 ảnh | s09, s10 | s15 (220 ảnh, 404 người) | Thêm dữ liệu hiện trường và COCO; chọn theo trung bình 3 seed |
+| 5 | Thêm s15 (tổng 5.622 ảnh) | s09, s10 | s16 (220 ảnh, 261 người) | Giữ cấu hình vòng 4 |
+
+Để không chọn mô hình theo cảm tính sau khi thấy số, trước mỗi vòng nhóm viết sẵn luật chọn: mô hình chỉ được chọn trên tập val, còn tập test chỉ chạy một lần ở cuối. Vòng 2 chọn cấu hình có mAP50-95 trung bình trên val cao hơn, chênh ít hơn một độ lệch chuẩn thì chọn theo recall. Vòng 3 chọn seed có mAP50-95 trên val cao nhất. Từ vòng 3, mô hình phải qua một cổng trước khi chạy test: recall trên val không thấp hơn mô hình gốc (vòng 3), hoặc recall trung bình 3 seed cao hơn mô hình gốc (vòng 4, 5). Mô hình tinh chỉnh chỉ được đưa lên Pi khi trên tập test đạt cả hai điều kiện: (1) recall cao hơn mô hình gốc; (2) mAP50 không thấp hơn mô hình gốc quá 0,01. Ở vòng 4, 5 hai điều kiện này tính trên trung bình 3 seed, và seed đưa lên Pi (seed có mAP50-95 trên val cao nhất) được chốt trước khi chạy test.
+
+Cần nói rõ rằng vòng 3, 4 và 5 đều được thiết kế sau khi nhóm đã xem kết quả test của vòng trước. Riêng vòng 5 được làm dù luật viết ngày 05/12 ghi rằng vòng 4 thua thì dừng. Thêm vòng sau khi thấy test thua là một dạng chọn theo tập test: càng thử nhiều vòng, khả năng có một vòng thắng nhờ may mắn càng tăng. Vì vậy chương này báo cáo đủ kết quả của cả năm vòng, kể cả các vòng thua.
+
+Bảng 3.7: Kết quả trên tập val
+
+| Vòng | Tập val | Mô hình | Recall | mAP50-95 |
+| --- | --- | --- | --- | --- |
+| 1 | s03 | Gốc | – | 0,831 |
+| | | Tinh chỉnh (3 seed) | 1,0 | 0,870 ± 0,006 |
+| 2 | s07 | Gốc | 0,940 | 0,858 |
+| | | `v2b_seed0` | 0,936 | 0,829 |
+| | s08 | Gốc | 0,895 | 0,839 |
+| | | `v2b_seed0` | 0,914 | 0,796 |
+| 3 | s09 | Gốc | 0,734 | 0,574 |
+| | | `v3_seed1` (được chọn) | 0,837 | 0,561 |
+| | | Trung bình 3 seed | 0,753 ± 0,060 | 0,548 ± 0,012 |
+| 4 | s09, s10 | Gốc | 0,756 | 0,606 |
+| | | Trung bình 3 seed | 0,768 ± 0,014 | 0,633 ± 0,001 |
+| 5 | s09, s10 | Gốc | 0,756 | 0,606 |
+| | | Trung bình 3 seed | 0,785 ± 0,024 | 0,639 ± 0,007 |
+
+Ở vòng 1, val s03 quá dễ: mỗi ảnh một người cao khoảng 85% khung hình, mô hình gốc đã đạt mAP50 0,995, nên val không phân biệt được hai mô hình (recall của mô hình gốc trên s03 không được ghi lại). Từ vòng 2, val được thay bằng các phiên khó hơn. Ở vòng 2, trên val s07 và s08 gộp, v2a đạt mAP50-95 0,809 ± 0,006, recall 0,910; v2b đạt 0,804 ± 0,008, recall 0,930; chênh 0,005 nhỏ hơn một độ lệch chuẩn nên nhóm chọn v2b theo recall, lấy seed 0. Ở vòng 3, cổng đạt nhờ seed 1 có recall cao bất thường so với hai seed còn lại (0,720 và 0,703). Ở vòng 4, cổng đạt sát: chênh 0,012, nhỏ hơn mức dao động khoảng ±0,02 của tập val. Ở vòng 5, cả 3 seed đều có recall trên val cao hơn mô hình gốc.
+
+Hình 3.4 vẽ quá trình huấn luyện của `v5_seed0`, mô hình được đưa lên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5_seed0` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
+
+![Hình 3.4: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5_seed0](hinh/h3_4_duong_cong_v5.png)
 
 ### 3.3.3 So sánh mô hình gốc và mô hình tinh chỉnh trên tập test
 
-[cần bổ sung: chạy `model.val(split="test")` một lần cho mô hình gốc và mô hình tinh chỉnh sau khi có phiên s07]
+Bảng 3.8 ghi kết quả trên tập test của cả năm vòng; Bảng 3.9 ghi chi tiết từng seed của vòng 5.
 
-Bảng 3.6: Kết quả trên tập test (s05, s07)
+Bảng 3.8: Kết quả trên tập test qua năm vòng
 
-| Mô hình | Precision | Recall | mAP50 | mAP50-95 |
-| --- | --- | --- | --- | --- |
-| YOLO11n gốc | [cần bổ sung] | [cần bổ sung] | [cần bổ sung] | [cần bổ sung] |
-| YOLO11n tinh chỉnh | [cần bổ sung] | [cần bổ sung] | [cần bổ sung] | [cần bổ sung] |
+| Vòng | Tập test | Mô hình | P | R | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | s05, s07, s08 | Gốc | 0,982 | 0,929 | 0,973 | 0,820 |
+| | | Tinh chỉnh (3 seed) | 0,900 ± 0,025 | 0,838 ± 0,042 | 0,896 ± 0,016 | 0,623 ± 0,009 |
+| 2 | WiseNET | Gốc | 0,720 | 0,587 | 0,619 | 0,236 |
+| | | Vòng 1 (`ft_seed2`) | 0,178 | 0,029 | 0,014 | 0,005 |
+| | | `v2b_seed0` | 0,757 | 0,514 | 0,573 | 0,205 |
+| 3 | s10 | Gốc | 0,850 | 0,780 | 0,845 | 0,632 |
+| | | `v2b_seed0` | 0,908 | 0,708 | 0,815 | 0,576 |
+| | | `v3_seed1` | 0,882 | 0,653 | 0,787 | 0,547 |
+| 4 | s15 | Gốc | 0,980 | 0,896 | 0,962 | 0,821 |
+| | | Trung bình 3 seed | 0,968 ± 0,005 | 0,889 ± 0,006 | 0,949 ± 0,009 | 0,770 ± 0,017 |
+| 5 | s16 | Gốc | 0,864 | 0,828 | 0,891 | 0,659 |
+| | | Trung bình 3 seed | 0,796 ± 0,112 | 0,842 ± 0,030 | 0,836 ± 0,101 | 0,505 ± 0,069 |
+| | | Trung bình seed 0, 1 | 0,874 ± 0,020 | 0,862 ± 0,012 | 0,907 ± 0,008 | 0,554 ± 0,010 |
 
-[cần bổ sung: Hình so sánh kết quả phát hiện của hai mô hình trên cùng ảnh cho từng điều kiện khó; phân tích các ca vẫn bỏ sót]
+Bảng 3.9: Kết quả vòng 5 theo từng seed
 
-[cần bổ sung: FPS của mô hình tinh chỉnh xuất NCNN trên Pi]
+| Mô hình | Val R | Val mAP50-95 | Test P | Test R | Test mAP50 | Test mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gốc | 0,756 | 0,606 | 0,864 | 0,828 | 0,891 | 0,659 |
+| Seed 0 (`v5_seed0`, đưa lên Pi) | 0,818 | 0,648 | 0,894 | 0,874 | 0,915 | 0,544 |
+| Seed 1 | 0,764 | 0,639 | 0,854 | 0,850 | 0,899 | 0,563 |
+| Seed 2 | 0,772 | 0,631 | 0,639 | 0,801 | 0,693 | 0,408 |
+
+**Vòng 1.** Ở cảnh bình thường, mô hình tinh chỉnh không kém đi (phiên s05: mAP50-95 0,793 so với 0,784), nhưng recall giảm ở hai phiên khó: s07 từ 0,940 xuống 0,779, s08 từ 0,895 xuống 0,776. Trên ảnh so sánh, mô hình tinh chỉnh gộp nhiều người đứng gần nhau vào một khung, bỏ sót người bị cắt ở mép khung và vẽ khung rộng hơn người. Nguyên nhân hợp lý nhất là tập train gần như mỗi ảnh một người to (839 khung người trên 864 ảnh), nên mô hình học thói quen vẽ một khung to cho cả ảnh.
+
+**Vòng 2.** Trộn COCO sửa được lỗi này: trên WiseNET, mAP50 tăng từ 0,014 của mô hình vòng 1 lên 0,573, nhưng vẫn thấp hơn mô hình gốc (0,619). WiseNET là cảnh khác hẳn dữ liệu tự chụp: camera nhìn từ trên xuống, một nửa số người cao dưới 20% ảnh.
+
+**Vòng 3.** `v3_seed1` thua mô hình gốc cả về recall (0,653 so với 0,780) lẫn mAP50. Chọn seed tốt nhất trên một tập val 220 ảnh đã chọn trúng một seed may mắn: recall của nó giảm từ 0,837 trên val xuống 0,653 trên test. Vì vậy từ vòng 4 nhóm xét trung bình 3 seed.
+
+**Vòng 4.** Recall trung bình 0,889 so với 0,896 của mô hình gốc, chênh nhỏ hơn mức dao động nên coi như ngang nhau; mAP50 thấp hơn gốc 0,013, vượt ngưỡng 0,01, nên không đạt. Phiên s15 lệch luật chụp ở hai điểm, đều bất lợi cho mô hình tinh chỉnh: chụp ở một hành lang khác, ngược sáng, và nhãn được vẽ nháp bằng chính mô hình gốc. Kết quả này cho thấy vòng 4 không vượt mô hình gốc trên s15, nhưng không chứng minh được tinh chỉnh kém hơn tại chỗ đặt camera.
+
+**Vòng 5.** Theo luật viết trước (trung bình 3 seed), vòng 5 không đạt: recall tăng (0,842 so với 0,828) nhưng mAP50 thấp hơn mô hình gốc 0,055. Nguyên nhân là seed 2: bình thường trên val nhưng báo nhầm nhiều trên s16 (P 0,639). Sau khi xem kết quả test, nhóm đổi luật thành trung bình của seed 0 và 1, bỏ seed 2. Theo cách tính này mô hình tinh chỉnh đạt cả hai điều kiện: recall 0,862 so với 0,828 và mAP50 0,907 so với 0,891. Bỏ một seed sau khi xem test chính là việc mà luật trung bình 3 seed được đặt ra để ngăn, nên kết luận ở vòng 5 chỉ là kết luận có điều kiện. Kết quả của seed 2 cũng cho thấy việc tinh chỉnh chưa ổn định giữa các seed khi gặp cảnh mới.
+
+Trên toàn tập test, mAP50-95 của mô hình tinh chỉnh thấp hơn mô hình gốc ở cả năm vòng; ở vòng 5, `v5_seed0` đạt 0,544 so với 0,659 của mô hình gốc, tức khung vẽ kém khít với người hơn. Một phần chênh lệch có thể do nhãn s15, s16 được vẽ nháp bằng mô hình gốc nên khung nhãn theo kiểu khung của mô hình gốc. Với hệ thống này, khu của người được xét theo tâm ngang của khung (mục 2.3.3), nên khung lệch vài điểm ảnh ít ảnh hưởng tới việc báo động; việc không bỏ sót người (recall) quan trọng hơn.
+
+Khi đọc Bảng 3.8 cần lưu ý thêm ba điểm. Thứ nhất, từ vòng 3 mỗi tập test chỉ có một phiên khoảng 220 ảnh, nên recall dao động khoảng ±0,02; chênh lệch nhỏ hơn mức này không đủ để kết luận. Ở vòng 5, recall trung bình 2 seed tăng 0,034, còn trung bình 3 seed chỉ tăng 0,014. Thứ hai, các phiên test đều lệch so với luật chụp đã đặt: s10 có camera bị xoay nhiều góc và cùng trang phục với s09 (val), nên cổng val gần trùng với test; s15 như đã nêu ở trên; s16 được nhóm cố ý đổi góc camera giữa phiên (ảnh 2–94 và 95–220 là hai góc nhìn), nhãn vẽ nháp bằng mô hình gốc, và áo phông trắng có thể trùng với s15 nay đã ở trong train. Thứ ba, P và R lấy ở ngưỡng cho F1 cao nhất, nên không phản ánh đúng số người bị bỏ sót ở ngưỡng conf = 0,25 trên Pi.
+
+[cần bổ sung: Hình so sánh kết quả phát hiện của mô hình gốc và `v5_seed0` trên cùng ảnh s16 cho từng điều kiện khó, làm mờ mặt]
+
+### 3.3.4 Chạy thử mô hình tinh chỉnh trên Raspberry Pi
+
+Mô hình `v5_seed0` được xuất sang NCNN ngay trên Pi (Ultralytics 8.4.194, NCNN 1.0.20261020), đầu ra chỉ có một lớp người. Đo bằng cùng phần mềm, 50 lần suy luận trên ảnh 640×480, mô hình gốc đạt 10,17 ảnh/giây (91,6 ms mỗi ảnh), `v5_seed0` đạt 10,72 ảnh/giây (86,9 ms). Hai mô hình cùng kiến trúc nên nhanh như nhau. Khi chạy trong chương trình chính, tốc độ khoảng 6,8–8,3 ảnh/giây, vẫn trên mức tối thiểu 4 ảnh/giây (PCN5). Các số đo này cao hơn số đo ở mục 3.2.2 vì phần mềm trên Pi đã được cập nhật và cách đo khác, nên không so trực tiếp với Bảng 3.3.
+
+Ngày 08/12/2026, nhóm chạy thử hệ thống với `v5_seed0`. Khi khung hình trống và khi người đi lại ở khu 0, 1, hệ thống không báo động, chỉ lên trạng thái nghi ngờ 2–4 giây rồi về bình thường. Người đi vào khu 2 làm hệ thống báo động (sự kiện I81), bấm nút thì xác nhận được. Người ngồi sau sofa, cúi người và đứng ở xa trong khu cấm đều được báo động (I82, I83, I84; I85 và I86 là các lần thử lại); ngồi ở khu 0, 1 thì không báo. Hai cảnh báo quan sát trong buổi thử, O24 lúc chương trình khởi động lại khi camera đang mở và O25 khi người đứng sát camera, đều được xác nhận đúng. Sau buổi thử, nhóm giữ `v5_seed0` làm mô hình của hệ thống.
+
+Buổi thử này chỉ cho thấy mô hình tinh chỉnh chạy được trong hệ thống: mỗi bước chỉ thử 1–2 lần, chưa có số liệu thống kê. Các phép đo ở mục 3.5 (độ trễ, chạy liên tục, kịch bản sự cố) đều làm với mô hình gốc trước khi có `v5_seed0`, nên chưa có số báo động giả mỗi giờ của mô hình tinh chỉnh.
 
 ## 3.4 Triển khai broker và trạm cảnh báo ESP32
 
@@ -157,7 +243,7 @@ Phép đo này xác định thời gian từ lúc người bước vào khu cấ
 
 Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3. [cần bổ sung: khoảng cách từ người tới camera lúc thử]
 
-Bảng 3.7: Độ trễ cảnh báo của 8 lượt đo (24/11, mô hình gốc)
+Bảng 3.10: Độ trễ cảnh báo của 8 lượt đo (24/11, mô hình gốc)
 
 | Lượt | tA (phút:giây) | tB (phút:giây) | Độ trễ (s) |
 | --- | --- | --- | --- |
@@ -170,7 +256,7 @@ Bảng 3.7: Độ trễ cảnh báo của 8 lượt đo (24/11, mô hình gốc)
 | 7 | 1:33,008 | 1:34,234 | 1,23 |
 | 8 | 1:48,909 | 1:50,376 | 1,47 |
 
-Bảng 3.8: Tổng hợp độ trễ cảnh báo
+Bảng 3.11: Tổng hợp độ trễ cảnh báo
 
 | Chỉ số | Giá trị |
 | --- | --- |
@@ -180,9 +266,9 @@ Bảng 3.8: Tổng hợp độ trễ cảnh báo
 | Số lượt dưới 2 s | 7/8 (87,5%) |
 | Bỏ sót (đi vào khu mà không báo động) | 0 |
 
-**So với ước tính theo từng khâu.** Để biết độ trễ nằm chủ yếu ở đâu, nhóm ước tính thời gian của từng khâu trên đường đi từ camera tới ESP32 (Bảng 3.9).
+**So với ước tính theo từng khâu.** Để biết độ trễ nằm chủ yếu ở đâu, nhóm ước tính thời gian của từng khâu trên đường đi từ camera tới ESP32 (Bảng 3.12).
 
-Bảng 3.9: Ước tính độ trễ theo từng khâu
+Bảng 3.12: Ước tính độ trễ theo từng khâu
 
 | Khâu | Ước tính | Cơ sở |
 | --- | --- | --- |
@@ -213,9 +299,9 @@ Giới hạn của phép đo:
 
 Mục đích của phép thử là đếm số lần báo động giả mỗi giờ khi hệ thống chạy liên tục (PCN3), đồng thời xem chạy lâu có bị treo, mất kết nối, quá nóng hay hạ xung không.
 
-**Cách làm.** Ngày 23/11/2026, nhóm chạy `main.py` trong `tmux`, mỗi dòng log được gắn giờ và lưu ra file. Một phiên `tmux` khác ghi nhiệt độ CPU và cờ hạ xung mỗi phút. Phòng bật đèn, sinh hoạt bình thường; người trực ngồi gần ESP32, còi kêu thì xem ai đang ở khu cấm rồi bấm nút. Số sự kiện được đếm bằng bộ đếm `next_id` trong `state.json` lúc bắt đầu và lúc dừng, rồi đối chiếu từng mã với log. Sự kiện có người thật trong khu cấm không tính là báo giả. Giờ trên Pi đã đồng bộ NTP.
+**Cách làm.** Ngày 23/11/2026, nhóm chạy `main.py` với mô hình gốc trong `tmux`, mỗi dòng log được gắn giờ và lưu ra file. Một phiên `tmux` khác ghi nhiệt độ CPU và cờ hạ xung mỗi phút. Phòng bật đèn, sinh hoạt bình thường; người trực ngồi gần ESP32, còi kêu thì xem ai đang ở khu cấm rồi bấm nút. Số sự kiện được đếm bằng bộ đếm `next_id` trong `state.json` lúc bắt đầu và lúc dừng, rồi đối chiếu từng mã với log. Sự kiện có người thật trong khu cấm không tính là báo giả. Giờ trên Pi đã đồng bộ NTP.
 
-Bảng 3.10: Kết quả chạy liên tục 6,4 giờ
+Bảng 3.13: Kết quả chạy liên tục 6,4 giờ (23–24/11, mô hình gốc)
 
 | Mục | Kết quả |
 | --- | --- |
@@ -241,7 +327,7 @@ Trong một lần thử khác ngày 23/11, nhóm ghi nhận một lần báo đ�
 
 Nhóm thử 7 kịch bản sự cố trên phần cứng thật ngày 23/11/2026 với mô hình gốc. Mỗi kịch bản thử một lần; riêng K7 thử hai lần, lần đầu dừng chương trình bằng Ctrl+C, lần sau khởi động lại cả Pi bằng `sudo reboot`. Nhóm chỉ thử một lần vì các kịch bản như rút điện, khởi động lại lặp nhiều lần có nguy cơ làm hỏng thẻ nhớ của Pi. Bảng kết quả chỉ ghi những lần có log làm bằng chứng, và mã sự kiện ghi trong bảng phải khớp với bộ đếm `next_id` trong `state.json`. Các nhánh phụ không thử được trên phần cứng được kiểm bằng giả lập vòng lặp chính trên laptop hoặc bằng kiểm thử tự động.
 
-Bảng 3.11: Kết quả thử 7 kịch bản sự cố (23/11, mô hình gốc)
+Bảng 3.14: Kết quả thử 7 kịch bản sự cố (23/11, mô hình gốc)
 
 | Kịch bản | Mô tả | Kết quả đúng | Kết quả thử | Số đo |
 | --- | --- | --- | --- | --- |
@@ -271,12 +357,12 @@ Mục này đối chiếu kết quả đo ở các mục 3.2 đến 3.5 với c�
 
 ### 3.6.1 Đối chiếu với các yêu cầu
 
-Bảng 3.12: Đối chiếu yêu cầu và kết quả
+Bảng 3.15: Đối chiếu yêu cầu và kết quả
 
 | Mã | Chỉ tiêu | Kết quả | Đạt |
 | --- | --- | --- | --- |
 | PCN1 | Độ trễ, 95% số lần dưới 2 s | Trung bình 1,31 s, 7/8 lượt dưới 2 s | Chưa chứng minh được (8 lượt, đo theo đèn) |
-| PCN2 | Recall tăng trên điều kiện khó | [cần bổ sung] | [cần bổ sung] |
+| PCN2 | Recall tăng trên điều kiện khó | Vòng 1–4 không vượt mô hình gốc. Vòng 5, test s16: recall 0,862 so với 0,828, mAP50 0,907 so với 0,891 (trung bình 2 seed); trung bình 3 seed có mAP50 thấp hơn gốc 0,055 | Đạt có điều kiện (đổi luật sau khi xem test) |
 | PCN3 | Đo báo động giả mỗi giờ | 0 lần trong 6,4 giờ (≤ khoảng 0,47 lần/giờ, độ tin cậy 95%) | Đã đo |
 | PCN4 | 7 kịch bản sự cố | 8/8 lần thử đạt | Đạt |
 | PCN5 | ≥ 4 ảnh/giây, không hạ xung | 7,47 ảnh/giây khi chỉ chạy YOLO; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung trong 45 phút đo và 6,4 giờ chạy | Đạt |
@@ -286,14 +372,16 @@ Bảng 3.12: Đối chiếu yêu cầu và kết quả
 
 Các yêu cầu về độ tin cậy khi có sự cố (PCN4, PCN8) và về tài nguyên của Raspberry Pi (PCN5) đã đạt. Với PCN5, tốc độ 7,47 ảnh/giây gần gấp đôi mức tối thiểu 4 ảnh/giây; chương trình chính chạy đủ thành phần đạt 8,2–8,3 ảnh/giây, kể cả khi bật luồng hình; nhiệt độ không vượt 51,1 °C khi có tản nhiệt và quạt. Yêu cầu PCN3 chỉ đòi hỏi đo được số báo động giả mỗi giờ; phép đo cho kết quả 0 lần trong 6,4 giờ, nhưng chỉ đủ kết luận tỷ lệ không quá khoảng 0,47 lần/giờ. Với PCN1, độ trễ trung bình 1,31 giây thấp hơn mức 2 giây, nhưng 8 lượt đo chưa đủ để khẳng định 95% số lần dưới 2 giây, và có một lượt 2,30 giây. Độ trễ này chủ yếu do luật cửa sổ T giây quyết định, nên có thể điều chỉnh qua T và p, đổi lại hệ thống dễ báo giả hơn.
 
-[cần bổ sung: nhận xét PCN2 sau khi có kết quả trên tập test (mục 3.3.3); PCN6, PCN7 sau khi thử rút dây WAN và thử phân quyền broker]
+Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: vòng 1–4 đều không vượt mô hình gốc trên tập test. Vòng 5 đạt khi tính trung bình hai seed: trên phiên s16 chụp tại phòng đặt camera, recall tăng từ 0,828 lên 0,862 và mAP50 từ 0,891 lên 0,907. Theo luật viết trước (trung bình ba seed) thì vòng 5 không đạt, và mAP50-95 giảm từ 0,659 xuống 0,544, tức khung kém khít. Vì vậy nhóm đánh giá PCN2 đạt có điều kiện: mô hình tinh chỉnh tìm thấy nhiều người hơn ở điều kiện khó tại hiện trường, nhưng kết quả dựa trên một phiên test, một cách tính được đổi sau khi xem test, và chưa ổn định giữa các seed. Vế cảnh bình thường không giảm chưa được đo riêng ở vòng 5; khi chạy thử trên Pi, mô hình tinh chỉnh vẫn báo động đúng khi người vào khu cấm và không báo khi người ở khu 0, 1 (mục 3.3.4).
+
+[cần bổ sung: PCN6, PCN7 sau khi thử rút dây WAN và thử phân quyền broker]
 
 ### 3.6.2 Hạn chế
 
 Các hạn chế của hệ thống:
 
 - **Khu cấm theo hướng nhìn.** Mỗi khu là một dải dọc của khung hình, ứng với một hướng nhìn từ camera chứ không phải một vùng trên sàn (mục 2.3.3). Hệ thống chỉ phù hợp khi khu cấm nằm về một phía của căn phòng theo hướng nhìn của camera. Người đứng sát ranh giới hai khu có thể bị xếp sang khu bên cạnh, vì tay chân vung ra làm lệch tâm khung người.
-- **Mô hình và dữ liệu.** Dữ liệu tinh chỉnh được chụp trong một phòng, ở hai vị trí đặt camera, trong hai ngày; tập test chỉ có hai phiên. Hệ thống không được thiết kế cho điều kiện thiếu sáng. Mọi thử nghiệm trên phần cứng ở mục 3.5 dùng mô hình gốc, chưa dùng mô hình tinh chỉnh.
+- **Mô hình và dữ liệu.** Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh đang dùng (`v5_seed0`) chỉ hơn mô hình gốc về recall và mAP50, còn khung vẽ kém khít hơn, và kết quả chưa ổn định giữa các seed. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
 - **Tham số cửa sổ.** Các thử nghiệm dùng tham số tạm T = 2 s, K_min = 5, p = 0,5, n_min = 8, conf = 0,25, chọn theo kinh nghiệm và chưa được tối ưu (mục 3.5.1). Bộ tham số này quyết định cả số báo động giả lẫn độ trễ cảnh báo, nên cần chọn lại theo từng nơi lắp đặt.
 - **Giám sát camera.** Phương pháp dựa trên độ chi tiết ảnh không phát hiện được vật che mỏng hoặc che một phần, và có thể coi người đứng sát camera là camera bị che. Hệ thống chưa phát hiện được camera bị che ngắn nhưng lặp lại nhiều lần, camera bị mờ hay bị xoay hướng. Người đã ở trong khu cấm từ lúc chương trình khởi động được báo kèm nhãn "xâm nhập sau mất quan sát".
 - **Vận hành.** Chương trình chưa được cài thành dịch vụ tự chạy khi Raspberry Pi khởi động và chưa có watchdog tự khởi động lại khi chương trình treo; sau mỗi lần Pi khởi động lại phải chạy tay. Raspberry Pi 4 không có đồng hồ thời gian thực, nên nếu khởi động lúc router không có Internet thì giờ trong log và bản tin có thể sai cho tới khi đồng bộ được. Hệ thống chưa lưu ảnh bằng chứng khi có cảnh báo, và log của chương trình mới chỉ in ra màn hình, chưa được ghi ra file theo kiểu ghi vòng để giới hạn dung lượng trên thẻ nhớ. Khi Pi tắt hẳn mà WiFi vẫn còn, đèn của trạm ESP32 ngừng nháy vài giây mỗi lần thử kết nối lại broker (mục 2.6.5).
@@ -305,11 +393,13 @@ Các hạn chế của phép đánh giá:
 - Chạy liên tục 6,4 giờ trong một buổi tối, ít người qua lại.
 - Độ trễ đo 8 lượt, một người, một hướng đi, đo tới lúc đèn sáng thay cho lúc còi kêu.
 - Các chỉ số CPU, RAM và thời gian suy luận chỉ đo khi chạy riêng YOLO, với OpenCV 5.0; khi chạy đủ thành phần mới đo FPS của vòng lặp chính, mỗi trường hợp một lần trong khoảng 5 phút.
+- Đánh giá mô hình: vòng 3, 4, 5 được thiết kế sau khi đã xem kết quả test của vòng trước; vòng 5 chỉ đạt PCN2 sau khi đổi luật từ trung bình 3 seed sang 2 seed, quyết định sau khi xem test. Các phiên test đều lệch luật chụp đã đặt, và nhãn của s15, s16 được vẽ nháp bằng mô hình gốc.
+- Độ trễ, chạy liên tục và kịch bản sự cố đều đo với mô hình gốc. Mô hình tinh chỉnh mới được chạy thử 1–2 lần mỗi bước, chưa có số báo động giả mỗi giờ.
 
 ### 3.6.3 Hướng phát triển
 
 - **Hoàn thiện đánh giá.** Thử thêm các kịch bản sự cố chưa làm: K2 (đã xác nhận, người còn trong khu, che camera vài phút rồi bỏ che), K3 (che camera ngắn lặp lại trong lúc người đi vào), K6 (mất kết nối, bấm nút, trong lúc đó có sự kiện mới), K8 (khởi động lại Pi rồi che camera ngay), K9 (khởi động lại khi không có Internet), K11 (vòng lặp YOLO treo trong khi MQTT vẫn chạy). Chạy liên tục 24 giờ ở nhiều thời điểm trong ngày; đo độ trễ nhiều lượt hơn, nhiều hướng đi, đo tới lúc còi kêu. Ghi chuỗi ảnh hoặc kết quả YOLO của từng ảnh ở đúng tốc độ của Pi tại nơi lắp đặt, rồi chọn T, K_min, p và conf trên dữ liệu đó làm tập val, không chọn trên tập test.
-- **Mô hình.** Thu thêm dữ liệu ở nhiều phòng, nhiều ngày; thử ảnh đầu vào 416 điểm ảnh cho người ở xa; thử khóa phần xương sống khi tinh chỉnh; thử các thế hệ YOLO mới hơn như YOLO26n.
+- **Mô hình.** Chạy liên tục nhiều giờ, đo lại độ trễ và các kịch bản sự cố với mô hình tinh chỉnh. Đánh giá trên nhiều phiên test hơn, nhiều ngày, nhiều người lạ, với nhãn gán tay hoàn toàn và luật chọn giữ cố định từ đầu. Tìm nguyên nhân kết quả dao động giữa các seed (train nhiều seed hơn, giữ nguyên đầu phân loại 80 lớp thay vì đổi sang 1 lớp, không khóa xương sống) và cải thiện độ khít của khung. Thử ảnh đầu vào 416 điểm ảnh cho người ở xa và các thế hệ YOLO mới hơn như YOLO26n.
 - **Chức năng.** Chế độ bật, tắt canh gác theo lịch, cần thêm mô-đun đồng hồ thời gian thực DS3231; phát hiện camera bị mờ hoặc bị xoay hướng; lưu ảnh bằng chứng và tự xóa sau một số ngày; ghi log ra file theo kiểu ghi vòng; gửi thông báo qua Telegram khi có Internet; giao cho ba nút còn lại của trạm ESP32 các chức năng riêng.
 - **Vận hành và bảo mật.** Cài chương trình thành dịch vụ systemd có watchdog; mã hóa kết nối MQTT bằng TLS và thêm mật khẩu cho luồng hình; nếu lắp được camera nhìn chéo xuống sàn thì chuyển từ 4 khu dọc sang vùng đa giác trên sàn xét theo điểm chân của người, mà không phải đổi các phần khác của hệ thống.
 
