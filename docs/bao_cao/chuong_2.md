@@ -458,13 +458,13 @@ Trạm cảnh báo dùng module ESP32-WROOM-32 hàn trực tiếp lên bo mạch
 
 ![Hình 2.7: Sơ đồ nguyên lý bo cảnh báo ESP32](hinh/h2_7_so_do_nguyen_ly.png)
 
-**Đèn LED** nối theo chuỗi: chân GPIO, điện trở 330 Ω, LED, xuống GND. LED sáng khi chân GPIO ở mức cao. Điện trở 330 Ω giới hạn dòng qua LED ở mức an toàn cho chân ESP32 [cần bổ sung: tính dòng qua LED theo điện áp rơi của LED đang dùng].
+**Đèn LED** nối theo chuỗi: chân GPIO, điện trở 330 Ω, LED, xuống GND. LED sáng khi chân GPIO ở mức cao. Điện trở 330 Ω giới hạn dòng qua LED ở mức an toàn cho chân ESP32. Bo dùng LED 5 mm chân cắm; với điện áp rơi điển hình khoảng 2,0 V của LED đỏ, vàng và xanh lá loại thường, dòng qua mỗi LED là (3,3 − 2,0) / 330 ≈ 4 mA, thấp hơn nhiều so với mức khoảng 20 mA mà một chân GPIO của ESP32 cấp được an toàn, và vẫn đủ sáng để nhìn thấy trong phòng.
 
-**Còi** không nối thẳng vào chân ESP32 vì dòng còi lớn hơn khả năng cấp dòng của chân GPIO. Chân GPIO23 điều khiển còi qua transistor Q1: điện trở R12 (1 kΩ) nối từ GPIO vào cực gốc của transistor để giới hạn dòng gốc, điện trở R11 (10 kΩ) kéo cực gốc xuống GND để transistor tắt hẳn khi ESP32 đang khởi động và chân chưa được cấu hình. Còi kêu khi GPIO23 ở mức cao [cần bổ sung: mã transistor Q1, loại còi và điện áp còi].
+**Còi** không nối thẳng vào chân ESP32 vì dòng còi lớn hơn khả năng cấp dòng của chân GPIO. Chân GPIO23 điều khiển còi qua transistor Q1: điện trở R12 (1 kΩ) nối từ GPIO vào cực gốc của transistor để giới hạn dòng gốc, điện trở R11 (10 kΩ) kéo cực gốc xuống GND để transistor tắt hẳn khi ESP32 đang khởi động và chân chưa được cấu hình. Còi kêu khi GPIO23 ở mức cao. Còi là loại chủ động 5 V, tự phát tiếng khi được cấp điện, nên firmware chỉ cần bật, tắt chân GPIO23 chứ không phải tạo xung. Còi nối giữa nguồn 5 V và cực góp của Q1 (transistor NPN dán, vỏ SOT-23), nên dòng qua còi lấy từ nguồn 5 V chứ không đi qua chân ESP32; chân GPIO chỉ cấp dòng gốc khoảng (3,3 − 0,7) / 1.000 ≈ 2,6 mA. Diode D1 mắc song song với còi để dập xung điện áp ngược khi transistor tắt, bảo vệ transistor.
 
 **Nút bấm** nối giữa chân GPIO và GND, tích cực mức thấp: không nhấn đọc 1, nhấn đọc 0. Mỗi nút có điện trở kéo lên 10 kΩ và tụ 100 nF để chống dội. Hai chân GPIO34 và GPIO35 chỉ là chân vào và không có điện trở kéo lên bên trong chip, nên hai điện trở kéo lên R7, R8 trên bo là bắt buộc, và trong firmware các chân nút được khai báo `INPUT` chứ không phải `INPUT_PULLUP`.
 
-**Nguồn và nạp chương trình.** Bo được cấp nguồn qua jack DC [cần bổ sung: điện áp nguồn cấp và mạch ổn áp 3,3 V]. Đầu cắm P1 chỉ có các chân TX0, RX0, GND, không có chân DTR, RTS, nên công cụ nạp không tự đưa chip vào chế độ nạp được. Khi nạp, người dùng giữ nút FLASH (GPIO0) rồi nhấn RESET.
+**Nguồn và nạp chương trình.** Bo được cấp nguồn 5 V qua jack DC. Đường 5 V cấp thẳng cho còi, còn IC ổn áp tuyến tính U2 (vỏ SOT-223) hạ 5 V xuống 3,3 V cho module ESP32, các LED và các nút bấm. Đầu vào và đầu ra của U2 đều có tụ lọc 22 µF và 100 nF; LED1 (nối qua R1 1 kΩ) sáng khi bo có nguồn 3,3 V. Chân EN của module có điện trở kéo lên R2 10 kΩ và tụ C5 1 µF để chip khởi động lại ổn định khi vừa cấp nguồn. Đầu cắm P1 chỉ có các chân TX0, RX0, GND, không có chân DTR, RTS, nên công cụ nạp không tự đưa chip vào chế độ nạp được. Khi nạp, người dùng giữ nút FLASH (GPIO0) rồi nhấn RESET.
 
 ### 2.7.2 Bảng linh kiện và phân bố chân
 
@@ -485,7 +485,33 @@ Bảng 2.14: Phân bố chân ESP32 trên bo cảnh báo
 
 Theo tên đường mạch trên bo, bốn nút được dự kiến cho bốn việc: xác nhận, tắt còi, chuyển trang màn hình, thử đèn còi. Vì bản đề xuất không có các chức năng tắt còi riêng hay màn hình, nhóm cho cả bốn nút cùng làm chức năng xác nhận. Bấm nút nào cũng được, người trực không phải nhớ nút nào làm gì.
 
-[cần bổ sung: bảng linh kiện đầy đủ (BOM) với giá trị, số lượng, mã linh kiện]
+Bảng 2.15 liệt kê linh kiện trên bo, đọc từ sơ đồ nguyên lý ở Hình 2.7. Sơ đồ không ghi mã cụ thể của U2, Q1 và D1, nên bảng chỉ ghi loại và vỏ của các linh kiện này.
+
+Bảng 2.15: Bảng linh kiện của bo cảnh báo
+
+| Ký hiệu | Linh kiện | Số lượng | Chức năng |
+| --- | --- | --- | --- |
+| U1 | Module ESP32-WROOM-32 | 1 | Vi điều khiển, WiFi |
+| U2 | IC ổn áp tuyến tính 3,3 V, vỏ SOT-223 | 1 | Hạ 5 V xuống 3,3 V |
+| Q1 | Transistor NPN, vỏ SOT-23 | 1 | Đóng cắt còi |
+| D1 | Diode dán | 1 | Dập xung ngược của còi |
+| BUZZER2 | Còi chủ động 5 V | 1 | Báo động bằng âm thanh |
+| LED_RED, LED_YELLOW, LED_GREEN | LED 5 mm chân cắm đỏ, vàng, xanh lá | 3 | Đèn trạng thái |
+| LED1 | LED dán 0603 | 1 | Báo có nguồn |
+| R4, R13, R14 | Điện trở 330 Ω | 3 | Hạn dòng LED trạng thái |
+| R1, R12 | Điện trở 1 kΩ | 2 | Hạn dòng LED1; hạn dòng gốc Q1 |
+| R2, R3 | Điện trở 10 kΩ | 2 | Kéo lên chân EN, GPIO0 |
+| R7–R10 | Điện trở 10 kΩ | 4 | Kéo lên các nút SW1–SW4 |
+| R11 | Điện trở 10 kΩ | 1 | Kéo cực gốc Q1 xuống GND |
+| C1, C4, C7 | Tụ 22 µF | 3 | Lọc nguồn |
+| C2, C3, C6 | Tụ 100 nF | 3 | Lọc nguồn |
+| C5 | Tụ 1 µF | 1 | Trễ khởi động lại chân EN |
+| C8–C11 | Tụ 100 nF | 4 | Chống dội nút SW1–SW4 |
+| SW1–SW4 | Nút nhấn 4 chân | 4 | Nút xác nhận |
+| RESET, FLASH | Nút nhấn | 2 | Khởi động lại; vào chế độ nạp |
+| P1 | Đầu cắm XH 2,54 mm, 4 chân | 1 | Nạp chương trình |
+| OLED | Đầu cắm XH 2,54 mm, 4 chân | 1 | Màn hình (chưa dùng) |
+| JACKDC | Jack nguồn DC | 1 | Cấp nguồn 5 V |
 
 ### 2.7.3 Lưu đồ firmware
 
@@ -503,7 +529,7 @@ Mỗi vòng `loop()` gọi lần lượt bảy hàm:
 6. `decideOutputs`: chọn đèn, còi thật sự bật. Nếu nghe được Pi (đang kết nối, đã có `hb`, nhịp cuối cách đây dưới 6 giây) thì làm theo Pi. Nếu mất tín hiệu mà Pi đang yêu cầu đỏ nháy thì giữ đỏ nháy và còi; còn lại thì chuyển sang đỏ vàng xen kẽ, bíp ngắn. Nếu người trực đã bấm nút thì còi tắt, đèn giữ nguyên.
 7. `updateOutputs`: bật tắt LED và còi theo kiểu đã chọn.
 
-Bảng 2.15: Các mốc thời gian trong firmware
+Bảng 2.16: Các mốc thời gian trong firmware
 
 | Thông số | Giá trị |
 | --- | --- |
