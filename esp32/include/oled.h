@@ -1,7 +1,7 @@
 #pragma once
 // Man hinh OLED cho tram canh bao (SafeCam alarm01)
-// OLED 0.96" SSD1306 128x64, I2C, dia chi 0x3C, SDA = GPIO21, SCL = GPIO22 (header OLED tren bo)
-// Neu man 1.3" (SH1106) thi doi sang thu vien Adafruit_SH110X.
+// OLED 128x64 I2C, dia chi 0x3C, SDA = GPIO21, SCL = GPIO22 (header OLED tren bo)
+// Man tren bo la SH1106 (1.3"); man SSD1306 (0.96") thi dat OLED_SH1106 = 0 trong oled.cpp
 // Man hinh chi HIEN THI, khong doi logic: den/coi van do Pi quyet dinh, 4 nut van deu la ACK.
 #include <Arduino.h>
 #include <ArduinoJson.h>

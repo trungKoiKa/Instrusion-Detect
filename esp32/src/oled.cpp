@@ -3,7 +3,17 @@
 #include "oled.h"
 #include <Wire.h>
 #include <Adafruit_GFX.h>
+// Chon chip man hinh: 1 = SH1106 (man 1.3", man tren bo hien tai), 0 = SSD1306 (man 0.96")
+#define OLED_SH1106 1
+#if OLED_SH1106
+#include <Adafruit_SH110X.h>
+#define OLED_WHITE SH110X_WHITE
+#define OLED_BLACK SH110X_BLACK
+#else
 #include <Adafruit_SSD1306.h>
+#define OLED_WHITE SSD1306_WHITE
+#define OLED_BLACK SSD1306_BLACK
+#endif
 #include <stdarg.h>
 
 const uint8_t OLED_SDA = 21;
@@ -12,7 +22,11 @@ const uint8_t OLED_ADDR = 0x3C;
 const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap nguoc tren bo)
 const uint32_t OLED_REFRESH_MS = 500; // ve lai toi da 2 lan/giay, du cho dong ho "X s truoc"
 
+#if OLED_SH1106
+Adafruit_SH1106G oled(128, 64, &Wire, -1);
+#else
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+#endif
 bool oledOk = false;
 ScreenData scr;
 
@@ -40,7 +54,11 @@ void oledBegin()
 {
     Wire.begin(OLED_SDA, OLED_SCL);
     Wire.setClock(400000); // 400 kHz: ve 1 khung ~25 ms
+#if OLED_SH1106
+    oledOk = oled.begin(OLED_ADDR, true);
+#else
     oledOk = oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR);
+#endif
     if (!oledOk)
     {
         // Khong co man hinh thi bo qua, firmware van chay nhu cu
@@ -50,7 +68,7 @@ void oledBegin()
     oled.setRotation(OLED_ROTATION);
     oled.setTextWrap(false); // chu dai thi cat, khong tran xuong dong duoi
     oled.clearDisplay();
-    oled.setTextColor(SSD1306_WHITE);
+    oled.setTextColor(OLED_WHITE);
     oled.setTextSize(1);
     oled.setCursor(0, 0);
     oled.println("SafeCam alarm01");
@@ -67,7 +85,7 @@ static void drawHeader()
                 scr.wifiOk ? "OK" : "--",
                 scr.mqttOk ? "OK" : "--",
                 scr.piAlive ? "OK" : "--");
-    oled.drawFastHLine(0, 9, 128, SSD1306_WHITE);
+    oled.drawFastHLine(0, 9, 128, OLED_WHITE);
 }
 
 // Tieu de chu to (size 2: toi da 10 ky tu), dao mau khi can bao dong
@@ -75,13 +93,13 @@ static void drawTitle(const char *title, bool inverted)
 {
     if (inverted)
     {
-        oled.fillRect(0, 12, 128, 18, SSD1306_WHITE);
-        oled.setTextColor(SSD1306_BLACK);
+        oled.fillRect(0, 12, 128, 18, OLED_WHITE);
+        oled.setTextColor(OLED_BLACK);
     }
     oled.setTextSize(2);
     oled.setCursor(2, 14);
     oled.print(title);
-    oled.setTextColor(SSD1306_WHITE);
+    oled.setTextColor(OLED_WHITE);
     oled.setTextSize(1);
 }
 
