@@ -20,10 +20,10 @@
 const uint8_t OLED_SDA = 21;
 const uint8_t OLED_SCL = 22;
 const uint8_t OLED_ADDR = 0x3C;
-const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap nguoc tren bo)
+const uint8_t OLED_ROTATION = 0;      // 0: mac dinh (dung voi man tren bo), 2: xoay 180 do
 // Lat guong bang lenh cua chip (setRotation khong lat guong duoc).
 // Chu nguoc trai-phai thi doi OLED_MIRROR_X; chu lon dau thi doi OLED_MIRROR_Y
-const bool OLED_MIRROR_X = true;
+const bool OLED_MIRROR_X = false;
 const bool OLED_MIRROR_Y = false;
 const uint32_t OLED_REFRESH_MS = 120; // ~8 khung/giay cho hieu ung; moi lan ve ~25 ms
 const uint32_t SPLASH_MS = 2000;      // man hinh chao luc khoi dong
