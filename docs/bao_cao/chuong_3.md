@@ -41,7 +41,7 @@ Bảng 3.2: Phần mềm và phiên bản
 
 [cần bổ sung: ảnh chụp màn hình log `main.py` khi chạy, gồm các dòng `Sẵn sàng`, `Xâm nhập: alarm khu [2]`, `ACK: ...`, `Quan sát: lost ...`]
 
-Chương trình chính được chạy bằng lệnh `python -m safecam.main` từ thư mục `pi/`, trong một phiên `tmux` để không bị dừng khi mất kết nối SSH. Hiện chương trình chưa được cài thành dịch vụ systemd, nên sau mỗi lần Pi khởi động lại phải chạy tay [cần bổ sung nếu kịp làm `deploy/safecam.service`].
+Chương trình chính chạy bằng lệnh `python -m safecam.main` từ thư mục `pi/`. Trong giai đoạn phát triển, chương trình được chạy tay trong một phiên `tmux` để không bị dừng khi mất kết nối SSH; các phép đo ở mục 3.2.2, 3.2.3 và 3.5.2 đến 3.5.4 đều làm theo cách này. Từ ngày 27/11/2026, chương trình được cài thành dịch vụ systemd (`deploy/safecam.service`): Pi cắm điện là chương trình tự chạy, chương trình bị dừng đột ngột hoặc bị treo thì tự chạy lại. Cách hoạt động và kết quả thử dịch vụ được trình bày ở mục 3.5.5.
 
 ### 3.2.2 Hiệu năng YOLO11n trên Raspberry Pi 4
 
@@ -351,13 +351,41 @@ Các nhánh phụ đã kiểm bằng giả lập hoặc kiểm thử tự độn
 
 Giới hạn của phép thử: mỗi kịch bản chỉ thử một lần nên chưa có số liệu thống kê; số đo thời gian ở K4 được ước lượng bằng đồng hồ, độ trễ chính thức đo riêng ở mục 3.5.2. Lần thử K5 chỉ lưu được log Serial của ESP32 tới dòng `Mat WiFi`.
 
+### 3.5.5 Dịch vụ tự chạy và tự khôi phục
+
+Các kịch bản ở mục 3.5.4 cho thấy trạng thái được khôi phục đúng sau khi chương trình chạy lại, nhưng lúc đó người thử phải tự chạy lại chương trình. Để hệ thống tự vận hành, nhóm cài chương trình thành dịch vụ systemd, trình quản lý dịch vụ mặc định của Raspberry Pi OS. Dịch vụ dùng các thiết lập sau:
+
+- **Tự chạy khi khởi động.** Dịch vụ được bật để chạy mỗi lần Pi khởi động, sau khi mạng và broker Mosquitto đã chạy.
+- **Báo sẵn sàng.** Dịch vụ có kiểu `Type=notify`: chương trình gửi tín hiệu `READY=1` cho systemd ngay sau khi in dòng `Sẵn sàng`, tức sau khi đã mở camera, nạp mô hình và khôi phục trạng thái. Lần khởi động ngay sau khi bật Pi đo được tới 89,7 giây, sát mức chờ mặc định 90 giây của systemd, nên thời gian chờ khởi động được đặt 180 giây.
+- **Tự chạy lại khi bị dừng.** Với `Restart=always`, chương trình dừng vì bất kỳ lý do gì cũng được chạy lại sau 5 giây.
+- **Watchdog.** Vòng lặp chính gửi tín hiệu `WATCHDOG=1` ở cùng chỗ gửi heartbeat `hb`, tức mỗi 2 giây. Nếu 15 giây không nhận được tín hiệu này, systemd coi chương trình bị treo, dừng hẳn tiến trình rồi chạy lại. Heartbeat để ESP32 báo cho người trực biết Pi không còn theo dõi, còn watchdog để Pi tự sửa lỗi treo.
+- **Tắt gọn.** Lệnh `systemctl stop` gửi tín hiệu SIGTERM; chương trình đổi tín hiệu này thành ngắt như khi bấm Ctrl+C, nên đóng camera và ngắt MQTT đúng cách trước khi thoát.
+
+Ngày 27/11/2026, nhóm thử dịch vụ trên Pi với mô hình gốc. Thời điểm ra tay được in ngay trên dòng lệnh, thời điểm khôi phục lấy từ log của systemd (`journalctl`, giờ có mili giây) ở dòng `Sẵn sàng`. Kết quả ở Bảng 3.15.
+
+Bảng 3.15: Kết quả thử dịch vụ systemd (27/11, mô hình gốc)
+
+| Phép thử | Cách làm | Kết quả | Thời gian khôi phục |
+| --- | --- | --- | --- |
+| Chương trình bị dừng đột ngột | `kill -9` tiến trình | systemd phát hiện sau 0,14 s, chạy lại chương trình | 14,2 s |
+| Chương trình bị treo | `kill -STOP` tiến trình | Sau 14,7 s watchdog hết hạn, systemd dừng tiến trình và chạy lại | 28,9 s |
+| Dừng đột ngột khi đang báo động | `kill -9` khi sự kiện I69 chưa xác nhận | Khôi phục `alarm` I69, ESP32 vẫn đỏ nháy; bấm nút xác nhận đúng I69; `next_id` = 70 | 14,2 s |
+| Dừng dịch vụ | `systemctl stop` | Chương trình tắt gọn, mã thoát 0, không tự chạy lại | Tắt xong sau 2,6 s |
+| Khởi động lại Pi | Khởi động lại, không thao tác gì thêm | Dịch vụ tự chạy; ESP32 về xanh khoảng 2 phút sau khi bấm khởi động lại | `Sẵn sàng` sau 64,6 s kể từ lúc dịch vụ bắt đầu |
+
+Khi Pi đang chạy, thời gian từ lúc dịch vụ bắt đầu tới `Sẵn sàng` khoảng 9 giây (ba lần đo 8,9; 9,0 và 8,9 giây); phần còn lại của 14,2 giây là 5 giây chờ trước khi chạy lại. Ngay sau khi bật Pi, thời gian này tăng lên 64,6 và 89,7 giây, phần lớn là để nạp các thư viện Python từ thẻ nhớ. Trong thời gian khởi động, hệ thống chưa canh gác. Trong buổi thử, watchdog còn tự phát hiện một lần vòng lặp chính bị treo thật, ngay sau một cảnh báo quan sát, và chương trình được chạy lại sau 21 giây; nguyên nhân lần treo này chưa xác định.
+
+Khi thử, nhóm phát hiện có lần Pi không tự vào WiFi sau khi khởi động lại: trình quản lý mạng thử kết nối vài lần không được rồi bỏ cuộc, và ESP32 báo mất tín hiệu từ Pi. Nhóm đặt cho Pi thử kết nối lại không giới hạn và tắt chế độ tiết kiệm điện của WiFi; lần khởi động lại sau đó Pi tự vào WiFi. Thiết lập này nằm trong cấu hình mạng của Pi, không nằm trong mã nguồn.
+
+Giới hạn của phép thử: mỗi phép thử làm một lần; khởi động lại sau khi sửa cấu hình WiFi mới thử một lần; chưa thử rút điện rồi cắm lại; thời điểm ESP32 về xanh ước lượng bằng mắt. Dịch vụ được cài sau các phép đo ở mục 3.5.2 đến 3.5.4, nên độ trễ, chạy liên tục và kịch bản sự cố chưa được đo lại khi chương trình chạy dưới dạng dịch vụ.
+
 ## 3.6 Đánh giá chung
 
 Mục này đối chiếu kết quả đo ở các mục 3.2 đến 3.5 với các yêu cầu phi chức năng đặt ra ở Bảng 2.2, sau đó nêu các hạn chế của hệ thống và hướng phát triển.
 
 ### 3.6.1 Đối chiếu với các yêu cầu
 
-Bảng 3.15: Đối chiếu yêu cầu và kết quả
+Bảng 3.16: Đối chiếu yêu cầu và kết quả
 
 | Mã | Chỉ tiêu | Kết quả | Đạt |
 | --- | --- | --- | --- |
@@ -384,7 +412,7 @@ Các hạn chế của hệ thống:
 - **Mô hình và dữ liệu.** Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh đang dùng (`v5_seed0`) chỉ hơn mô hình gốc về recall và mAP50, còn khung vẽ kém khít hơn, và kết quả chưa ổn định giữa các seed. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
 - **Tham số cửa sổ.** Các thử nghiệm dùng tham số tạm T = 2 s, K_min = 5, p = 0,5, n_min = 8, conf = 0,25, chọn theo kinh nghiệm và chưa được tối ưu (mục 3.5.1). Bộ tham số này quyết định cả số báo động giả lẫn độ trễ cảnh báo, nên cần chọn lại theo từng nơi lắp đặt.
 - **Giám sát camera.** Phương pháp dựa trên độ chi tiết ảnh không phát hiện được vật che mỏng hoặc che một phần, và có thể coi người đứng sát camera là camera bị che. Hệ thống chưa phát hiện được camera bị che ngắn nhưng lặp lại nhiều lần, camera bị mờ hay bị xoay hướng. Người đã ở trong khu cấm từ lúc chương trình khởi động được báo kèm nhãn "xâm nhập sau mất quan sát".
-- **Vận hành.** Chương trình chưa được cài thành dịch vụ tự chạy khi Raspberry Pi khởi động và chưa có watchdog tự khởi động lại khi chương trình treo; sau mỗi lần Pi khởi động lại phải chạy tay. Raspberry Pi 4 không có đồng hồ thời gian thực, nên nếu khởi động lúc router không có Internet thì giờ trong log và bản tin có thể sai cho tới khi đồng bộ được. Hệ thống chưa lưu ảnh bằng chứng khi có cảnh báo, và log của chương trình mới chỉ in ra màn hình, chưa được ghi ra file theo kiểu ghi vòng để giới hạn dung lượng trên thẻ nhớ. Khi Pi tắt hẳn mà WiFi vẫn còn, đèn của trạm ESP32 ngừng nháy vài giây mỗi lần thử kết nối lại broker (mục 2.6.5).
+- **Vận hành.** Chương trình đã chạy dưới dạng dịch vụ systemd có watchdog (mục 3.5.5), nhưng mỗi phép thử dịch vụ chỉ làm một lần và chưa thử rút điện. Sau khi bật Pi, chương trình cần 65–90 giây mới sẵn sàng, trong thời gian đó hệ thống chưa canh gác. Một lần vòng lặp chính bị treo đã được watchdog chạy lại nhưng chưa rõ nguyên nhân, và Pi chưa lưu log qua các lần khởi động nên khó tìm lại lỗi cũ. Raspberry Pi 4 không có đồng hồ thời gian thực, nên nếu khởi động lúc router không có Internet thì giờ trong log và bản tin có thể sai cho tới khi đồng bộ được. Hệ thống chưa lưu ảnh bằng chứng khi có cảnh báo, và log của chương trình mới chỉ in ra màn hình, chưa được ghi ra file theo kiểu ghi vòng để giới hạn dung lượng trên thẻ nhớ. Khi Pi tắt hẳn mà WiFi vẫn còn, đèn của trạm ESP32 ngừng nháy vài giây mỗi lần thử kết nối lại broker (mục 2.6.5).
 - **Bảo mật.** Broker yêu cầu tài khoản và phân quyền theo topic, nhưng kết nối MQTT chưa mã hóa bằng TLS, nên mật khẩu và bản tin đi dưới dạng rõ trong mạng nội bộ. Luồng hình xem trên laptop cũng không yêu cầu mật khẩu. Hệ thống dựa vào việc mạng WiFi nội bộ được bảo vệ bằng mật khẩu riêng.
 
 Các hạn chế của phép đánh giá:
@@ -394,14 +422,14 @@ Các hạn chế của phép đánh giá:
 - Độ trễ đo 8 lượt, một người, một hướng đi, đo tới lúc đèn sáng thay cho lúc còi kêu.
 - Các chỉ số CPU, RAM và thời gian suy luận chỉ đo khi chạy riêng YOLO, với OpenCV 5.0; khi chạy đủ thành phần mới đo FPS của vòng lặp chính, mỗi trường hợp một lần trong khoảng 5 phút.
 - Đánh giá mô hình: vòng 3, 4, 5 được thiết kế sau khi đã xem kết quả test của vòng trước; vòng 5 chỉ đạt PCN2 sau khi đổi luật từ trung bình 3 seed sang 2 seed, quyết định sau khi xem test. Các phiên test đều lệch luật chụp đã đặt, và nhãn của s15, s16 được vẽ nháp bằng mô hình gốc.
-- Độ trễ, chạy liên tục và kịch bản sự cố đều đo với mô hình gốc. Mô hình tinh chỉnh mới được chạy thử 1–2 lần mỗi bước, chưa có số báo động giả mỗi giờ.
+- Độ trễ, chạy liên tục và kịch bản sự cố đều đo với mô hình gốc, khi chương trình còn chạy tay, trước khi cài dịch vụ systemd. Mô hình tinh chỉnh mới được chạy thử 1–2 lần mỗi bước, chưa có số báo động giả mỗi giờ.
 
 ### 3.6.3 Hướng phát triển
 
 - **Hoàn thiện đánh giá.** Thử thêm các kịch bản sự cố chưa làm: K2 (đã xác nhận, người còn trong khu, che camera vài phút rồi bỏ che), K3 (che camera ngắn lặp lại trong lúc người đi vào), K6 (mất kết nối, bấm nút, trong lúc đó có sự kiện mới), K8 (khởi động lại Pi rồi che camera ngay), K9 (khởi động lại khi không có Internet), K11 (vòng lặp YOLO treo trong khi MQTT vẫn chạy). Chạy liên tục 24 giờ ở nhiều thời điểm trong ngày; đo độ trễ nhiều lượt hơn, nhiều hướng đi, đo tới lúc còi kêu. Ghi chuỗi ảnh hoặc kết quả YOLO của từng ảnh ở đúng tốc độ của Pi tại nơi lắp đặt, rồi chọn T, K_min, p và conf trên dữ liệu đó làm tập val, không chọn trên tập test.
 - **Mô hình.** Chạy liên tục nhiều giờ, đo lại độ trễ và các kịch bản sự cố với mô hình tinh chỉnh. Đánh giá trên nhiều phiên test hơn, nhiều ngày, nhiều người lạ, với nhãn gán tay hoàn toàn và luật chọn giữ cố định từ đầu. Tìm nguyên nhân kết quả dao động giữa các seed (train nhiều seed hơn, giữ nguyên đầu phân loại 80 lớp thay vì đổi sang 1 lớp, không khóa xương sống) và cải thiện độ khít của khung. Thử ảnh đầu vào 416 điểm ảnh cho người ở xa và các thế hệ YOLO mới hơn như YOLO26n.
 - **Chức năng.** Chế độ bật, tắt canh gác theo lịch, cần thêm mô-đun đồng hồ thời gian thực DS3231; phát hiện camera bị mờ hoặc bị xoay hướng; lưu ảnh bằng chứng và tự xóa sau một số ngày; ghi log ra file theo kiểu ghi vòng; gửi thông báo qua Telegram khi có Internet; giao cho ba nút còn lại của trạm ESP32 các chức năng riêng.
-- **Vận hành và bảo mật.** Cài chương trình thành dịch vụ systemd có watchdog; mã hóa kết nối MQTT bằng TLS và thêm mật khẩu cho luồng hình; nếu lắp được camera nhìn chéo xuống sàn thì chuyển từ 4 khu dọc sang vùng đa giác trên sàn xét theo điểm chân của người, mà không phải đổi các phần khác của hệ thống.
+- **Vận hành và bảo mật.** Thử rút điện cắm lại Pi nhiều lần khi chạy dịch vụ, tìm nguyên nhân lần vòng lặp chính bị treo, lưu log qua các lần khởi động và rút ngắn thời gian khởi động; mã hóa kết nối MQTT bằng TLS và thêm mật khẩu cho luồng hình; nếu lắp được camera nhìn chéo xuống sàn thì chuyển từ 4 khu dọc sang vùng đa giác trên sàn xét theo điểm chân của người, mà không phải đổi các phần khác của hệ thống.
 
 ## 3.7 Kết luận chương 3
 
