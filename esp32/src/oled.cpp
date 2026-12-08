@@ -15,6 +15,7 @@
 #define OLED_BLACK SSD1306_BLACK
 #endif
 #include <stdarg.h>
+#include <WiFi.h>
 
 const uint8_t OLED_SDA = 21;
 const uint8_t OLED_SCL = 22;
@@ -23,6 +24,11 @@ const uint8_t OLED_ROTATION = 2;      // 0: mac dinh, 2: xoay 180 do (man lap ng
 const uint32_t OLED_REFRESH_MS = 120; // ~8 khung/giay cho hieu ung; moi lan ve ~25 ms
 const uint32_t SPLASH_MS = 2000;      // man hinh chao luc khoi dong
 uint32_t oledStartMs = 0;
+const uint32_t PAGE_TIMEOUT_MS = 30000; // trang 2 tu ve trang 1 sau 30 s
+
+static uint8_t page = 0;          // 0: trang thai, 1: ket noi
+static uint32_t pageSinceMs = 0;
+static uint32_t lastDraw = 0;     // 0 = ve ngay o lan goi sau
 
 #if OLED_SH1106
 Adafruit_SH1106G oled(128, 64, &Wire, -1);
@@ -146,7 +152,9 @@ static void drawSplash(uint32_t elapsed)
     oled.fillRect(16, 48, (int16_t)(96 * elapsed / SPLASH_MS), 4, OLED_WHITE);
 }
 
-// Dong 1: tinh trang ket noi
+static void line(int8_t row, const char *fmt, ...); // dinh nghia o duoi
+
+// Dong 1: tinh trang ket noi, goc phai la so trang
 static void drawHeader()
 {
     oled.setTextSize(1);
@@ -155,6 +163,69 @@ static void drawHeader()
                 scr.wifiOk ? "OK" : "--",
                 scr.mqttOk ? "OK" : "--",
                 scr.piAlive ? "OK" : "--");
+    oled.setCursor(110, 0);
+    oled.print("1/2");
+}
+
+void oledNextPage()
+{
+    page = (page + 1) % 2;
+    pageSinceMs = millis();
+    lastDraw = 0; // ve lai ngay, khong cho nhip sau
+    Serial.printf("OLED trang %u\n", (unsigned)(page + 1));
+}
+
+// Y nghia ma loi PubSubClient
+static const char *mqttRcText(int rc)
+{
+    switch (rc)
+    {
+    case 0:
+        return "OK";
+    case -4:
+        return "het thoi gian";
+    case -3:
+        return "mat ket noi";
+    case -2:
+        return "ko toi broker";
+    case -1:
+        return "chua noi";
+    case 4:
+        return "sai mat khau";
+    case 5:
+        return "khong co quyen";
+    default:
+        return "loi";
+    }
+}
+
+// Trang 2: ket noi. Dong tieu de dao mau, 6 dong thong tin
+static void drawConnPage(uint32_t now)
+{
+    oled.fillRect(0, 0, 128, 9, OLED_WHITE);
+    oled.setTextColor(OLED_BLACK);
+    oled.setCursor(2, 1);
+    oled.print("KET NOI");
+    oled.setCursor(110, 1);
+    oled.print("2/2");
+    oled.setTextColor(OLED_WHITE);
+
+    if (scr.wifiOk)
+    {
+        line(-3, "WiFi:%s", WiFi.SSID().c_str());
+        line(-2, "IP:%s", WiFi.localIP().toString().c_str());
+        line(-1, "Song:%d dBm", (int)WiFi.RSSI());
+    }
+    else
+    {
+        line(-3, "WiFi: dang noi%s", (now / 400) % 2 ? ".." : "");
+    }
+    line(0, "Broker:%s", scr.brokerHost);
+    line(1, "MQTT:%d %s", scr.mqttRc, mqttRcText(scr.mqttRc));
+    if (scr.lastHbMs)
+        line(2, "Pi:nhip %lus truoc", (unsigned long)((now - scr.lastHbMs) / 1000));
+    else
+        line(2, "Pi:chua co nhip hb");
 }
 
 // Khung tieu de (y 10..31): bieu tuong + chu to (size 2: toi da 8 ky tu).
@@ -200,8 +271,9 @@ static void drawTitle(Icon icon, const char *title, bool alarm, bool phase)
     oled.setTextSize(1);
 }
 
-// row 0..3 cho 4 dong nho phia duoi (y = 33, 41, 49, 57), toi da 21 ky tu
-static void line(uint8_t row, const char *fmt, ...)
+// row 0..3 cho 4 dong nho phia duoi (y = 33, 41, 49, 57), toi da 21 ky tu.
+// Trang 2 dung them row -3..-1 (y = 9, 17, 25)
+static void line(int8_t row, const char *fmt, ...)
 {
     char buf[22];
     va_list ap;
@@ -216,7 +288,6 @@ void updateOled(OledMode mode)
 {
     if (!oledOk)
         return;
-    static uint32_t lastDraw = 0;
     uint32_t now = millis();
     if (lastDraw != 0 && now - lastDraw < OLED_REFRESH_MS)
         return; // khong chan loop()
@@ -227,6 +298,17 @@ void updateOled(OledMode mode)
     if (now - oledStartMs < SPLASH_MS)
     {
         drawSplash(now - oledStartMs);
+        oled.display();
+        return;
+    }
+
+    // Canh bao chua xac nhan thi luon ve trang 1, de nguoi truc khong bo lo
+    if (page != 0 && (mode == OledMode::RED_BLINK || mode == OledMode::YELLOW_BLINK ||
+                      now - pageSinceMs > PAGE_TIMEOUT_MS))
+        page = 0;
+    if (page == 1)
+    {
+        drawConnPage(now);
         oled.display();
         return;
     }

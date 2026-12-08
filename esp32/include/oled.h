@@ -35,10 +35,13 @@ struct ScreenData
     uint32_t lastHbMs = 0;   // 0 = chua co hb nao
     uint8_t ackQueued = 0;   // so ma dang cho gui ACK (bam nut luc mat mang)
     bool buzzerMutedLocal = false;
+    int mqttRc = 0;                 // mqtt.state(): 0 OK, -2 khong toi broker, 4 sai mat khau, 5 khong co quyen
+    const char *brokerHost = "";    // MQTT_HOST trong secrets.h
 };
 
 extern ScreenData scr;
 
 void oledBegin();                            // goi trong setup()
 void screenParseState(JsonDocument &doc);    // goi sau khi doc state thanh cong
-void updateOled(OledMode mode);              // goi moi vong loop, tu gioi han 2 lan ve/giay
+void updateOled(OledMode mode);              // goi moi vong loop, tu gioi han ~8 khung/giay
+void oledNextPage();                         // SW3: trang 1 (trang thai) <-> trang 2 (ket noi)

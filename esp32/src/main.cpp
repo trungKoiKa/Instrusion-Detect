@@ -257,13 +257,13 @@ void onButton()
     Serial.printf("Bam nut: %u ma cho gui\n", (unsigned)ackIds.size());
 }
 
-// Ca 4 nut cung la ACK (docs/mqtt.md). Nut tich cuc muc thap
+// SW1, SW2, SW4 la ACK; SW3 (BTN_NEXT) chuyen trang OLED (docs/mqtt.md). Nut tich cuc muc thap
 void handleButtons()
 {
     static bool lastPressed = false;
     static uint32_t lastChangeMs = 0;
     bool pressed = digitalRead(BTN_ACK) == LOW || digitalRead(BTN_MUTE) == LOW ||
-                   digitalRead(BTN_NEXT) == LOW || digitalRead(BTN_TEST) == LOW;
+                   digitalRead(BTN_TEST) == LOW;
     uint32_t now = millis();
     if (pressed != lastPressed && now - lastChangeMs > DEBOUNCE_MS)
     {
@@ -424,7 +424,25 @@ void refreshOled()
     scr.piAlive = scr.mqttOk && gotHb && (now - lastHbMs < HB_TIMEOUT_MS); // giong decideOutputs()
     scr.ackQueued = (uint8_t)ackIds.size();
     scr.buzzerMutedLocal = localMute;
+    scr.mqttRc = mqtt.state();
+    scr.brokerHost = MQTT_HOST;
     updateOled(toOledMode(currentLight));
+}
+
+// SW3: chuyen trang OLED, khong ACK. Chong doi rieng, chi tinh luc vua nhan xuong
+void handlePageButton()
+{
+    static bool lastPressed = false;
+    static uint32_t lastChangeMs = 0;
+    bool pressed = digitalRead(BTN_NEXT) == LOW;
+    uint32_t now = millis();
+    if (pressed != lastPressed && now - lastChangeMs > DEBOUNCE_MS)
+    {
+        lastChangeMs = now;
+        lastPressed = pressed;
+        if (pressed)
+            oledNextPage();
+    }
 }
 
 void loop()
@@ -436,5 +454,6 @@ void loop()
     sendAcks();      // gui lap ACK moi giay
     decideOutputs(); // chon den/coi: theo Pi hay "mat Pi"
     updateOutputs(); // khong con delay
+    handlePageButton(); // SW3: chuyen trang OLED
     refreshOled();   // man hinh theo den, ~8 khung/giay
 }

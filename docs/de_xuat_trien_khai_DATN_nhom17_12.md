@@ -86,7 +86,7 @@ Ba quy tắc quan trọng:
 | 5 | Mất quan sát, đã ACK | Vàng sáng | Tắt |
 | 6 | Bình thường | Xanh lá | Tắt |
 
-Trạm cảnh báo có 3 đèn (đỏ, vàng, xanh lá) và 4 nút; hiện cả 4 nút cùng là nút xác nhận.
+Trạm cảnh báo có 3 đèn (đỏ, vàng, xanh lá) và 4 nút; SW1, SW2, SW4 là nút xác nhận, SW3 chuyển trang màn hình OLED (08/12).
 
 Ảnh bằng chứng chỉ lưu khi có cảnh báo, tự xóa sau N ngày. Log ghi vòng để không làm hỏng thẻ SD.
 
