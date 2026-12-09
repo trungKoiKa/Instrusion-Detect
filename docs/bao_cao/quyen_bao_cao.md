@@ -102,6 +102,7 @@ Nhóm xin chân thành cảm ơn!
 | DC | Direct Current | Dòng điện một chiều |
 | DTR | Data Terminal Ready | Tín hiệu đầu cuối sẵn sàng (cổng nối tiếp) |
 | ESP-IDF | Espressif IoT Development Framework | Bộ công cụ phát triển của Espressif |
+| F1 | F1 score | Điểm F1, trung bình điều hòa của precision và recall |
 | FN | False Negative | Bỏ sót |
 | FP | False Positive | Dự đoán sai |
 | FPN | Feature Pyramid Network | Mạng kim tự tháp đặc trưng |
@@ -324,7 +325,7 @@ Bài toán của đồ án là tự động hóa bước phát hiện: hệ th�
 
 ### 1.1.2 Các giải pháp hiện có
 
-Có bốn nhóm giải pháp thường gặp cho bài toán phát hiện người xâm nhập.
+Có bốn nhóm giải pháp thường gặp cho bài toán phát hiện người xâm nhập, được so sánh ở Bảng 1.1.
 
 **Cảm biến hồng ngoại thụ động (PIR).** Cảm biến PIR phát hiện sự thay đổi bức xạ hồng ngoại khi có vật thể ấm di chuyển trong vùng quan sát. Cảm biến rẻ, tiêu thụ ít điện năng và dễ lắp đặt. Tuy nhiên PIR không phân biệt được người với vật nuôi hay luồng khí nóng, không cho biết người ở vị trí nào trong vùng quan sát, và không phát hiện được người đứng yên.
 
@@ -351,7 +352,7 @@ Có bốn nhóm giải pháp thường gặp cho bài toán phát hiện ngườ
 
 ### 1.2.1 Kiến trúc IoT nhiều lớp
 
-Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết bị vật lý có gắn cảm biến, bộ chấp hành và khả năng kết nối, có thể thu thập dữ liệu, trao đổi dữ liệu với nhau và với các hệ thống xử lý để thực hiện một chức năng chung [1]. Một hệ thống IoT thường được mô tả theo các lớp, mỗi lớp đảm nhận một nhóm chức năng:
+Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết bị vật lý có gắn cảm biến, bộ chấp hành và khả năng kết nối, có thể thu thập dữ liệu, trao đổi dữ liệu với nhau và với các hệ thống xử lý để thực hiện một chức năng chung [1]. Một hệ thống IoT thường được mô tả theo các lớp, mỗi lớp đảm nhận một nhóm chức năng (Hình 1.1):
 
 - **Lớp thiết bị (lớp cảm nhận):** gồm cảm biến thu thập dữ liệu từ môi trường và bộ chấp hành tác động trở lại môi trường, như đèn, còi, động cơ.
 
@@ -369,7 +370,7 @@ Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết b
 
 Trong mô hình điện toán đám mây, dữ liệu từ thiết bị được gửi về trung tâm dữ liệu ở xa để lưu trữ và xử lý. Mô hình này có năng lực tính toán gần như không giới hạn và dễ quản lý tập trung. Đổi lại, mọi dữ liệu phải đi qua Internet, nên độ trễ phụ thuộc vào đường truyền, chi phí băng thông tăng theo lượng dữ liệu, và hệ thống ngừng hoạt động khi mất kết nối.
 
-Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường [1]. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả, ví dụ một bản tin vài trăm byte cho biết "có người ở khu 2", thay vì gửi cả luồng video.
+Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường [1]. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả, ví dụ một bản tin vài trăm byte cho biết "có người ở khu 2", thay vì gửi cả luồng video. Bảng 1.2 so sánh hai cách xử lý này với bài toán của đồ án.
 
 *Bảng 1.2: So sánh xử lý trên đám mây và xử lý tại biên cho bài toán của đồ án*
 
@@ -395,7 +396,7 @@ Khác với mô hình hỏi đáp (request/response) của HTTP, MQTT dùng mô 
 
 - **Broker:** máy chủ trung gian nhận mọi bản tin từ các client xuất bản, rồi chuyển tới đúng những client đã đăng ký nhận.
 
-Mỗi bản tin được gắn với một **topic**, là một chuỗi phân cấp bằng dấu gạch chéo, ví dụ `safecam/cam01/state`. Client đăng ký theo topic và có thể dùng ký tự đại diện: `+` thay cho đúng một cấp (`safecam/+/state`), `#` thay cho mọi cấp phía sau (`safecam/#`). Nội dung bản tin (payload) là một chuỗi byte tùy ý; MQTT không quy định định dạng, nên ứng dụng thường dùng JSON hoặc văn bản thuần.
+Mỗi bản tin được gắn với một **topic**, là một chuỗi phân cấp bằng dấu gạch chéo, ví dụ `safecam/cam01/state`. Client đăng ký theo topic và có thể dùng ký tự đại diện: `+` thay cho đúng một cấp (`safecam/+/state`), `#` thay cho mọi cấp phía sau (`safecam/#`). Nội dung bản tin (payload) là một chuỗi byte tùy ý; MQTT không quy định định dạng, nên ứng dụng thường dùng JSON hoặc văn bản thuần. Hình 1.2 minh họa cách các client trao đổi bản tin qua broker.
 
 *Hình 1.2: Mô hình publish/subscribe của MQTT*
 
@@ -407,7 +408,7 @@ Phần mào đầu cố định của một gói tin MQTT chỉ dài 2 byte, nê
 
 MQTT cung cấp một số cơ chế giúp hệ thống hoạt động tin cậy trên mạng không ổn định.
 
-**Chất lượng dịch vụ (QoS).** Mỗi bản tin được gửi với một trong ba mức QoS, quy định mức đảm bảo giao bản tin giữa một client và broker:
+**Chất lượng dịch vụ (QoS).** Mỗi bản tin được gửi với một trong ba mức QoS ở Bảng 1.3, quy định mức đảm bảo giao bản tin giữa một client và broker:
 
 *Bảng 1.3: Ba mức chất lượng dịch vụ của MQTT*
 
@@ -431,7 +432,7 @@ Mức QoS càng cao càng tin cậy nhưng càng tốn thêm gói tin và độ 
 
 HTTP là giao thức của web, dùng mô hình hỏi đáp trên TCP. Mỗi yêu cầu HTTP mang phần mào đầu dạng văn bản dài hàng trăm byte, và máy chủ không chủ động gửi dữ liệu xuống thiết bị được nếu thiết bị không hỏi trước. Để nhận cảnh báo tức thời qua HTTP, thiết bị phải hỏi liên tục (polling) hoặc giữ kết nối dài, gây tốn tài nguyên.
 
-CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau.
+CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau. Bảng 1.4 so sánh ba giao thức theo các tiêu chí liên quan tới đồ án.
 
 *Bảng 1.4: So sánh MQTT, HTTP và CoAP*
 
@@ -489,7 +490,7 @@ Nếu dùng mạng MLP thông thường cho ảnh, mỗi nơ-ron của lớp đ�
 
 - **Tính đồng biến với phép dịch (equivariance to translation):** khi đối tượng dịch chuyển trong ảnh, đặc trưng tương ứng cũng dịch chuyển theo, nên mạng nhận ra người dù người đứng ở góc nào của khung hình.
 
-Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích giữa bộ lọc và vùng ảnh tương ứng. Một lớp tích chập có nhiều bộ lọc, mỗi bộ lọc cho ra một bản đồ đặc trưng (feature map). Sau lớp tích chập thường có hàm kích hoạt phi tuyến và lớp gộp (pooling), ví dụ lấy giá trị lớn nhất trong mỗi ô 2×2. Lớp gộp làm giảm kích thước bản đồ đặc trưng và giúp mạng ít nhạy với những dịch chuyển nhỏ [5]. Trong các mạng hiện đại, việc giảm kích thước thường được thực hiện bằng tích chập với bước nhảy (stride) bằng 2.
+Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích giữa bộ lọc và vùng ảnh tương ứng. Một lớp tích chập có nhiều bộ lọc, mỗi bộ lọc cho ra một bản đồ đặc trưng (feature map). Sau lớp tích chập thường có hàm kích hoạt phi tuyến và lớp gộp (pooling), ví dụ lấy giá trị lớn nhất trong mỗi ô 2×2. Lớp gộp làm giảm kích thước bản đồ đặc trưng và giúp mạng ít nhạy với những dịch chuyển nhỏ [5]. Trong các mạng hiện đại, việc giảm kích thước thường được thực hiện bằng tích chập với bước nhảy (stride) bằng 2. Hình 1.3 minh họa cấu trúc cơ bản này.
 
 *Hình 1.3: Cấu trúc cơ bản của mạng nơ-ron tích chập*
 
@@ -497,7 +498,7 @@ Xếp chồng nhiều lớp tích chập, kích thước không gian của bản
 
 ### 1.4.3 Bài toán phát hiện đối tượng và chỉ số đánh giá
 
-Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết tăng dần:
+Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết tăng dần (Hình 1.4):
 
 - **Phân loại ảnh (image classification):** trả lời ảnh chứa gì, cho một nhãn cho cả ảnh.
 
@@ -509,7 +510,7 @@ Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết 
 
 Hệ thống của đồ án cần biết người đứng ở khu nào trong khung hình, nên phải dùng phát hiện đối tượng. Mỗi kết quả phát hiện gồm tọa độ hộp bao (x1, y1, x2, y2), lớp "người" và độ tin cậy từ 0 đến 1. Chỉ những kết quả có độ tin cậy lớn hơn một ngưỡng (`conf`) mới được giữ lại.
 
-**IoU (Intersection over Union).** Để biết một hộp dự đoán có khớp với hộp nhãn đúng hay không, người ta dùng tỷ lệ giữa diện tích phần giao và diện tích phần hợp của hai hộp:
+**IoU (Intersection over Union).** Để biết một hộp dự đoán có khớp với hộp nhãn đúng hay không, người ta dùng tỷ lệ giữa diện tích phần giao và diện tích phần hợp của hai hộp (Hình 1.5):
 
 IoU = diện tích (A ∩ B) / diện tích (A ∪ B)
 
@@ -523,7 +524,7 @@ IoU bằng 1 khi hai hộp trùng khít, bằng 0 khi không giao nhau. Một d�
 
 - Recall = TP / (TP + FN): trong các người thật có trong ảnh, mô hình tìm ra được bao nhiêu phần. Recall thấp nghĩa là nhiều bỏ sót.
 
-Hai chỉ số này đánh đổi với nhau qua ngưỡng tin cậy. Hạ ngưỡng thì mô hình giữ lại nhiều hộp hơn, recall tăng nhưng precision giảm; nâng ngưỡng thì ngược lại. Với hệ thống cảnh báo xâm nhập, bỏ sót người nguy hiểm hơn báo nhầm một lần, nên recall được ưu tiên; báo nhầm được hạn chế ở tầng sau bằng cơ chế cửa sổ thời gian trình bày ở chương 2.
+Hai chỉ số này đánh đổi với nhau qua ngưỡng tin cậy. Hạ ngưỡng thì mô hình giữ lại nhiều hộp hơn, recall tăng nhưng precision giảm; nâng ngưỡng thì ngược lại. Với hệ thống cảnh báo xâm nhập, bỏ sót người nguy hiểm hơn báo nhầm một lần, nên recall được ưu tiên; báo nhầm được hạn chế ở tầng sau bằng cơ chế cửa sổ thời gian trình bày ở chương 2. Khi cần một con số chung, người ta dùng điểm F1, là trung bình điều hòa của hai chỉ số: F1 = 2 × Precision × Recall / (Precision + Recall). Ngưỡng tin cậy cho F1 cao nhất là ngưỡng cân bằng tốt nhất giữa báo nhầm và bỏ sót.
 
 **AP và mAP.** Quét ngưỡng tin cậy từ cao xuống thấp sẽ được một đường cong precision–recall. Diện tích dưới đường cong này là độ chính xác trung bình (average precision, AP) của một lớp. Trung bình AP của các lớp là mAP (mean average precision). Hai cách tính thông dụng:
 
@@ -553,7 +554,7 @@ Các phương pháp phát hiện đối tượng bằng học sâu chia thành h
 
 **Phát hiện hai giai đoạn** (two-stage), tiêu biểu là họ R-CNN và Faster R-CNN. Giai đoạn một đề xuất các vùng có khả năng chứa đối tượng; giai đoạn hai phân loại và tinh chỉnh hộp bao cho từng vùng. Cách này cho độ chính xác cao nhưng chậm, vì mỗi ảnh phải xử lý hàng trăm vùng đề xuất.
 
-**Phát hiện một giai đoạn** (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của "You Only Look Once", nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực.
+**Phát hiện một giai đoạn** (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của "You Only Look Once", nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực. Hình 1.6 so sánh hai cách tiếp cận.
 
 *Hình 1.6: So sánh phát hiện hai giai đoạn và một giai đoạn*
 
@@ -573,7 +574,7 @@ Các phiên bản đầu dùng **hộp neo** (anchor box), tức một số hìn
 
 YOLO11 là thế hệ mô hình do Ultralytics phát hành tháng 9 năm 2024, kế thừa YOLOv8. Theo tệp cấu hình kiến trúc của Ultralytics, YOLO11 thay khối C2f trong xương sống và cổ bằng khối C3k2 nhẹ hơn, thêm khối C2PSA có cơ chế chú ý không gian (spatial attention) sau khối gộp SPPF, và giữ đầu dự đoán tách đôi không dùng hộp neo. Theo công bố của Ultralytics, các thay đổi này giúp YOLO11 đạt độ chính xác ngang hoặc cao hơn YOLOv8 với số tham số ít hơn.
 
-YOLO11 có năm kích cỡ: n (nano), s (small), m (medium), l (large) và x (extra large). Các bản dùng chung kiến trúc nhưng khác nhau về độ sâu (số khối) và độ rộng (số kênh). Bản càng lớn càng chính xác nhưng càng chậm.
+YOLO11 có năm kích cỡ: n (nano), s (small), m (medium), l (large) và x (extra large). Các bản dùng chung kiến trúc nhưng khác nhau về độ sâu (số khối) và độ rộng (số kênh). Bản càng lớn càng chính xác nhưng càng chậm. Bảng 1.5 ghi độ chính xác và khối lượng tính của năm kích cỡ.
 
 *Bảng 1.5: Các kích cỡ mô hình YOLO11 phát hiện đối tượng (theo số liệu Ultralytics công bố, ảnh 640 điểm ảnh, tập kiểm định COCO)*
 
@@ -629,7 +630,7 @@ Với đồ án, Raspberry Pi 4 có ba ưu điểm. CPU 4 nhân 64 bit đủ m�
 
 ### 1.6.2 ESP32
 
-ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Espressif Systems (Trung Quốc), tích hợp sẵn WiFi và Bluetooth, được dùng phổ biến cho các dự án IoT nhờ giá thành thấp và cộng đồng hỗ trợ lớn [4].
+ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Espressif Systems (Trung Quốc), tích hợp sẵn WiFi và Bluetooth, được dùng phổ biến cho các dự án IoT nhờ giá thành thấp và cộng đồng hỗ trợ lớn [4]. Bảng 1.7 ghi thông số chính của module ESP32-WROOM-32 mà đồ án dùng.
 
 *Bảng 1.7: Thông số chính của ESP32 (module ESP32-WROOM-32)*
 
@@ -654,6 +655,8 @@ Camera USB (webcam) là loại camera phổ thông, nối với máy tính qua c
 Đồ án dùng một webcam USB phổ thông ở chế độ MJPG, 640×480, 30 khung hình/giây, phơi sáng tự động. Độ phân giải 640×480 là đủ vì ảnh sẽ được thu về 320 điểm ảnh trước khi đưa vào YOLO. Camera có thông số chống nhấp nháy theo tần số điện lưới; ở Việt Nam điện lưới 50 Hz nên thông số này được đặt ở 50 Hz để tránh sọc sáng tối dưới đèn huỳnh quang. Hạn chế của webcam phổ thông là góc nhìn hẹp và chất lượng ảnh giảm khi thiếu sáng, nên đồ án giới hạn trong điều kiện có đủ ánh sáng.
 
 ### 1.6.4 Vai trò từng thiết bị trong hệ thống
+
+Bảng 1.8 tóm tắt vai trò của từng thiết bị theo các lớp IoT ở mục 1.2.1.
 
 *Bảng 1.8: Vai trò của từng thiết bị trong hệ thống*
 
@@ -693,6 +696,8 @@ Hệ thống có ba tác nhân:
 Toàn bộ hệ thống chạy trong mạng WiFi nội bộ. Hình ảnh không rời khỏi Raspberry Pi, bản tin cảnh báo chỉ đi qua router tới ESP32, nên hệ thống vẫn hoạt động khi mất Internet.
 
 ### 2.1.2 Yêu cầu chức năng
+
+Bảng 2.1 liệt kê các yêu cầu chức năng, đánh số CN1 đến CN9.
 
 *Bảng 2.1: Yêu cầu chức năng của hệ thống*
 
@@ -752,9 +757,10 @@ Chương trình trên Pi được chia thành các mô-đun nhỏ, mỗi mô-đu
 | `persistence.py` | Ghi và đọc file trạng thái an toàn khi mất điện |
 | `mqtt_client.py` | Kết nối broker, gửi `state`, `event`, `hb`, nhận ACK |
 | `stream.py` | Phát luồng hình có vẽ khu và khung người để xem trên laptop, bật hoặc tắt trong cấu hình |
+| `sdnotify.py` | Báo cho systemd khi chương trình đã sẵn sàng và gửi tín hiệu watchdog (mục 3.5.5) |
 | `main.py` | Vòng lặp chính nối các mô-đun trên |
 
-Các mô-đun có logic quyết định (`zones`, `intrusion`, `observation`, `outputs`, `persistence`, `mqtt_client`) và hàm vẽ của `stream` đều có kiểm thử tự động bằng pytest trong `pi/tests/`, tổng cộng 83 ca kiểm thử, chạy trên laptop trong vài giây.
+Các mô-đun có logic quyết định (`zones`, `intrusion`, `observation`, `outputs`, `persistence`, `mqtt_client`) và hàm vẽ của `stream` đều có kiểm thử tự động bằng pytest trong `pi/tests/`, tổng cộng 86 ca kiểm thử (kể cả 3 ca của mô-đun báo tin cho systemd), chạy trên laptop trong vài giây.
 
 ### 2.2.2 Luồng dữ liệu
 
@@ -791,7 +797,7 @@ Bảng 2.4 tóm tắt các lựa chọn chính, kèm phương án thay thế mà
 
 Camera C270 xuất 30 ảnh mỗi giây, trong khi YOLO trên Pi chỉ xử lý được khoảng 7 ảnh mỗi giây. Nếu chương trình đọc camera và chạy YOLO tuần tự trong cùng một vòng lặp, các ảnh chưa đọc sẽ dồn lại trong bộ đệm của camera. Khi đó YOLO luôn xử lý ảnh cũ, và độ trễ tăng dần lên vài giây. Với hệ thống báo động, đây là lỗi nghiêm trọng vì người đã vào khu cấm mà hệ thống vẫn đang xem cảnh của mấy giây trước.
 
-Nhóm giải quyết bằng một luồng riêng chỉ làm việc đọc camera (`camera.py`). Luồng này gọi `grab()` liên tục để lấy ảnh nén ra khỏi bộ đệm, đánh số thứ tự cho mỗi ảnh, nhưng chỉ gọi `retrieve()` để giải nén khi vòng lặp chính đang chờ ảnh. Cách này đỡ tốn CPU cho những ảnh không dùng tới. Hai lệnh `grab()` và `retrieve()` được gọi trong cùng một luồng vì OpenCV không đảm bảo an toàn khi hai luồng cùng dùng một đối tượng camera. Vòng lặp chính gọi `get_latest(last_seq)` để lấy ảnh có số thứ tự lớn hơn ảnh vừa xử lý; nếu sau 2 giây vẫn không có ảnh mới thì hàm trả về rỗng, và vòng lặp coi lượt đó là "không nhìn được". Nhờ số thứ tự, một ảnh không bao giờ bị xử lý hai lần.
+Nhóm giải quyết bằng một luồng riêng chỉ làm việc đọc camera (`camera.py`). Luồng này gọi `grab()` liên tục để lấy ảnh nén ra khỏi bộ đệm, đánh số thứ tự cho mỗi ảnh, nhưng chỉ gọi `retrieve()` để giải nén khi vòng lặp chính đang chờ ảnh. Cách này đỡ tốn CPU cho những ảnh không dùng tới. Hai lệnh `grab()` và `retrieve()` được gọi trong cùng một luồng vì OpenCV không đảm bảo an toàn khi hai luồng cùng dùng một đối tượng camera. Vòng lặp chính gọi `get_latest(last_seq)` để lấy ảnh có số thứ tự lớn hơn ảnh vừa xử lý; nếu sau 2 giây vẫn không có ảnh mới thì hàm trả về rỗng, và vòng lặp coi lượt đó là "không nhìn được". Nhờ số thứ tự, một ảnh không bao giờ bị xử lý hai lần. Hình 2.3 minh họa cách hai luồng trao đổi ảnh.
 
 *Hình 2.3: Luồng đọc camera và vòng lặp chính trao đổi ảnh qua số thứ tự*
 
@@ -825,7 +831,7 @@ Kết quả trả về là danh sách người, mỗi người gồm tọa độ
 
 Cách phổ biến để xét người có ở trong vùng cấm hay không là vẽ một đa giác trên mặt sàn và kiểm tra điểm chân của người (cạnh dưới của khung) có nằm trong đa giác không. Cách này chỉ đúng khi camera nhìn thấy sàn ở chỗ người đứng. Trong bố trí của nhóm, camera đặt nằm ngang ở độ cao khoảng 1,6 m và chưa có giá để nghiêng xuống. Ước tính theo góc nhìn của C270 (khoảng 55° theo đường chéo), camera đặt ngang chỉ thấy sàn từ khoảng 5 m trở ra. Người đứng gần camera bị cắt mất phần chân, cạnh dưới của khung lúc đó chỉ là mép ảnh, nên cách dùng điểm chân sẽ cho kết quả sai.
 
-Vì vậy nhóm chia khung hình thành 4 dải dọc, đánh số khu 0 đến 3 từ trái sang phải. Ba mốc chia nằm ở hoành độ 160, 320 và 480 điểm ảnh trên ảnh rộng 640. Người thuộc khu nào được xét theo tâm ngang `cx` của khung: tìm vị trí của `cx` giữa các mốc bằng tìm kiếm nhị phân (`bisect_right`). Tâm ngang vẫn đúng khi người bị cắt chân hay bị bàn ghế che phần dưới, miễn là YOLO còn thấy được người. File `config/zones.yaml` chọn khu nào là khu cấm; cấu hình mặc định là khu 2 và 3.
+Vì vậy nhóm chia khung hình thành 4 dải dọc, đánh số khu 0 đến 3 từ trái sang phải. Ba mốc chia nằm ở hoành độ 160, 320 và 480 điểm ảnh trên ảnh rộng 640. Người thuộc khu nào được xét theo tâm ngang `cx` của khung: tìm vị trí của `cx` giữa các mốc bằng tìm kiếm nhị phân (`bisect_right`). Tâm ngang vẫn đúng khi người bị cắt chân hay bị bàn ghế che phần dưới, miễn là YOLO còn thấy được người. File `config/zones.yaml` chọn khu nào là khu cấm; cấu hình mặc định là khu 2 và 3 (Hình 2.4).
 
 *Hình 2.4: Khung hình chia 4 khu dọc, khu 2 và 3 là khu cấm*
 
@@ -1079,7 +1085,7 @@ Mật khẩu không nằm trong mã nguồn: trên Pi, mật khẩu đặt trong
 
 ### 2.6.2 Danh sách topic
 
-Tên topic theo dạng `safecam/<thiết bị>/<loại>`: `cam01` là camera và Pi, `alarm01` là trạm cảnh báo. Cách đặt tên này cho phép thêm camera hoặc trạm cảnh báo khác về sau mà không phải đổi các topic cũ.
+Tên topic theo dạng `safecam/<thiết bị>/<loại>`: `cam01` là camera và Pi, `alarm01` là trạm cảnh báo. Cách đặt tên này cho phép thêm camera hoặc trạm cảnh báo khác về sau mà không phải đổi các topic cũ. Bảng 2.12 liệt kê các topic của hệ thống.
 
 *Bảng 2.12: Danh sách topic MQTT*
 
@@ -1095,7 +1101,7 @@ Bản tin `state` dùng retain để ESP32 vừa kết nối (hoặc kết nối
 
 ### 2.6.3 Cấu trúc bản tin
 
-Mọi bản tin dùng định dạng JSON. Bản tin `state` là bản tin quan trọng nhất:
+Mọi bản tin dùng định dạng JSON. Bản tin `state` là bản tin quan trọng nhất, các trường của nó được giải thích ở Bảng 2.13:
 
 `{"seq":120,"light":"red_blink","buzzer":"on",`
 
@@ -1167,6 +1173,8 @@ Trạm cảnh báo dùng module ESP32-WROOM-32 hàn trực tiếp lên bo mạch
 
 ### 2.7.2 Bảng linh kiện và phân bố chân
 
+Bảng 2.14 ghi chân ESP32 nối với từng linh kiện trên bo.
+
 *Bảng 2.14: Phân bố chân ESP32 trên bo cảnh báo*
 
 | **Khối** | **Linh kiện** | **GPIO** | **Ghi chú** |
@@ -1234,6 +1242,8 @@ Mỗi vòng `loop()` gọi lần lượt bảy hàm:
 
 7. `updateOutputs`: bật tắt LED và còi theo kiểu đã chọn.
 
+Bảng 2.16 tổng hợp các mốc thời gian dùng trong firmware.
+
 *Bảng 2.16: Các mốc thời gian trong firmware*
 
 | **Thông số** | **Giá trị** |
@@ -1266,6 +1276,8 @@ Chương 3 trình bày việc triển khai thiết kế ở chương 2 lên ph�
 Hệ thống được lắp trong một phòng ở, camera đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m. Khung hình chia 4 khu dọc theo các mốc 160, 320, 480 điểm ảnh; khu 2 và 3 là khu cấm. Trạm cảnh báo ESP32 đặt trên bàn người trực, Raspberry Pi và router WiFi đặt gần camera.
 
 ### 3.1.2 Phần cứng và phần mềm
+
+Bảng 3.1 và Bảng 3.2 liệt kê phần cứng và phần mềm dùng trong các thử nghiệm.
 
 *Bảng 3.1: Phần cứng dùng trong thử nghiệm*
 
@@ -1301,7 +1313,7 @@ Chương trình chính (lệnh python -m safecam.main trong thư mục pi/) đư
 
 Nhóm đo hiệu năng bằng công cụ `tools/bench_pi.py`, ghi mỗi giây một dòng vào file CSV gồm: số ảnh xử lý được mỗi giây (FPS), thời gian suy luận của mô hình, phần trăm CPU, RAM đang dùng, nhiệt độ CPU, xung nhịp và cờ hạ xung (`vcgencmd get_throttled`).
 
-Phép đo kéo dài khoảng 45 phút (2.522 mẫu), dùng mô hình YOLO11n gốc định dạng NCNN, ảnh 320 px; phòng khoảng 25 °C; Pi có tản nhiệt và quạt, nguồn 5 V 3 A, đang chạy giao diện desktop.
+Phép đo kéo dài khoảng 45 phút (2.522 mẫu), dùng mô hình YOLO11n gốc định dạng NCNN, ảnh 320 px; phòng khoảng 25 °C; Pi có tản nhiệt và quạt, nguồn 5 V 3 A, đang chạy giao diện desktop. Bảng 3.3 tổng hợp kết quả, Hình 3.2 vẽ FPS, nhiệt độ và CPU theo thời gian.
 
 *Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4*
 
@@ -1344,7 +1356,7 @@ Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết qu
 
 ### 3.3.1 Bộ dữ liệu
 
-Nhóm chụp tổng cộng 16 phiên bằng chính camera C270 theo cách ở mục 2.4.2, được 3.500 ảnh dùng được sau khi loại 12 ảnh hỏng do camera bị cầm lên xoay hoặc ảnh bị nhòe (Bảng 3.5).
+Nhóm chụp tổng cộng 16 phiên bằng chính camera C270 theo cách ở mục 2.4.2, được 3.500 ảnh dùng được sau khi loại 20 ảnh: ảnh đầu tiên của mỗi phiên s01–s08, chụp lúc camera vừa mở, và 12 ảnh hỏng do camera bị cầm lên xoay hoặc ảnh bị nhòe (Bảng 3.5).
 
 *Bảng 3.5: Các phiên chụp dữ liệu*
 
@@ -1379,7 +1391,7 @@ Mọi vòng huấn luyện xuất phát từ trọng số `yolo11n.pt`, ảnh 32
 
 Để không chọn mô hình theo cảm tính sau khi thấy số, trước mỗi vòng nhóm viết sẵn luật chọn: mô hình chỉ được chọn trên tập val, còn tập test chỉ chạy một lần ở cuối. Vòng 2 chọn cấu hình có mAP50-95 trung bình trên val cao hơn, chênh ít hơn một độ lệch chuẩn thì chọn theo recall. Vòng 3 chọn seed có mAP50-95 trên val cao nhất. Từ vòng 3, mô hình phải qua một cổng trước khi chạy test: recall trên val không thấp hơn mô hình gốc (vòng 3), hoặc recall trung bình 3 seed cao hơn mô hình gốc (vòng 4, 5). Mô hình tinh chỉnh chỉ được đưa lên Pi khi trên tập test đạt cả hai điều kiện: (1) recall cao hơn mô hình gốc; (2) mAP50 không thấp hơn mô hình gốc quá 0,01. Ở vòng 4, 5 hai điều kiện này tính trên trung bình 3 seed, và seed đưa lên Pi (seed có mAP50-95 trên val cao nhất) được chốt trước khi chạy test.
 
-Cần nói rõ rằng vòng 3, 4 và 5 đều được thiết kế sau khi nhóm đã xem kết quả test của vòng trước. Riêng vòng 5 được làm dù luật viết trước vòng 4 ghi rằng vòng 4 thua thì dừng. Thêm vòng sau khi thấy test thua là một dạng chọn theo tập test: càng thử nhiều vòng, khả năng có một vòng thắng nhờ may mắn càng tăng. Vì vậy chương này báo cáo đủ kết quả của cả năm vòng, kể cả các vòng thua.
+Cần nói rõ rằng vòng 3, 4 và 5 đều được thiết kế sau khi nhóm đã xem kết quả test của vòng trước. Riêng vòng 5 được làm dù luật viết trước vòng 4 ghi rằng vòng 4 thua thì dừng. Thêm vòng sau khi thấy test thua là một dạng chọn theo tập test: càng thử nhiều vòng, khả năng có một vòng thắng nhờ may mắn càng tăng. Vì vậy chương này báo cáo đủ kết quả của cả năm vòng, kể cả các vòng thua. Bảng 3.7 ghi kết quả trên tập val của từng vòng.
 
 *Bảng 3.7: Kết quả trên tập val*
 
@@ -1498,7 +1510,7 @@ Phép đo này xác định thời gian từ lúc người bước vào khu cấ
 
 - tB: khung đầu tiên đèn đỏ của ESP32 sáng.
 
-Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3.
+Độ trễ của mỗi lượt là tB − tA. Mỗi thời điểm lệch tối đa một khung hình (1/30 giây), nên sai số mỗi lượt khoảng ±0,07 giây, nhỏ so với mức 2 giây của chỉ tiêu. Log có gắn giờ của `main.py` được dùng để kiểm tra mỗi lượt đều có báo động và xác nhận. Phép đo dùng mô hình gốc và các tham số tạm ở Bảng 2.5: conf = 0,25, T = 2 s, K_min = 5, p = 0,5, n_min = 8, khu cấm 2 và 3. Bảng 3.10 ghi số đo của từng lượt, Bảng 3.11 tổng hợp kết quả.
 
 *Bảng 3.10: Độ trễ cảnh báo của 8 lượt đo*
 
@@ -1560,7 +1572,7 @@ Giới hạn của phép đo:
 
 Mục đích của phép thử là đếm số lần báo động giả mỗi giờ khi hệ thống chạy liên tục (PCN3), đồng thời xem chạy lâu có bị treo, mất kết nối, quá nóng hay hạ xung không.
 
-**Cách làm.** Nhóm chạy main.py với mô hình gốc trong `tmux`, mỗi dòng log được gắn giờ và lưu ra file. Một phiên `tmux` khác ghi nhiệt độ CPU và cờ hạ xung mỗi phút. Phòng bật đèn, sinh hoạt bình thường; người trực ngồi gần ESP32, còi kêu thì xem ai đang ở khu cấm rồi bấm nút. Số sự kiện được đếm bằng bộ đếm `next_id` trong `state.json` lúc bắt đầu và lúc dừng, rồi đối chiếu từng mã với log. Sự kiện có người thật trong khu cấm không tính là báo giả. Giờ trên Pi đã đồng bộ NTP.
+**Cách làm.** Nhóm chạy main.py với mô hình gốc trong `tmux`, mỗi dòng log được gắn giờ và lưu ra file. Một phiên `tmux` khác ghi nhiệt độ CPU và cờ hạ xung mỗi phút. Phòng bật đèn, sinh hoạt bình thường; người trực ngồi gần ESP32, còi kêu thì xem ai đang ở khu cấm rồi bấm nút. Số sự kiện được đếm bằng bộ đếm `next_id` trong `state.json` lúc bắt đầu và lúc dừng, rồi đối chiếu từng mã với log. Sự kiện có người thật trong khu cấm không tính là báo giả. Giờ trên Pi đã đồng bộ NTP. Kết quả ở Bảng 3.13.
 
 *Bảng 3.13: Kết quả chạy liên tục 6,4 giờ*
 
@@ -1584,7 +1596,7 @@ Kết quả 0 báo động giả trong 6,4 giờ không có nghĩa là tỷ lệ
 
 ### 3.5.4 Kịch bản sự cố
 
-Nhóm thử 7 kịch bản sự cố trên phần cứng thật với mô hình gốc. Mỗi kịch bản thử một lần; riêng K4 thử hai lần, lần đầu dừng chương trình bằng Ctrl+C, lần sau khởi động lại cả Pi bằng `sudo reboot`. Nhóm chỉ thử một lần vì các kịch bản như rút điện, khởi động lại lặp nhiều lần có nguy cơ làm hỏng thẻ nhớ của Pi. Bảng kết quả chỉ ghi những lần có log làm bằng chứng, và mã sự kiện ghi trong bảng phải khớp với bộ đếm `next_id` trong `state.json`. Các nhánh phụ không thử được trên phần cứng được kiểm bằng giả lập vòng lặp chính trên laptop hoặc bằng kiểm thử tự động.
+Nhóm thử 7 kịch bản sự cố trên phần cứng thật với mô hình gốc. Mỗi kịch bản thử một lần; riêng K4 thử hai lần, lần đầu dừng chương trình bằng Ctrl+C, lần sau khởi động lại cả Pi bằng `sudo reboot`. Nhóm chỉ thử một lần vì các kịch bản như rút điện, khởi động lại lặp nhiều lần có nguy cơ làm hỏng thẻ nhớ của Pi. Bảng kết quả chỉ ghi những lần có log làm bằng chứng, và mã sự kiện ghi trong bảng phải khớp với bộ đếm `next_id` trong `state.json`. Các nhánh phụ không thử được trên phần cứng được kiểm bằng giả lập vòng lặp chính trên laptop hoặc bằng kiểm thử tự động. Bảng 3.14 ghi kết quả từng kịch bản.
 
 *Bảng 3.14: Kết quả thử 7 kịch bản sự cố*
 
@@ -1650,6 +1662,8 @@ Giới hạn của phép thử: mỗi phép thử làm một lần; khởi độ
 Mục này đối chiếu kết quả đo ở các mục 3.2 đến 3.5 với các yêu cầu phi chức năng đặt ra ở Bảng 2.2, sau đó nêu các hạn chế của hệ thống và hướng phát triển.
 
 ### 3.6.1 Đối chiếu với các yêu cầu
+
+Bảng 3.16 tóm tắt kết quả của từng yêu cầu phi chức năng.
 
 *Bảng 3.16: Đối chiếu yêu cầu và kết quả*
 
