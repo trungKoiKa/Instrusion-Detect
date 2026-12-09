@@ -8,19 +8,17 @@
 
 **ĐỒ ÁN TỐT NGHIỆP**
 
-**CHUYÊN NGÀNH: [cần bổ sung]**
-
 **XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
 
-***Giảng viên hướng dẫn*** ***: [cần bổ sung]***
+***Giảng viên hướng dẫn*** ***: PGS.TS. Lê Hải Châu***
 
 ***Nhóm*** ***: 17***
 
 ***Họ tên*** ***Mã sinh viên***
 
-***Hoàng Trung Anh*** ***: [cần bổ sung]***
+***Hoàng Trung Anh*** ***: B22DCVT017***
 
-***Nguyễn Nhật Thăng*** ***: [cần bổ sung]***
+***Nguyễn Nhật Thăng*** ***: B22DCVT***
 
 **Hà Nội, 2026**
 
@@ -32,31 +30,25 @@
 
 **ĐỒ ÁN TỐT NGHIỆP**
 
-**CHUYÊN NGÀNH: [cần bổ sung]**
-
 **Đề tài: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
 
-**Giảng viên hướng dẫn** **: [cần bổ sung]**
+**Giảng viên hướng dẫn** **: PGS.TS. Lê Hải Châu**
 
 **Nhóm** **: 17**
 
 **Họ tên** **Mã sinh viên**
 
-**Hoàng Trung Anh** **: [cần bổ sung]**
+**Hoàng Trung Anh** **: B22DCVT017**
 
-**Nguyễn Nhật Thăng** **: [cần bổ sung]**
+**Nguyễn Nhật Thăng** **:**
 
 **Hà Nội, 2026**
-
-*[Thay trang này bằng bản scan đề cương đã có chữ ký của giảng viên hướng dẫn và trưởng bộ môn]*
-
-*[Thay trang này bằng bản scan bảng phân công công việc đã có chữ ký]*
 
 # LỜI CẢM ƠN
 
 Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
 
-Trước hết, nhóm xin gửi lời cảm ơn chân thành tới [cần bổ sung: học hàm, học vị, họ tên giảng viên hướng dẫn], người đã trực tiếp hướng dẫn và góp ý cho nhóm trong suốt quá trình thực hiện đồ án.
+Trước hết, nhóm xin gửi lời cảm ơn chân thành tới PGS.TS. Lê Hải Châu, người đã trực tiếp hướng dẫn và góp ý cho nhóm trong suốt quá trình thực hiện đồ án.
 
 Nhóm xin cảm ơn các thầy cô giáo trong Khoa và Học viện Công nghệ Bưu chính Viễn thông đã truyền đạt kiến thức trong những năm học vừa qua. Đó là nền tảng để nhóm thiết kế, lập trình và đánh giá hệ thống trong đồ án này.
 
