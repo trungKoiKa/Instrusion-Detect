@@ -274,7 +274,7 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 | [docs/mqtt.md](docs/mqtt.md) | Bản tin MQTT, bảng đèn còi, chức năng nút |
 | [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md) | 7 kịch bản sự cố và kết quả thử |
 | [docs/do_dac/](docs/do_dac/) | Số đo: độ trễ, chạy nền, FPS khi bật stream, dịch vụ, mạng nội bộ và phân quyền broker, mô hình trên tập test (vòng 1–5) |
-| [docs/bao_cao/](docs/bao_cao/) | Quyển báo cáo: từng chương bằng Markdown và Word, cả quyển ghép sẵn ở `word/quyen_bao_cao.docx` và `quyen_bao_cao.pdf` |
+| [docs/bao_cao/](docs/bao_cao/) | Quyển báo cáo: bản chính `word/quyen_bao_cao.docx`, bản PDF `quyen_bao_cao.pdf`, ảnh gốc các hình trong `hinh/` |
 
 ## Nhóm thực hiện
 
