@@ -4,6 +4,7 @@
 - `quyen_bao_cao.pdf`: xuất từ file Word trên. Sửa Word xong thì bấm Ctrl+A rồi F9 để cập nhật mục lục, số trang, rồi xuất lại PDF.
 - `quyen_bao_cao.md`: toàn bộ chữ và bảng của quyển ở dạng Markdown, xuất tự động từ file Word, **không sửa tay**. Dùng để đọc trên GitHub, tìm kiếm và xem `git diff` giữa các lần sửa; không có hình (chỉ có chú thích hình), không có mục lục. Sửa Word xong thì xuất lại: `python tools/docx_to_md.py docs/bao_cao/word/quyen_bao_cao.docx docs/bao_cao/quyen_bao_cao.md`.
 - `hinh/`: ảnh gốc các hình trong quyển (đã chèn sẵn vào file Word), dùng lại khi làm slide.
+- `slide/slide_bao_ve.pptx`: slide bảo vệ (20 slide, khoảng 15 phút), nhóm sửa trực tiếp trên PowerPoint; mỗi slide có ghi chú người nói ([Trung Anh] hoặc [Thăng]) trong phần Notes. `slide/slide_bao_ve.pdf` là bản PDF dự phòng khi trình chiếu; sửa slide xong thì xuất lại PDF. Slide không có ảnh người, số liệu lấy từ quyển.
 
 Các bản nháp Markdown và Word từng chương trước đây đã bỏ (09/12) vì không còn cập nhật theo bản chính; xem lại trong lịch sử git nếu cần.
 
