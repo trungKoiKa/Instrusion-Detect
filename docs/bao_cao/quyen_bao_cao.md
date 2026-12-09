@@ -1,5 +1,77 @@
 <!-- Xuất tự động từ word/quyen_bao_cao.docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
+**HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG**
+
+**KHOA VIỄN THÔNG 1**
+
+=====o0o=====
+
+**ĐỒ ÁN TỐT NGHIỆP**
+
+**CHUYÊN NGÀNH: [cần bổ sung]**
+
+**XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
+
+***Giảng viên hướng dẫn*** ***: [cần bổ sung]***
+
+***Nhóm*** ***: 17***
+
+***Họ tên*** ***Mã sinh viên***
+
+***Hoàng Trung Anh*** ***: [cần bổ sung]***
+
+***Nguyễn Nhật Thăng*** ***: [cần bổ sung]***
+
+**Hà Nội, 2026**
+
+**HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG**
+
+**KHOA VIỄN THÔNG 1**
+
+=====o0o=====
+
+**ĐỒ ÁN TỐT NGHIỆP**
+
+**CHUYÊN NGÀNH: [cần bổ sung]**
+
+**Đề tài: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
+
+**Giảng viên hướng dẫn** **: [cần bổ sung]**
+
+**Nhóm** **: 17**
+
+**Họ tên** **Mã sinh viên**
+
+**Hoàng Trung Anh** **: [cần bổ sung]**
+
+**Nguyễn Nhật Thăng** **: [cần bổ sung]**
+
+**Hà Nội, 2026**
+
+*[Thay trang này bằng bản scan đề cương đã có chữ ký của giảng viên hướng dẫn và trưởng bộ môn]*
+
+*[Thay trang này bằng bản scan bảng phân công công việc đã có chữ ký]*
+
+# LỜI CẢM ƠN
+
+Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
+
+Trước hết, nhóm xin gửi lời cảm ơn chân thành tới [cần bổ sung: học hàm, học vị, họ tên giảng viên hướng dẫn], người đã trực tiếp hướng dẫn và góp ý cho nhóm trong suốt quá trình thực hiện đồ án.
+
+Nhóm xin cảm ơn các thầy cô giáo trong Khoa và Học viện Công nghệ Bưu chính Viễn thông đã truyền đạt kiến thức trong những năm học vừa qua. Đó là nền tảng để nhóm thiết kế, lập trình và đánh giá hệ thống trong đồ án này.
+
+Nhóm cũng cảm ơn những người đã đồng ý xuất hiện trong các phiên chụp ảnh để nhóm xây dựng bộ dữ liệu, và gia đình, bạn bè đã động viên, tạo điều kiện cho nhóm trong suốt thời gian làm đồ án.
+
+Do thời gian và kiến thức còn hạn chế, đồ án không tránh khỏi thiếu sót. Nhóm rất mong nhận được góp ý của thầy cô để hoàn thiện hơn.
+
+Nhóm xin chân thành cảm ơn!
+
+**Nhóm sinh viên thực hiện**
+
+*Hoàng Trung Anh*
+
+*Nguyễn Nhật Thăng*
+
 # DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT
 
 **Ký hiệu**
