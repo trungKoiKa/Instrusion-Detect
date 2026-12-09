@@ -1,21 +1,13 @@
-# Bản nháp quyển báo cáo
+# Quyển báo cáo
 
-Bản nháp từng chương viết bằng Markdown, xuất ra Word để nhóm sửa tiếp. Mục lục và người viết từng mục: `../muc_luc_bao_cao.md`.
+- `word/quyen_bao_cao.docx`: **bản chính** của quyển, nhóm sửa trực tiếp trên Word. Gồm danh mục ký hiệu và chữ viết tắt, danh mục hình, danh mục bảng, Lời mở đầu, chương 1–3, Kết luận, Trách nhiệm đạo đức nghề nghiệp, Tài liệu tham khảo. Chưa có bìa, trang lót, đề cương, bảng phân công, lời cảm ơn.
+- `quyen_bao_cao.pdf`: xuất từ file Word trên. Sửa Word xong thì bấm Ctrl+A rồi F9 để cập nhật mục lục, số trang, rồi xuất lại PDF.
+- `hinh/`: ảnh gốc các hình trong quyển (đã chèn sẵn vào file Word), dùng lại khi làm slide.
 
-- `viet_tat.md`: Danh mục ký hiệu và chữ viết tắt (phần đầu, trước Lời mở đầu).
-- `mo_dau.md`: Lời mở đầu.
-- `chuong_1.md`: chương 1, tổng quan và cơ sở lý thuyết.
-- `chuong_2.md`: chương 2, thiết kế hệ thống.
-- `chuong_3.md`: chương 3, triển khai và đánh giá. Mục nào chưa có số liệu thì để trống, ghi rõ còn thiếu gì.
-- `ket_luan.md`: Kết luận chung (sau chương 3).
-- `dao_duc.md`: Trách nhiệm đạo đức nghề nghiệp (đặt sau Kết luận, trước Tài liệu tham khảo).
-- `tai_lieu_tham_khao.md`: 5 tài liệu tham khảo của đề cương và các chỗ đã trích.
-- `word/`: file .docx xuất từ các file trên. **Khi đã sửa trên Word thì file Word là bản chính**, không xuất đè lên nữa.
-- `word/quyen_bao_cao.docx`, `quyen_bao_cao.pdf` (08/12): cả quyển ghép từ các file Word trên, có mục lục, danh mục hình, danh mục bảng, tài liệu tham khảo; phần đầu đánh số La Mã, từ Lời mở đầu đánh số Ả Rập. Chưa có bìa, trang lót, đề cương, bảng phân công, lời cảm ơn. Sửa một chương thì phải ghép lại; trên Word bấm Ctrl+A rồi F9 để cập nhật số trang.
+Các bản nháp Markdown và Word từng chương trước đây đã bỏ (09/12) vì không còn cập nhật theo bản chính; xem lại trong lịch sử git nếu cần.
 
-## Quy ước trong bản nháp
+## Quy ước
 
-- `[cần bổ sung: ...]`: chỗ còn thiếu số liệu, ảnh hoặc thông tin. Trên Word các chỗ này được tô vàng để dễ tìm. Không tự điền số khi chưa đo.
-- `[1]` đến `[5]`: trích dẫn, chỉ dùng 5 tài liệu trong đề cương, ở mức vừa đủ. Không trích nguồn ngoài đề cương.
-- `![Hình 2.1: ...](hinh/...)`: hình. Chưa có file hình thì trên Word hiện một khung ghi "Chèn hình", kèm mô tả cần vẽ gì.
-- Xưng "nhóm". Số thập phân dùng dấu phẩy (0,5), số liệu lấy từ `docs/kich_ban_su_co.md`, `docs/do_dac/`, `docs/tom_tat_trao_doi.md` và code trên `main`.
+- Trích dẫn chỉ dùng 5 tài liệu trong đề cương, ký hiệu `[1]` đến `[5]`.
+- Xưng "nhóm". Số thập phân dùng dấu phẩy (0,5). Số liệu lấy từ `docs/kich_ban_su_co.md`, `docs/do_dac/`, `docs/tom_tat_trao_doi.md` và code trên `main`.
+- Kịch bản sự cố trong quyển đánh số lại K1–K7 theo thứ tự (K4 cũ thành K2, K5 thành K3, K7 thành K4, K10 thành K5, K12 thành K6, K13 thành K7); các tài liệu khác trong `docs/` vẫn dùng số cũ.
