@@ -2,6 +2,7 @@
 
 - `word/quyen_bao_cao.docx`: **bản chính** của quyển, nhóm sửa trực tiếp trên Word. Gồm danh mục ký hiệu và chữ viết tắt, danh mục hình, danh mục bảng, Lời mở đầu, chương 1–3, Kết luận, Trách nhiệm đạo đức nghề nghiệp, Tài liệu tham khảo. Chưa có bìa, trang lót, đề cương, bảng phân công, lời cảm ơn.
 - `quyen_bao_cao.pdf`: xuất từ file Word trên. Sửa Word xong thì bấm Ctrl+A rồi F9 để cập nhật mục lục, số trang, rồi xuất lại PDF.
+- `quyen_bao_cao.md`: toàn bộ chữ và bảng của quyển ở dạng Markdown, xuất tự động từ file Word, **không sửa tay**. Dùng để đọc trên GitHub, tìm kiếm và xem `git diff` giữa các lần sửa; không có hình (chỉ có chú thích hình), không có mục lục. Sửa Word xong thì xuất lại: `python tools/docx_to_md.py docs/bao_cao/word/quyen_bao_cao.docx docs/bao_cao/quyen_bao_cao.md`.
 - `hinh/`: ảnh gốc các hình trong quyển (đã chèn sẵn vào file Word), dùng lại khi làm slide.
 
 Các bản nháp Markdown và Word từng chương trước đây đã bỏ (09/12) vì không còn cập nhật theo bản chính; xem lại trong lịch sử git nếu cần.
