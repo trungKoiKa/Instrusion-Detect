@@ -8,7 +8,7 @@ Kết quả:
 
 Chia theo phiên, không chia theo ảnh. Vòng 6 (14/12): train bỏ các phiên một người to
 mà mô hình gốc đã nhận gần đủ (s02, s05), người cởi trần (s03, s04), thiếu sáng (s06);
-val s09, s10, s16; test s17, s18 (chụp sau khi train xong; chưa có thì bỏ qua).
+val s09, s10, s16; test s17, s20 (chụp sau khi train xong; s18, s19 bỏ theo kết quả soát 14/12; chưa có thì bỏ qua).
 --coco <zip>: chép thêm ảnh coco_* của tập train trong zip đó (bộ 3.000 ảnh COCO dùng
 từ vòng 4) vào train; --coco-n chọn ngẫu nhiên bao nhiêu ảnh (mặc định 2.000, seed 0):
 train tự chụp còn 1.757 ảnh, 2.000 ảnh COCO giữ tỷ lệ COCO ~53% như vòng 5.
@@ -32,7 +32,7 @@ OUT = ROOT / "data" / "dataset"
 SPLITS = {
     "train": ["s01", "s07", "s08", "s11", "s12", "s13", "s14", "s15"],
     "val": ["s09", "s10", "s16"],
-    "test": ["s17", "s18"],
+    "test": ["s17", "s20"],
 }
 
 
