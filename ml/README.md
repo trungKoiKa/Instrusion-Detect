@@ -51,4 +51,4 @@
   | --- | --- | --- |
   | train | s01, s07, s08, s11–s15 + 2.000 ảnh COCO (3.757 ảnh) | bỏ s02, s03, s05, s06 (và s04); COCO chọn ngẫu nhiên seed 0, `build_dataset.py --coco` |
   | val | s09 + s10 + s16 (660 ảnh, 1.133 khung) | cổng: recall trung bình 3 seed cao hơn gốc; chốt seed trước khi chụp test |
-  | test | s17, s18 (chụp sau khi train xong, gán tay hoàn toàn) | chỉ so gốc và v6, trung bình 3 seed, chạy một lần |
+  | test | s17 (cảnh A, góc cửa sổ) + s18 (cảnh B, góc khác cùng phòng), chụp sau khi train xong, gán tay hoàn toàn; s19 dự phòng cảnh A, s20 dự phòng cảnh B, chỉ thay phiên vi phạm luật chụp, chốt trước khi gán nhãn | chỉ so gốc và v6, trung bình 3 seed, chạy một lần |
