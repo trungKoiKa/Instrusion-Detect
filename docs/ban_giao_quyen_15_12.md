@@ -12,7 +12,7 @@ File bản nộp: `docs/bao_cao/word/do_an_tot_nghiep (1).docx` (thư mục chí
 | Biểu đồ train vòng 6: thêm Hình 3.4 (box loss train, val) và Hình 3.5 (recall, mAP50-95 trên val) kèm nhận xét vào 3.3.2; log chương trình chính và bản tin MQTT thành Hình 3.6, 3.7; cập nhật danh mục hình | #103 (đã merge) |
 | Dựng lại mục lục (chương 3 còn tên mục cũ), điền số trang cho mục lục và hai danh mục; xóa dòng thừa "Hình 2.10 ... OLED 49" sau danh mục hình (dòng này chiếm riêng trang 1, làm Lời mở đầu bắt đầu ở trang 2) | #104 (đã merge) |
 | Viết lại phần nhận xét Hình 3.4, 3.5 ở 3.3.2 theo lối diễn giải: giải thích box loss, so box loss trên val bằng trung bình từng giai đoạn (epoch 31–60: 1,09; 1,11; 1,09; 10 epoch cuối: 1,14; 1,15; 1,16) | #105 (đã merge) |
-| Thăng sửa tay quyển (rút gọn kết luận chương 1, 3 và phần đạo đức nghề nghiệp, bỏ một số câu dẫn hình, bảng); 2.7.4 chuyển câu dẫn Hình 2.17, Bảng 2.17 xuống ngay dưới hình và trước bảng | nhánh `docs/oled-va-sua-quyen` |
+| Thăng sửa tay quyển (rút gọn kết luận chương 1, 3 và phần đạo đức nghề nghiệp, bỏ một số câu dẫn hình, bảng); 2.7.4 chuyển câu dẫn Hình 2.17, Bảng 2.17 xuống ngay dưới hình và trước bảng; mục 2.7 sửa theo firmware đang chạy (màn OLED 1,3 inch SH1106, vẽ lại khoảng 8 lần/giây, hai trang màn hình, giữ SW4 0,6 giây để chuyển trang, Hình 2.16 đủ chín bước), chú thích Hình 2.13 đặt dưới cả ba phần, bỏ ký hiệu tA, tB | nhánh `docs/oled-va-sua-quyen` |
 
 Hình mới nằm trong `docs/bao_cao/hinh/` (`h1_4_phan_doan.png`, `h1_anchor.png`, `h1_nms.png`, `h1_yolo11_ultralytics.png`, `h2_broker_acl.png`); script vẽ: `tools/ve_hinh_chuong1.py`, `tools/ve_hinh_broker.py`.
 
