@@ -1,0 +1,24 @@
+// Hình 2.3: luồng đọc camera và vòng lặp chính
+digraph G {
+  graph [fontname="Times-Roman", dpi=300, rankdir=TB, nodesep=1.0, ranksep=0.5, pad=0.2, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#EEF1F6", color="#222222", penwidth=1.3, fontname="Times-Roman", fontsize=14, width=2.6, height=0.7, margin="0.15,0.08"];
+  edge  [color="#222222", penwidth=1.2, arrowsize=0.8, fontname="Times-Roman", fontsize=13];
+
+  subgraph cluster_cam {
+    label="Luồng đọc camera"; fontsize=15; fontname="Times-Bold"; fontcolor="#2B5A8A";
+    color="#2B5A8A"; style="rounded,dashed"; penwidth=1.5; margin=14;
+    grab     [label="grab()\nliên tục"];
+    retrieve [label="Đang có lượt chờ ảnh?\nretrieve()"];
+    latest   [label="Ảnh mới nhất\n(seq, ảnh)", fillcolor="#FCF0E1"];
+    grab -> retrieve -> latest;
+  }
+  subgraph cluster_main {
+    label="Vòng lặp chính"; fontsize=15; fontname="Times-Bold"; fontcolor="#B03A2E";
+    color="#B03A2E"; style="rounded,dashed"; penwidth=1.5; margin=14;
+    get  [label="get_latest(): chờ ảnh có seq mới\n(tối đa 2 s)", width=3.2];
+    proc [label="Độ chi tiết → YOLO → khu\n→ trạng thái → MQTT", width=3.2];
+    get -> proc;
+  }
+  {rank=same; latest; get;}
+  latest -> get [label="ảnh mới"];
+}

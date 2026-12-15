@@ -1,0 +1,17 @@
+// Hình 1.2: mô hình publish/subscribe của MQTT
+digraph G {
+  graph [fontname="Times-Roman", dpi=300, rankdir=LR, nodesep=0.7, ranksep=0.7, nodesep=0.5, pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#EEF1F6", color="#222222", penwidth=1.3, fontname="Times-Roman", fontsize=17, width=1.7, height=0.75];
+  edge  [color="#222222", penwidth=1.2, arrowsize=0.8, fontname="Times-Roman", fontsize=16];
+
+  pub1   [label="Client xuất bản\n(Raspberry Pi)"];
+  pub2   [label="Client xuất bản\n(ESP32)"];
+  broker [label="Broker\n(Mosquitto)", fillcolor="#E3ECF7", fontname="Times-Bold", fontsize=18, width=1.6, height=1.0];
+  sub1   [label="Client đăng ký\n(ESP32)"];
+  sub2   [label="Client đăng ký\n(laptop, MQTTX)"];
+
+  pub1 -> broker [label="publish\nsafecam/cam01/state"];
+  pub2 -> broker [label="publish\nsafecam/alarm01/ack"];
+  broker -> sub1 [label="chuyển tới client\nđã đăng ký topic"];
+  broker -> sub2 [label="đăng ký safecam/#\n(mọi topic)"];
+}
