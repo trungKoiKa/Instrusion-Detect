@@ -1456,19 +1456,13 @@ Luật đánh giá được viết trước khi huấn luyện. Trước khi ch�
 
 *Ghi chú: giá trị sau dấu ± là độ lệch chuẩn mẫu (chia cho n − 1) của ba seed.*
 
-Cả ba seed cao hơn mô hình gốc ở cả bốn chỉ số, recall trung bình 0,791 so với 0,768, nên cổng val đạt; seed 2 được chốt để đưa lên Pi nếu yêu cầu về tinh chỉnh mô hình đạt.
+Cả ba seed đều cao hơn mô hình gốc ở cả bốn chỉ số. Recall trung bình là 0,791, cao hơn mức 0,768 của mô hình gốc, nên cổng val đạt. Seed 2 có mAP50-95 trên val cao nhất nên được chốt để đưa lên Pi trong trường hợp mô hình tinh chỉnh đạt yêu cầu.
 
-Để làm rõ quá trình huấn luyện, Hình 3.4 và Hình 3.5 trình bày các chỉ số được ghi lại sau mỗi epoch. Hình 3.4 là box loss, tức phần hàm mất mát đo độ lệch về vị trí và kích thước giữa khung dự đoán và khung nhãn; giá trị càng nhỏ thì khung dự đoán càng khít với người trong ảnh. Hình 3.5 là mAP50-95 và recall trên tập val. Cả hai hình được hiển thị bằng công cụ TensorBoard, trong đó trục ngang là số epoch, mỗi đường ứng với một seed, và bảng phía dưới mỗi đồ thị ghi giá trị ở epoch 100.
-
-Trên tập train, box loss của ba lần huấn luyện gần như trùng nhau. Giá trị này tăng nhẹ trong vài epoch đầu, sau đó giảm dần xuống khoảng 0,83 ở epoch 90. Sang epoch 91, box loss giảm đột ngột xuống khoảng 0,71 và còn khoảng 0,68 khi kết thúc huấn luyện. Nguyên nhân của bước giảm này là thư viện huấn luyện tắt phép ghép 4 ảnh (mosaic) trong 10 epoch cuối. Khi không còn ghép, người trong ảnh ít bị thu nhỏ và bị cắt hơn nên mô hình dễ dự đoán đúng khung hơn; điều này không có nghĩa là mô hình đột nhiên học tốt hơn.
-
-Trên tập val, box loss dao động mạnh giữa các epoch, vì vậy nhóm so sánh giá trị trung bình của từng giai đoạn thay vì từng epoch riêng lẻ. Từ epoch 31 đến epoch 60, box loss trung bình của seed 0, seed 1 và seed 2 lần lượt là 1,09; 1,11 và 1,09. Trong 10 epoch cuối, các giá trị tương ứng tăng lên 1,14; 1,15 và 1,16, tức tăng khoảng 4% đến 6%. Như vậy, càng về cuối, mô hình càng khớp với ảnh train nhưng lại vẽ khung kém khít hơn trên ảnh val. Đây là dấu hiệu của hiện tượng quá khớp, dù mức tăng không lớn.
+Hình 3.4 và Hình 3.5 cho thấy box loss, mAP50-95 và recall sau mỗi epoch của ba seed. Box loss đo độ lệch về vị trí và kích thước giữa khung dự đoán và khung nhãn, giá trị càng nhỏ thì khung càng khít. Trên tập train, box loss giảm đều và giảm thêm một bậc từ epoch 91. Bậc giảm này là do 10 epoch cuối không còn dùng phép ghép 4 ảnh (mosaic), chứ không phải vì mô hình học tốt hơn. Trên tập val, box loss trung bình của 10 epoch cuối cao hơn giai đoạn epoch 31–60 khoảng 4–6%. Đây là dấu hiệu quá khớp nhẹ.
 
 *Hình 3.4: Box loss trên tập train và tập val khi huấn luyện*
 
-Hình dưới cho thấy mAP50-95 trên tập val cũng không tăng mãi theo số epoch. Chỉ số này đạt mức cao nhất ở epoch 31 với seed 0, epoch 62 với seed 1 và epoch 46 với seed 2. Với mỗi seed, bộ trọng số ở epoch có mAP50-95 cao nhất được giữ lại, và đó chính là các mô hình được đánh giá trong Bảng 3.5. Nếu lấy mô hình ở epoch cuối cùng, mAP50-95 của ba seed chỉ còn 0,613; 0,615 và 0,602, tức xấp xỉ hoặc thấp hơn mức 0,613 của mô hình gốc.
-
-Số epoch mà mô hình tinh chỉnh tốt hơn mô hình gốc cũng không nhiều. Trong 100 epoch, mAP50-95 cao hơn mô hình gốc ở 30 epoch với seed 0, 18 epoch với seed 1 và 20 epoch với seed 2. Recall ở epoch cuối của cả ba seed vẫn cao hơn mô hình gốc, lần lượt là 0,812; 0,781 và 0,789 so với 0,768, nhưng chỉ số này thay đổi nhiều giữa các epoch liền nhau. Do đó, một phần mức chênh lệch so với mô hình gốc trong Bảng 3.5 đến từ việc chọn epoch tốt nhất trên chính tập val. Kết quả trên tập val vì vậy có thể cao hơn khả năng thật của mô hình, và cần được kiểm tra lại trên tập test, là tập ảnh không dùng để huấn luyện hay chọn mô hình.
+Trên tập val, mAP50-95 đạt cao nhất ở epoch 31, 62 và 46 tương ứng với seed 0, 1 và 2. Đây là các bộ trọng số được giữ lại và đánh giá trong Bảng 3.5. Ở epoch cuối, mAP50-95 của ba seed chỉ còn 0,613, 0,615 và 0,602, xấp xỉ mô hình gốc. Vì vậy, một phần mức chênh trong Bảng 3.5 đến từ việc chọn epoch tốt nhất trên chính tập val, và kết quả cần được kiểm tra lại trên tập test.
 
 *Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện*
 
@@ -1484,17 +1478,15 @@ Số epoch mà mô hình tinh chỉnh tốt hơn mô hình gốc cũng không nh
 
 *Ghi chú: giá trị sau dấu ± là độ lệch chuẩn mẫu (chia cho n − 1) của ba seed.*
 
-Trên tập test, trung bình 3 seed có recall 0,701 so với 0,791 của mô hình gốc và mAP50 thấp hơn 0,156. Vì recall đã thấp hơn mô hình gốc, yêu cầu về tinh chỉnh mô hình chưa đạt ngay ở vế recall tăng ở điều kiện quan sát khó; hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức.
+Trên tập test, trung bình ba seed có recall 0,701, thấp hơn mức 0,791 của mô hình gốc, và mAP50 thấp hơn 0,156. Như vậy yêu cầu về tinh chỉnh mô hình chưa đạt, và hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức.
 
-Ba seed cho kết quả rất khác nhau. Xét riêng từng cảnh, seed 2 tìm được gần hết người ở cả hai cảnh (recall 0,909 ở góc cửa sổ và 0,946 ở góc khác) nhưng vẽ nhiều khung ở chỗ không có người, nên precision chỉ còn 0,380 và 0,298. Seed 0 thì ngược lại: ở cảnh B, precision đạt 0,869 nhưng recall chỉ 0,414, tức bỏ sót hơn một nửa số người. Seed 1 là seed duy nhất cân bằng được hai chỉ số, nhưng ở cảnh A precision vẫn thấp hơn mô hình gốc (0,527 so với 0,866). Ba lần huấn luyện có cùng dữ liệu và cùng cấu hình, chỉ khác seed, nên sự khác biệt này cho thấy với lượng dữ liệu tự chụp ít, mô hình tinh chỉnh còn phụ thuộc nhiều vào khởi tạo ngẫu nhiên, và kết quả tốt trên tập val chưa dự báo đúng kết quả trên tập test.
+Ba seed cũng cho kết quả rất khác nhau. Seed 2 tìm được gần hết người: recall đạt 0,909 ở góc cửa sổ và 0,946 ở góc khác. Đổi lại, seed 2 vẽ nhiều khung ở chỗ không có người, nên precision chỉ còn 0,380 và 0,298. Seed 0 thì ngược lại: ở góc khác, seed 0 bỏ sót hơn một nửa số người (recall 0,414). Ba lần huấn luyện chỉ khác nhau ở seed, nên với lượng dữ liệu tự chụp ít, mô hình tinh chỉnh còn phụ thuộc nhiều vào khởi tạo ngẫu nhiên, và kết quả tốt trên tập val chưa dự báo đúng kết quả trên tập test.
 
 ## 3.4 Truyền thông MQTT và trạm cảnh báo
 
 Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.6 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
 
 *Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2*
-
-Hình 3.7 là các bản tin MQTT trong cùng lần thử ở trên: mỗi khi trạng thái đổi, Pi gửi trạng thái mới kèm sự kiện; bấm nút thì ESP32 gửi bản tin ACK, và Pi gửi lại trạng thái có mã vừa được xác nhận.
 
 *Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6*
 
