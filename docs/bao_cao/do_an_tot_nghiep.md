@@ -751,7 +751,7 @@ Bảng 1.8 tóm tắt vai trò của từng thiết bị theo các lớp IoT ở
 | Camera | Thiết bị (cảm nhận) | Thu hình khu vực giám sát, gửi về Raspberry Pi qua USB |
 | Raspberry Pi 4 | Xử lý tại biên | Chạy YOLO phát hiện người, xác định khu, giữ trạng thái xâm nhập và trạng thái quan sát, lưu trạng thái, chạy broker MQTT |
 | Router WiFi | Mạng | Kết nối Raspberry Pi và ESP32 trong mạng nội bộ, không cần Internet |
-| Trạm cảnh báo (ESP32 cùng đèn, còi, nút) | Thiết bị (chấp hành) và ứng dụng | Bật đèn, còi theo trạng thái Raspberry Pi gửi; nhận nút bấm xác nhận của người trực và gửi về Raspberry Pi |
+| Trạm cảnh báo | Thiết bị chấp hành và ứng dụng | Bật đèn, còi theo trạng thái Raspberry Pi gửi; nhận nút bấm xác nhận của người trực và gửi về Raspberry Pi |
 
 Sự phân chia này đặt toàn bộ phần tính toán nặng và toàn bộ trạng thái trên Raspberry Pi, còn trạm cảnh báo chỉ làm theo. Cách phân chia giúp logic của hệ thống nằm ở một nơi, dễ kiểm thử, và trạm cảnh báo có thể thay thế mà không ảnh hưởng tới phần phát hiện.
 
@@ -936,7 +936,7 @@ Mỗi khu cấm có một cửa sổ trượt dài T giây. Mỗi ảnh đã qua
 | n_min | 8 | Số ảnh tối thiểu để được kết luận |
 | conf | 0,25 | Ngưỡng tin cậy của YOLO |
 
-Các giá trị trong Bảng 2.5 được nhóm đặt dựa trên tốc độ đo được của Pi và giữ nguyên cho mọi thử nghiệm. Để hình dung: với tốc độ khoảng 7,5 ảnh/giây đo được trên Pi, cửa sổ 2 giây chứa khoảng 15 ảnh; K_min = 5 nghĩa là người phải xuất hiện trong ít nhất 5 ảnh, tương đương khoảng 0,7 giây trong cửa sổ. Người chỉ thoáng qua mép khu cấm sẽ ở trạng thái nghi ngờ rồi trở về bình thường mà không gây báo động. Còn n_min = 8 trong cửa sổ 2 giây ứng với tốc độ tối thiểu 4 ảnh/giây, chính là mức tối thiểu trong yêu cầu về hiệu năng.
+Các giá trị trong trên được nhóm đặt dựa trên tốc độ đo được của Pi và giữ nguyên cho mọi thử nghiệm. Để hình dung: với tốc độ khoảng 7,5 ảnh/giây đo được trên Pi, cửa sổ 2 giây chứa khoảng 15 ảnh; K_min = 5 nghĩa là người phải xuất hiện trong ít nhất 5 ảnh, tương đương khoảng 0,7 giây trong cửa sổ. Người chỉ thoáng qua mép khu cấm sẽ ở trạng thái nghi ngờ rồi trở về bình thường mà không gây báo động. Còn n_min = 8 trong cửa sổ 2 giây ứng với tốc độ tối thiểu 4 ảnh/giây, chính là mức tối thiểu trong yêu cầu về hiệu năng.
 
 Mỗi khu cấm có cửa sổ riêng. Nếu dùng chung một cửa sổ cho cả khu 2 và 3, một người đi dọc ranh giới giữa hai khu có thể bị cộng dồn số lần thấy từ cả hai phía. Dù vậy, hệ thống chỉ giữ một sự kiện xâm nhập: khi khu 2 báo động rồi khu 3 cũng báo động, sự kiện đang mở được bổ sung khu 3 vào danh sách khu, không mở sự kiện thứ hai. Cách này giữ máy trạng thái đơn giản, người trực chỉ cần bấm nút một lần.
 
@@ -1319,7 +1319,7 @@ Hình 2.15 là sơ đồ chân của các linh kiện còn lại trên bo, vẽ 
 
 ### 2.7.3 Lưu đồ firmware
 
-Firmware viết bằng Arduino framework trên PlatformIO, dùng các thư viện PubSubClient (MQTT), ArduinoJson (đọc, ghi JSON), Adafruit SH110X và Adafruit GFX (điều khiển màn hình OLED). Nguyên tắc chính là không dùng hàm chờ trong vòng lặp. Mọi việc định thời (nháy đèn, bíp còi, gửi lặp bản tin ACK, chống dội nút) đều dựa trên việc so sánh với thời gian đã trôi qua kể từ khi khởi động, nên nút bấm luôn được đọc kịp thời và đèn nháy đều.  Hình 2.16 là lưu đồ vòng lặp của firmware; do lưu đồ dài nên được chia thành hai cột, nối với nhau qua điểm nối A và B.
+Firmware viết bằng Arduino framework trên PlatformIO, dùng các thư viện PubSubClient (MQTT), ArduinoJson (đọc, ghi JSON), Adafruit SH110X và Adafruit GFX (điều khiển màn hình OLED). Nguyên tắc chính là không dùng hàm chờ trong vòng lặp. Mọi việc định thời (nháy đèn, bíp còi, gửi lặp bản tin ACK, chống dội nút) đều dựa trên việc so sánh với thời gian đã trôi qua kể từ khi khởi động, nên nút bấm luôn được đọc kịp thời và đèn nháy đều.
 
 *Hình 2.16: Lưu đồ vòng lặp firmware ESP32*
 
@@ -1339,7 +1339,7 @@ Mỗi vòng lặp chạy lần lượt chín bước:
 
 7. Cập nhật đầu ra: bật tắt LED và còi theo kiểu đã chọn.
 
-8. Đọc nút SW4: chống dội 50 ms như SW1. Nếu người trực bấm nhanh, firmware xác nhận như với SW1 nhưng tính lúc nhả nút, riêng khi đang ở trang thứ hai thì quay về trang thứ nhất; nếu giữ từ 0,6 giây trở lên, firmware chuyển trang màn hình và không gửi xác nhận.
+8. Đọc nút SW4: chống dội 50 ms như SW1. Nếu người trực bấm nhanh, firmware xác nhận như với SW1 nhưng tính lúc nhả nút; nếu giữ từ 0,6 giây trở lên, firmware chuyển trang màn hình và không gửi xác nhận.
 
 9. Cập nhật màn hình: vẽ lại màn hình OLED theo kiểu đèn đã chọn ở bước 6, khoảng 8 lần mỗi giây.
 
