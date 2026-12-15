@@ -1023,7 +1023,7 @@ Ngoài ảnh tự chụp, nhóm dùng thêm bộ dữ liệu công khai COCO (B�
 
 Nhóm gán nhãn trên CVAT với một nhãn duy nhất là person, xuất ra định dạng YOLO 1.1. Mọi người nhìn thấy trong ảnh đều có khung, kể cả người chỉ lộ một phần, và khung ôm phần nhìn thấy. Quy trình gồm hai bước: mô hình YOLO vẽ khung nháp tự động và nạp vào CVAT, sau đó người gán nhãn soát, sửa tay và kiểm tra lại từng ảnh để không có nhãn nào bị gán nhầm. Bước soát tay là bắt buộc vì khung nháp bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
 
-Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho tập test: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót, nên nhãn nghiêng về mô hình gốc. Cách khắc phục đúng là gán tay hoàn toàn các phiên test, hoặc vẽ nháp bằng một mô hình khác với các mô hình được so sánh. Nhóm chỉ gán tay hoàn toàn được phiên s10 thuộc tập val; hai phiên test s17, s20 vẫn được vẽ nháp bằng mô hình gốc rồi sửa tay từng ảnh, nên nhãn của chúng có thể nghiêng về mô hình gốc. Đây là một giới hạn của phép đánh giá mô hình.
+Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho tập test: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót, nên nhãn nghiêng về mô hình gốc. Cách khắc phục đúng là gán tay hoàn toàn các phiên test, hoặc vẽ nháp bằng một mô hình khác với các mô hình được so sánh. Nhóm chỉ gán tay hoàn toàn được phiên s05 thuộc tập val; hai phiên test s12, s13 vẫn được vẽ nháp bằng mô hình gốc rồi sửa tay từng ảnh, nên nhãn của chúng có thể nghiêng về mô hình gốc. Đây là một giới hạn của phép đánh giá mô hình.
 
 Điểm quan trọng nhất của bước này là chia tập theo phiên chứ không chia theo từng ảnh. Hai ảnh liên tiếp trong một phiên chụp cách nhau khoảng một giây hoặc ít hơn, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như “đã thấy đáp án”, và điểm số trên test sẽ cao giả. Mỗi phiên vì vậy chỉ thuộc một tập, với vai trò như Bảng 2.7.
 
@@ -1037,7 +1037,7 @@ Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho t�
 
 *Nguồn: nhóm thực hiện*
 
-Cách chia cụ thể ở Bảng 3.5. Train gồm s01, s07, s08, s11–s15 cùng 2.000 ảnh COCO; các phiên train được chụp ở nhiều chỗ (góc bàn máy tính, góc cửa sổ, phòng khác, hành lang) để mô hình không học thuộc một căn phòng. Val gồm s09, s10, s16, là các phiên có nhiều người, người ở xa và bị che, chụp tại phòng đặt camera. Test gồm s17 và s20, chụp sau khi mô hình đã khóa, ở hai cảnh khác nhau của phòng đặt camera. Nhóm không đưa vào train các phiên gần như chỉ có một người to giữa khung, vì kiểu ảnh này không giúp mô hình học thêm các điều kiện khó, cũng không dùng các phiên thiếu sáng hoặc người không mặc áo.
+Cách chia cụ thể ở Bảng 3.5. Train gồm s01, s02, s03, s06–s10 cùng 2.000 ảnh COCO; các phiên train được chụp ở nhiều chỗ (góc bàn máy tính, góc cửa sổ, phòng khác, hành lang) để mô hình không học thuộc một căn phòng. Val gồm s04, s05, s11, là các phiên có nhiều người, người ở xa và bị che, chụp tại phòng đặt camera. Test gồm s12 và s13, chụp sau khi mô hình đã khóa, ở hai cảnh khác nhau của phòng đặt camera. Nhóm không đưa vào train các phiên gần như chỉ có một người to giữa khung, vì kiểu ảnh này không giúp mô hình học thêm các điều kiện khó, cũng không dùng các phiên thiếu sáng hoặc người không mặc áo.
 
 Nhóm viết một công cụ gộp ảnh gốc và nhãn xuất từ CVAT thành cấu trúc thư mục ảnh và thư mục nhãn theo cách chia ở trên, tạo file mô tả tập dữ liệu và nén thành một file zip để tải lên máy huấn luyện.
 
@@ -1551,21 +1551,21 @@ Phần này kiểm chứng PCN2: sau tinh chỉnh, recall phải tăng ở đi�
 
 ### 3.3.1 Dữ liệu và cấu hình huấn luyện
 
-Dữ liệu tự chụp gồm 13 phiên bằng chính camera C270 (Bảng 3.5). Phiên s10 được gán tay hoàn toàn; các phiên còn lại được vẽ khung nháp bằng mô hình gốc rồi soát và sửa tay từng ảnh.
+Dữ liệu tự chụp gồm 13 phiên bằng chính camera C270 (Bảng 3.5). Phiên s05 được gán tay hoàn toàn; các phiên còn lại được vẽ khung nháp bằng mô hình gốc rồi soát và sửa tay từng ảnh.
 
 *Bảng 3.5: Các phiên dữ liệu*
 
 | **Phiên** | **Chỗ chụp** | **Số ảnh** | **Tập** |
 | --- | --- | --- | --- |
 | s01 | Góc bàn máy tính | 219 | train |
-| s07 | Góc cửa sổ | 219 | train |
-| s08 | Phòng khác | 219 | train |
-| s11–s14 | Góc cửa sổ | 880 | train |
-| s15 | Hành lang khác, ngược sáng | 220 | train |
-| s09, s10 | Góc cửa sổ | 440 | val |
-| s16 | Phòng có sofa, vài góc nhìn | 220 | val |
-| s17 | Góc cửa sổ (cảnh A) | 220 | test |
-| s20 | Góc khác trong phòng có sofa (cảnh B) | 220 | test |
+| s02 | Góc cửa sổ | 219 | train |
+| s03 | Phòng khác | 219 | train |
+| s06–s09 | Góc cửa sổ | 880 | train |
+| s10 | Hành lang khác, ngược sáng | 220 | train |
+| s04, s05 | Góc cửa sổ | 440 | val |
+| s11 | Phòng có sofa, vài góc nhìn | 220 | val |
+| s12 | Góc cửa sổ (cảnh A) | 220 | test |
+| s13 | Góc khác trong phòng có sofa (cảnh B) | 220 | test |
 
 *Nguồn: nhóm thực hiện*
 
@@ -1773,7 +1773,7 @@ Trách nhiệm đạo đức nghề nghiệp của người làm kỹ thuật l�
 
 **Điều khoản sử dụng dữ liệu và phần mềm.** Chú thích của bộ dữ liệu COCO được phát hành theo giấy phép CC BY 4.0, còn ảnh COCO thuộc người chụp và được dùng theo điều khoản sử dụng của COCO; nhóm chỉ dùng ảnh COCO để huấn luyện, không phân phối lại. Thư viện Ultralytics dùng giấy phép AGPL-3.0: chương trình của nhóm gọi thư viện này, nên nếu phân phối hệ thống hoặc cho người khác dùng qua mạng thì phải công bố toàn bộ mã nguồn theo cùng giấy phép, hoặc mua giấy phép thương mại của Ultralytics. Các thành phần khác dùng giấy phép mở cho phép dùng lại: NCNN (BSD-3-Clause), Mosquitto (EPL-2.0), PubSubClient và ArduinoJson (MIT).
 
-**Rủi ro bỏ sót và báo nhầm.** Hệ thống có thể bỏ sót người: trên phiên s16 (thuộc tập val), ở ngưỡng conf = 0,25, mô hình gốc bỏ sót 18 trong 261 người, chủ yếu là người ở xa, bị che hoặc ở mép khung. Hệ thống cũng có thể báo nhầm; số 0 lần trong 6,4 giờ chỉ cho biết tỷ lệ báo giả không quá khoảng 0,47 lần/giờ tại nơi thử. Vì vậy hệ thống chỉ hỗ trợ người trực, không thay thế người trực hay các biện pháp an ninh khác, và người dùng cần được thông báo rõ các giới hạn này: khu cấm xác định theo hướng nhìn của camera, không dùng được khi thiếu sáng, chưa canh gác trong 65–90 giây sau khi bật Pi. Thiết kế đã giảm hậu quả của lỗi: cảnh báo không tự tắt mà phải có người xác nhận, camera không nhìn được thì báo mất quan sát chứ không coi là không có người, và trạm cảnh báo tự báo khi mất tín hiệu từ Pi.
+**Rủi ro bỏ sót và báo nhầm.** Hệ thống có thể bỏ sót người: trên phiên s11 (thuộc tập val), ở ngưỡng conf = 0,25, mô hình gốc bỏ sót 18 trong 261 người, chủ yếu là người ở xa, bị che hoặc ở mép khung. Hệ thống cũng có thể báo nhầm; số 0 lần trong 6,4 giờ chỉ cho biết tỷ lệ báo giả không quá khoảng 0,47 lần/giờ tại nơi thử. Vì vậy hệ thống chỉ hỗ trợ người trực, không thay thế người trực hay các biện pháp an ninh khác, và người dùng cần được thông báo rõ các giới hạn này: khu cấm xác định theo hướng nhìn của camera, không dùng được khi thiếu sáng, chưa canh gác trong 65–90 giây sau khi bật Pi. Thiết kế đã giảm hậu quả của lỗi: cảnh báo không tự tắt mà phải có người xác nhận, camera không nhìn được thì báo mất quan sát chứ không coi là không có người, và trạm cảnh báo tự báo khi mất tín hiệu từ Pi.
 
 **Giới hạn bảo mật.** Broker yêu cầu tài khoản riêng cho từng thiết bị, tắt kết nối ẩn danh và phân quyền theo topic; mật khẩu nằm trong file cấu hình riêng, không đưa vào mã nguồn. Tuy vậy, kết nối MQTT chưa mã hóa bằng TLS nên mật khẩu và bản tin đi dạng rõ trong mạng WiFi, và luồng hình xem trên laptop không yêu cầu mật khẩu: ai vào được mạng WiFi đều có thể xem hình và đọc trộm bản tin. Trước khi dùng thật, cần đặt hệ thống trong mạng WiFi riêng có mật khẩu mạnh, đổi các mật khẩu đã dùng khi thử nghiệm, bật TLS cho MQTT và đặt mật khẩu cho luồng hình.
 
