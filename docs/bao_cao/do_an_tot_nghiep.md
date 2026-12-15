@@ -789,9 +789,9 @@ Bảng 2.1 liệt kê bốn yêu cầu chức năng của hệ thống.
 | **Yêu cầu** | **Mô tả** |
 | --- | --- |
 | Phát hiện người ngay trên Raspberry Pi | Đọc hình liên tục từ camera, luôn xử lý ảnh mới nhất, tự mở lại camera khi mất kết nối; phát hiện người trong ảnh bằng YOLO chạy ngay trên Raspberry Pi, không gửi ảnh ra ngoài |
-| Báo động xâm nhập theo khu cấm | Chia khung hình thành 4 khu dọc, chọn được khu cấm qua cấu hình; chỉ báo động khi có đủ bằng chứng có người trong khu cấm trong một khoảng thời gian, không báo theo một ảnh đơn lẻ |
+| Báo động xâm nhập theo khu cấm | Chia khung hình thành 4 khu dọc, khu cấm được chọn trong cấu hình; chỉ báo động khi có đủ bằng chứng có người trong khu cấm trong một khoảng thời gian, không báo theo một ảnh đơn lẻ |
 | Giám sát camera | Phát hiện khi camera không quan sát được (mất hình, bị che, Raspberry Pi xử lý quá chậm) và phát cảnh báo quan sát riêng |
-| Cảnh báo và xác nhận tại trạm cảnh báo | Pi gửi trạng thái và sự kiện tới trạm cảnh báo qua MQTT, trạm bật đèn, còi theo bảng ưu tiên; người trực bấm nút để xác nhận, một lần bấm xác nhận mọi cảnh báo đang hiển thị lúc bấm; trạm tự phát hiện mất tín hiệu từ Raspberry Pi và báo cho người trực |
+| Cảnh báo và xác nhận tại trạm cảnh báo | Raspberry Pi gửi trạng thái và sự kiện tới trạm cảnh báo qua MQTT, trạm bật đèn, còi theo bảng ưu tiên; người trực bấm nút để xác nhận, một lần bấm xác nhận mọi cảnh báo đang hiển thị lúc bấm; trạm tự phát hiện mất tín hiệu từ Raspberry Pi và báo cho người trực |
 
 *Nguồn: nhóm thực hiện*
 
@@ -810,7 +810,7 @@ Các yêu cầu phi chức năng được viết thành chỉ tiêu có thể đ
 
 *Nguồn: nhóm thực hiện*
 
-Con số 4 ảnh/giây trong yêu cầu về hiệu năng không phải chọn tùy ý. Nó suy ra từ tham số cửa sổ thời gian (Bảng 2.5): cửa sổ dài 2 giây cần ít nhất 8 ảnh mới được kết luận, tức Pi phải xử lý được ít nhất 8 / 2 = 4 ảnh mỗi giây.
+Mức 4 ảnh/giây trong yêu cầu về hiệu năng không được chọn tùy ý. Mức này được suy ra từ tham số cửa sổ thời gian (Bảng 2.5): cửa sổ dài 2 giây cần ít nhất 8 ảnh mới được kết luận, tức Pi phải xử lý được ít nhất 8 / 2 = 4 ảnh mỗi giây.
 
 ## 2.2 Kiến trúc tổng thể
 
@@ -969,7 +969,7 @@ Khi trình diễn và khi lắp đặt, người vận hành cần thấy Raspbe
 
 Luồng hình dùng định dạng MJPEG: máy chủ gửi liên tiếp các ảnh JPEG trong cùng một phản hồi HTTP, trình duyệt nhận được ảnh nào thì hiện ảnh đó. Máy chủ viết bằng thư viện máy chủ HTTP có sẵn trong Python, không phải cài thêm thư viện.
 
-Yêu cầu quan trọng nhất là luồng hình không được làm chậm việc phát hiện. Vì vậy vòng lặp chính chỉ làm một việc: sau khi cập nhật trạng thái, cất ảnh mới nhất cùng danh sách người và dòng trạng thái vào mô-đun luồng hình, rồi báo cho các luồng đang chờ. Việc vẽ và nén JPEG (chất lượng 70) chạy ở luồng riêng của từng trình duyệt đang xem; khi không ai xem thì không có luồng nào vẽ. Ảnh được đưa sang sau khi trạng thái đã cập nhật, nên chữ trên hình khớp với log của chương trình. Khi camera bị che, vòng lặp không chạy YOLO, nên ảnh trên luồng hình không có khung người. Lỗi ở phía luồng hình không làm dừng chương trình chính: cổng 8080 đang bận thì chương trình chạy tiếp mà không có luồng hình, laptop đóng trang thì chỉ lượt xem đó kết thúc. Luồng hình được bật, tắt và chọn cổng trong file cấu hình. Ảnh hưởng của luồng hình tới tốc độ xử lý được đo cùng với yêu cầu về hiệu năng trên Raspberry Pi.
+Yêu cầu quan trọng nhất là luồng hình không được làm chậm việc phát hiện. Vì vậy vòng lặp chính chỉ làm một việc: sau khi cập nhật trạng thái, cất ảnh mới nhất cùng danh sách người và dòng trạng thái vào mô-đun luồng hình, rồi báo cho các luồng đang chờ. Việc vẽ và nén JPEG (chất lượng 70) chạy ở luồng riêng của từng trình duyệt đang xem; khi không ai xem thì không có luồng nào vẽ. Ảnh được đưa sang sau khi trạng thái đã cập nhật, nên chữ trên hình khớp với log của chương trình. Khi camera bị che, vòng lặp không chạy YOLO, nên ảnh trên luồng hình không có khung người. Lỗi ở phía luồng hình không làm dừng chương trình chính: cổng 8080 đang bận thì chương trình chạy tiếp mà không có luồng hình, laptop đóng trang thì chỉ lượt xem đó kết thúc. Luồng hình được bật, tắt và chọn cổng trong file cấu hình. Ảnh hưởng của luồng hình tới tốc độ xử lý được đo trong phép kiểm chứng yêu cầu về hiệu năng trên Raspberry Pi.
 
 Luồng hình có hai giới hạn. Thứ nhất, luồng hình không yêu cầu mật khẩu, nên mọi máy trong cùng mạng WiFi đều xem được; vì vậy luồng hình chỉ dùng trong mạng nội bộ khi trình diễn và lắp đặt, và được tắt trong cấu hình khi không cần xem. Thứ hai, dòng trạng thái viết không dấu, vì hàm vẽ chữ của OpenCV chỉ vẽ được ký tự ASCII.
 
@@ -1445,7 +1445,7 @@ Chương 2 đã trình bày thiết kế của hệ thống từ yêu cầu tớ
 
 # CHƯƠNG 3: TRIỂN KHAI VÀ ĐÁNH GIÁ HOẠT ĐỘNG HỆ THỐNG
 
-Một hệ thống cảnh báo chỉ có giá trị khi nó hoạt động đúng trong điều kiện thật: camera có thể bị che hoặc rút cáp, router có thể mất điện, Raspberry Pi có thể khởi động lại giữa lúc đang báo động. Các thuật toán chạy đúng trên máy tính chưa đủ để khẳng định điều đó. Vì vậy chương này lắp đặt toàn bộ hệ thống trên phần cứng thật tại một phòng ở, rồi kiểm chứng bốn yêu cầu chức năng và bốn yêu cầu phi chức năng đặt ra ở chương 2 bằng phép đo hoặc phép thử cụ thể. Kết quả cho biết hệ thống đã sẵn sàng tới đâu để dùng ở một nơi thật, và những chỉ tiêu nào còn cần đo thêm.
+Một hệ thống cảnh báo chỉ có giá trị khi nó hoạt động đúng trong điều kiện thật: camera có thể bị che hoặc rút cáp, router có thể mất điện, Raspberry Pi có thể khởi động lại giữa lúc đang báo động. Các thuật toán chạy đúng trên máy tính chưa đủ để khẳng định điều đó. Vì vậy chương này lắp đặt toàn bộ hệ thống trên phần cứng thật tại một phòng ở, rồi kiểm chứng bốn yêu cầu chức năng và bốn yêu cầu phi chức năng đặt ra ở Chương 2 bằng phép đo hoặc phép thử cụ thể. Kết quả cho biết hệ thống đã sẵn sàng tới đâu để dùng ở một nơi thật, và những chỉ tiêu nào còn cần đo thêm.
 
 ## 3.1 Thiết lập hệ thống
 
@@ -1499,7 +1499,7 @@ Nhóm đo điện áp trên trạm cảnh báo bằng đồng hồ vạn năng �
 
 ## 3.2 Hiệu năng trên Raspberry Pi
 
-Phép đo này kiểm chứng yêu cầu về hiệu năng trên Raspberry Pi, đồng thời cho thấy việc phát hiện người chạy được ngay trên Pi. Nhóm chạy mô hình gốc YOLO11n định dạng NCNN, ảnh 320 px, liên tục khoảng 45 phút (2.522 mẫu, mỗi giây một mẫu) trong phòng khoảng 25 °C, ghi số ảnh xử lý mỗi giây, thời gian suy luận, CPU, RAM, nhiệt độ và cờ hạ xung. Kết quả ở Bảng 3.3 và Hình 3.3.
+Phép đo này kiểm chứng yêu cầu về hiệu năng trên Raspberry Pi, đồng thời cho thấy việc phát hiện người được thực hiện ngay trên Pi, không cần gửi ảnh ra ngoài. Nhóm chạy mô hình gốc YOLO11n định dạng NCNN, ảnh 320 px, liên tục khoảng 45 phút (2.522 mẫu, mỗi giây một mẫu) trong phòng khoảng 25 °C, ghi số ảnh xử lý mỗi giây, thời gian suy luận, CPU, RAM, nhiệt độ và cờ hạ xung. Kết quả ở Bảng 3.3 và Hình 3.3.
 
 *Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4*
 
@@ -1594,13 +1594,13 @@ Cả ba seed cao hơn mô hình gốc ở cả bốn chỉ số, recall trung b�
 
 *Nguồn: nhóm thực hiện*
 
-Trên tập test, trung bình 3 seed có recall 0,701 so với 0,791 của mô hình gốc và mAP50 thấp hơn 0,156, nên yêu cầu về tinh chỉnh mô hình không đạt; hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức. Ba seed cho kết quả rất khác nhau: seed 2 có recall khá nhưng báo nhầm nhiều (precision 0,335), seed 0 bỏ sót nhiều, chỉ seed 1 xấp xỉ mô hình gốc. Như vậy, với lượng dữ liệu tự chụp ít (1.757 ảnh, vài người, một số phòng), mô hình tinh chỉnh chưa ổn định giữa các seed và chưa tổng quát được sang phiên mới; kết quả tốt trên val không dự báo đúng kết quả trên test.
+Trên tập test, trung bình 3 seed có recall 0,701 so với 0,791 của mô hình gốc và mAP50 thấp hơn 0,156, nên yêu cầu về tinh chỉnh mô hình chưa đạt; hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức. Ba seed cho kết quả rất khác nhau: seed 2 có recall khá nhưng báo nhầm nhiều (precision 0,335), seed 0 bỏ sót nhiều, chỉ seed 1 xấp xỉ mô hình gốc. Như vậy, với lượng dữ liệu tự chụp ít (1.757 ảnh, vài người, một số phòng), mô hình tinh chỉnh chưa ổn định giữa các seed và chưa tổng quát được sang phiên mới; kết quả tốt trên val không dự báo đúng kết quả trên test.
 
 Phép đánh giá có một số giới hạn. Nhãn hai phiên test được vẽ nháp bằng mô hình gốc rồi sửa tay, nên có thể nghiêng về mô hình gốc; tuy vậy, chênh lệch mAP50 0,156 lớn hơn nhiều so với mức lệch này. Cảnh B gần với góc chụp của một số phiên train. Hai phiên test không có đoạn vắng người ở đầu phiên như quy định, chỉ có 15 ảnh nền, và mỗi phiên gần như chỉ có một người, nên khả năng tổng quát sang người lạ chưa được đo đầy đủ.
 
 ## 3.4 Truyền thông MQTT và trạm cảnh báo
 
-Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, cùng khả năng vẫn cảnh báo khi không có Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.4 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
+Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.4 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
 
 *Hình 3.4: Log của chương trình chính khi che camera rồi đi vào khu 2*
 
@@ -1624,7 +1624,7 @@ Mọi phép thử trong phần này dùng mô hình gốc và cùng bộ tham s�
 
 ### 3.5.1 Độ trễ cảnh báo
 
-Phép đo này kiểm chứng phần độ trễ trong yêu cầu cảnh báo nhanh và ít báo nhầm. Nhóm dán băng dính dọc trên tường đúng ranh giới khu 1 và khu 2, đặt điện thoại sát camera quay video 30 khung hình/giây thấy cả băng dính và đèn đỏ của trạm cảnh báo. Mỗi lượt, một người đi bình thường từ khu 1 sang khu 2. Đọc video từng khung, độ trễ là khoảng thời gian từ lúc giữa thân người qua băng dính tới lúc đèn đỏ sáng, sai số khoảng ±0,07 giây. Kết quả 8 lượt ở Bảng 3.8.
+Phép đo này kiểm chứng chỉ tiêu độ trễ của yêu cầu cảnh báo nhanh và ít báo nhầm. Nhóm dán băng dính dọc trên tường đúng ranh giới khu 1 và khu 2, đặt điện thoại sát camera quay video 30 khung hình/giây thấy cả băng dính và đèn đỏ của trạm cảnh báo. Mỗi lượt, một người đi bình thường từ khu 1 sang khu 2. Đọc video từng khung, độ trễ là khoảng thời gian từ lúc giữa thân người qua băng dính tới lúc đèn đỏ sáng, sai số khoảng ±0,07 giây. Kết quả 8 lượt ở Bảng 3.8.
 
 *Bảng 3.8: Tổng hợp độ trễ cảnh báo*
 
@@ -1642,7 +1642,7 @@ Phép đo này kiểm chứng phần độ trễ trong yêu cầu cảnh báo nh
 
 ### 3.5.2 Chạy liên tục và báo động giả
 
-Phép thử này kiểm chứng phần báo nhầm trong yêu cầu cảnh báo nhanh và ít báo nhầm, đồng thời cho thấy luật cửa sổ thời gian chặn được các lần thấy người thoáng qua. Nhóm cho hệ thống chạy liên tục từ buổi tối tới sau nửa đêm trong phòng bật đèn, sinh hoạt bình thường; mỗi sự kiện được đối chiếu với người trực (Bảng 3.9).
+Phép thử này kiểm chứng chỉ tiêu báo động giả của yêu cầu cảnh báo nhanh và ít báo nhầm, đồng thời cho thấy luật cửa sổ thời gian loại được những lần mô hình chỉ thấy người trong chốc lát. Nhóm cho hệ thống chạy liên tục từ buổi tối tới sau nửa đêm trong phòng bật đèn, sinh hoạt bình thường; mỗi sự kiện được đối chiếu với người trực (Bảng 3.9).
 
 *Bảng 3.9: Kết quả chạy liên tục 6,4 giờ*
 
@@ -1665,7 +1665,7 @@ Ba lần nghi ngờ cho thấy cửa sổ T giây làm đúng việc: mô hình 
 
 ### 3.5.3 Kịch bản sự cố
 
-Phép thử này kiểm chứng yêu cầu hoạt động ổn định khi có sự cố, đồng thời cho thấy việc tự mở lại camera, giám sát camera, xác nhận bằng nút bấm và lưu, khôi phục trạng thái hoạt động đúng trên phần cứng thật. Mỗi kịch bản thử một lần, riêng K4 thử hai lần; chỉ những lần có nhật ký làm bằng chứng mới được ghi nhận (Bảng 3.10).
+Phép thử này kiểm chứng yêu cầu hoạt động ổn định khi có sự cố, đồng thời cho thấy các chức năng tự mở lại camera, giám sát camera, xác nhận bằng nút bấm, lưu và khôi phục trạng thái đều hoạt động đúng trên phần cứng thật. Mỗi kịch bản thử một lần, riêng K4 thử hai lần; chỉ những lần có nhật ký làm bằng chứng mới được ghi nhận (Bảng 3.10).
 
 *Bảng 3.10: Kết quả thử 7 kịch bản sự cố*
 
@@ -1686,7 +1686,7 @@ Cả 8 lần thử đều đạt. Ở K1, khi camera bị che, sự kiện xâm 
 
 ### 3.5.4 Dịch vụ tự chạy và tự khôi phục
 
-Phép thử này kiểm chứng khả năng tự khôi phục khi chương trình bị dừng hoặc bị treo, là phần còn lại của yêu cầu hoạt động ổn định khi có sự cố. Chương trình chính được cài thành dịch vụ của hệ điều hành: tự chạy khi Pi khởi động, tự chạy lại sau 5 giây nếu bị dừng; vòng lặp chính gửi tín hiệu watchdog mỗi 2 giây cùng lúc với heartbeat, quá 15 giây không có tín hiệu thì chương trình bị coi là treo và được chạy lại. Kết quả ở Bảng 3.11.
+Phép thử này kiểm chứng khả năng tự khôi phục khi chương trình bị dừng hoặc bị treo, một chỉ tiêu thuộc yêu cầu hoạt động ổn định khi có sự cố. Chương trình chính được cài thành dịch vụ của hệ điều hành: tự chạy khi Pi khởi động, tự chạy lại sau 5 giây nếu bị dừng; vòng lặp chính gửi tín hiệu watchdog mỗi 2 giây cùng lúc với heartbeat, quá 15 giây không có tín hiệu thì chương trình bị coi là treo và được chạy lại. Kết quả ở Bảng 3.11.
 
 *Bảng 3.11: Kết quả thử dịch vụ tự khôi phục*
 
@@ -1711,9 +1711,9 @@ Bảng 3.12 đối chiếu kết quả thử nghiệm với các yêu cầu ch�
 | **Loại** | **Yêu cầu** | **Kết quả** | **Đánh giá** |
 | --- | --- | --- | --- |
 | Chức năng | Phát hiện người ngay trên Raspberry Pi | 7,47 ảnh/giây trên Pi, ảnh không gửi ra ngoài; chạy liên tục 6,4 giờ; camera tự mở lại 9,48 s sau khi cắm lại cáp (K6) | Đạt |
-| Chức năng | Báo động xâm nhập theo khu cấm | Người vào khu 2, 3 thì báo động; 3 lần nghi ngờ trong 6,4 giờ không gây báo động; người thoáng qua không báo | Đạt |
+| Chức năng | Báo động xâm nhập theo khu cấm | Người vào khu 2, 3 thì báo động; 3 lần nghi ngờ trong 6,4 giờ không gây báo động; người chỉ đi ngang qua không gây báo động | Đạt |
 | Chức năng | Giám sát camera | Che camera và rút cáp đều tạo cảnh báo quan sát (K1, K2, K6) | Đạt |
-| Chức năng | Cảnh báo và xác nhận tại trạm cảnh báo | Chạy đầu cuối (Hình 3.5); một lần bấm xác nhận cả xâm nhập và quan sát (K2); dừng chương trình chính thì trạm chuyển đỏ vàng xen kẽ | Đạt |
+| Chức năng | Cảnh báo và xác nhận tại trạm cảnh báo | Hệ thống chạy đầu cuối (Hình 3.5); một lần bấm xác nhận cả xâm nhập và quan sát (K2); dừng chương trình chính thì trạm chuyển đỏ vàng xen kẽ | Đạt |
 | Phi chức năng | Cảnh báo nhanh và ít báo nhầm | Độ trễ trung bình 1,31 s, 7/8 lượt dưới 2 s, cần ít nhất 59 lượt để kết luận; 0 báo động giả trong 6,4 giờ (không quá khoảng 0,47 lần/giờ, độ tin cậy 95%) | Độ trễ: chưa kết luận; báo nhầm: đã đo |
 | Phi chức năng | Tinh chỉnh mô hình | Đạt cổng val, nhưng trên tập test độc lập trung bình 3 seed có recall 0,701 so với 0,791, mAP50 0,691 so với 0,847 | Chưa đạt |
 | Phi chức năng | Hiệu năng trên Raspberry Pi | 7,47 ảnh/giây riêng mô hình; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung | Đạt |
@@ -1721,21 +1721,21 @@ Bảng 3.12 đối chiếu kết quả thử nghiệm với các yêu cầu ch�
 
 *Nguồn: nhóm thực hiện*
 
-Cả bốn yêu cầu chức năng đều đạt trên phần cứng thật. Về phi chức năng, yêu cầu về hiệu năng trên Raspberry Pi và yêu cầu hoạt động ổn định khi có sự cố đạt. Với yêu cầu cảnh báo nhanh và ít báo nhầm, số báo động giả mỗi giờ đã đo được, nhưng chỉ tiêu độ trễ chưa kết luận được vì số lượt đo ít. Yêu cầu về tinh chỉnh mô hình chưa đạt, nên hệ thống dùng mô hình gốc làm cấu hình chính thức.
+Cả bốn yêu cầu chức năng đều đạt trên phần cứng thật. Trong các yêu cầu phi chức năng, yêu cầu về hiệu năng trên Raspberry Pi và yêu cầu hoạt động ổn định khi có sự cố đều đạt. Với yêu cầu cảnh báo nhanh và ít báo nhầm, tỷ lệ báo động giả đã được đo, còn chỉ tiêu độ trễ chưa kết luận được do số lượt đo còn ít. Yêu cầu về tinh chỉnh mô hình chưa đạt, nên hệ thống dùng mô hình gốc làm cấu hình chính thức.
 
 ## 3.7 Kết luận chương 3
 
-Chương 3 đã lắp đặt hệ thống trên phần cứng thật và kiểm chứng từng yêu cầu. Raspberry Pi 4 chạy YOLO11n NCNN đạt 7,47 ảnh/giây, không hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo, vẫn hoạt động khi mất Internet, broker chặn được thiết bị không có tài khoản. Cả 8 lần thử 7 kịch bản sự cố đều đạt, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây, và chương trình tự khôi phục khi bị dừng hoặc bị treo. Mô hình tinh chỉnh đạt cổng val nhưng không vượt mô hình gốc trên tập test độc lập, nên hệ thống dùng mô hình gốc YOLO11n. Bốn yêu cầu chức năng, yêu cầu về hiệu năng và yêu cầu hoạt động ổn định khi có sự cố đều đạt; số báo động giả đã đo được, chỉ tiêu độ trễ chưa kết luận được, yêu cầu về tinh chỉnh mô hình chưa đạt.
+Chương 3 đã lắp đặt hệ thống trên phần cứng thật và kiểm chứng từng yêu cầu. Raspberry Pi 4 chạy YOLO11n NCNN đạt 7,47 ảnh/giây, không hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo, vẫn hoạt động khi mất Internet, broker chặn được thiết bị không có tài khoản. Cả 8 lần thử 7 kịch bản sự cố đều đạt, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây, và chương trình tự khôi phục khi bị dừng hoặc bị treo. Mô hình tinh chỉnh đạt cổng val nhưng không vượt mô hình gốc trên tập test độc lập, nên hệ thống dùng mô hình gốc YOLO11n. Đối chiếu với các yêu cầu đã đặt ra, cả bốn yêu cầu chức năng cùng hai yêu cầu phi chức năng về hiệu năng và về hoạt động ổn định khi có sự cố đều đạt; tỷ lệ báo động giả đã được đo, chỉ tiêu độ trễ chưa đủ số liệu để kết luận, còn yêu cầu về tinh chỉnh mô hình chưa đạt.
 
 # KẾT LUẬN
 
 Đồ án đã xây dựng hoàn chỉnh một hệ thống giám sát phát hiện người xâm nhập chạy hoàn toàn trong mạng nội bộ. Raspberry Pi 4 đọc hình từ camera USB, phát hiện người bằng YOLO11n định dạng NCNN ở ảnh 320 px, xét người thuộc khu nào trong 4 khu dọc của khung hình, và chỉ báo động khi cửa sổ T giây của một khu cấm có đủ bằng chứng. Pi giữ hai trạng thái độc lập là xâm nhập và quan sát camera, lưu trạng thái ra file để khôi phục sau khi khởi động lại, và gửi trạng thái qua broker Mosquitto chạy ngay trên Pi. Trạm cảnh báo ESP32 bật đèn, còi theo trạng thái Pi gửi, gửi xác nhận khi người trực bấm nút và tự báo khi mất tín hiệu từ Pi. Laptop trong cùng mạng xem được luồng hình có vẽ khu cấm và khung người. Chương trình được cài thành dịch vụ tự chạy khi Pi khởi động, có watchdog để tự chạy lại khi bị treo.
 
-Các kết quả đo trên phần cứng thật với mô hình gốc cho thấy hệ thống đáp ứng phần lớn yêu cầu. Cả bốn yêu cầu chức năng đều đạt khi chạy đầu cuối. Raspberry Pi xử lý trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 8,2 ảnh/giây khi chạy đủ chương trình, kể cả khi bật luồng hình, gấp đôi mức tối thiểu 4 ảnh/giây, không bị hạ xung. Cả 8 lần thử 7 kịch bản sự cố đều đúng, gồm che camera khi đang cảnh báo, mất mạng, khởi động lại Pi, rút cáp camera và mất điện. Hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được thiết bị không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Khi chạy dưới dạng dịch vụ, chương trình bị dừng đột ngột thì tự chạy lại sau khoảng 14 giây, bị treo thì khôi phục sau khoảng 29 giây.
+Các kết quả đo trên phần cứng thật với mô hình gốc cho thấy hệ thống đáp ứng phần lớn yêu cầu. Cả bốn yêu cầu chức năng đều đạt khi hệ thống chạy đầu cuối. Raspberry Pi xử lý trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 8,2 ảnh/giây khi chạy đủ chương trình, kể cả khi bật luồng hình, gấp đôi mức tối thiểu 4 ảnh/giây, không bị hạ xung. Cả 8 lần thử 7 kịch bản sự cố đều đúng, gồm che camera khi đang cảnh báo, mất mạng, khởi động lại Pi, rút cáp camera và mất điện. Hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được thiết bị không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Khi chạy dưới dạng dịch vụ, chương trình bị dừng đột ngột thì tự chạy lại sau khoảng 14 giây, bị treo thì khôi phục sau khoảng 29 giây.
 
 Chạy liên tục 6,4 giờ không có báo động giả nào, tức tỷ lệ báo giả không quá khoảng 0,47 lần mỗi giờ ở độ tin cậy 95%. Độ trễ cảnh báo trung bình 1,31 giây, 7/8 lượt đo dưới 2 giây; số lượt còn ít nên chỉ tiêu 95% số lần dưới 2 giây chưa kết luận được. Phép đo cũng cho thấy độ trễ chủ yếu do luật cửa sổ quyết định, không do tốc độ mô hình.
 
-Về tinh chỉnh mô hình, nhóm dùng 13 phiên dữ liệu tự chụp cùng 2.000 ảnh COCO, tinh chỉnh YOLO11n với 3 seed theo luật viết trước khi huấn luyện, và khóa mô hình trước khi chụp tập test. Mô hình tinh chỉnh vượt mô hình gốc trên val nhưng thua trên tập test độc lập (recall trung bình 0,701 so với 0,791) và không ổn định giữa các seed. Yêu cầu về tinh chỉnh mô hình vì vậy chưa đạt, và hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức.
+Về tinh chỉnh mô hình, nhóm dùng 13 phiên dữ liệu tự chụp cùng 2.000 ảnh COCO, tinh chỉnh YOLO11n với 3 seed theo luật viết trước khi huấn luyện, và khóa mô hình trước khi chụp tập test. Mô hình tinh chỉnh vượt mô hình gốc trên val nhưng thua trên tập test độc lập (recall trung bình 0,701 so với 0,791) và không ổn định giữa các seed. Vì vậy, yêu cầu về tinh chỉnh mô hình chưa đạt, và hệ thống dùng mô hình gốc YOLO11n làm cấu hình chính thức.
 
 Như vậy, các mục tiêu phát hiện người vào khu cấm, cảnh báo qua MQTT trong mạng nội bộ, giám sát camera và đo hiệu năng trên Raspberry Pi 4 đã hoàn thành; chỉ tiêu độ trễ chưa kết luận được; mục tiêu tinh chỉnh tăng recall ở điều kiện khó chưa đạt.
 
