@@ -47,11 +47,11 @@ Trang 2 tự về trang 1 sau 30 giây, hoặc ngay khi có cảnh báo chưa x�
 
 | Nút | Bấm nhanh | Giữ ≥ 0,6 giây |
 | --- | --- | --- |
-| SW1, SW2 | Xác nhận (lúc nhấn) | Xác nhận |
+| SW1 | Xác nhận (lúc nhấn) | Xác nhận |
 | SW4 | Ở trang 1: xác nhận (lúc nhả); ở trang 2: về trang 1 | Đổi trang, không xác nhận |
-| SW3 | Đổi trang (code có sẵn) | – |
+| SW2, SW3 | Dự phòng, firmware không dùng | – |
 
-**SW3 hỏng phần cứng:** bấm không in `SW3 (GPIO32): nhan` ra Serial dù đã bật kéo lên trong chip, nên chỗ đứt ở đường nút–GPIO32 (chân 8 module) hoặc nút–GND, không phải R9. Sửa được mạch thì SW3 tự dùng được, không cần sửa code.
+Từ 15/12 chỉ SW1 và SW4 là nút xác nhận, khớp quyển (mục 2.7.2); trước đó SW2 cũng là ACK và SW3 chuyển trang. Mạch SW3 trên bo vẫn hỏng: bấm không tới GPIO32 (chân 8 module), chỗ đứt ở đường nút–GPIO32 hoặc nút–GND, không phải R9.
 
 ## Nạp code
 
@@ -75,8 +75,8 @@ Cổng COM của mạch CP2102 trên laptop nhóm là `COM9` (xem bằng `pio de
 | --- | --- | --- |
 | Cả màn đầy nhiễu, một dải chữ méo | Dùng thư viện SSD1306 cho màn SH1106 | `OLED_SH1106 1` |
 | Chữ lộn hoặc lật gương | Sai hướng | Chỉnh `OLED_ROTATION`, `OLED_MIRROR_X/Y` (màn trên bo dùng mặc định) |
-| SW3 không đổi trang | Mạch SW3 đứt | Giữ SW4 để đổi trang; đo và nối lại mạch SW3 |
+| SW3 không đổi trang | Mạch SW3 đứt | Giữ SW4 để đổi trang (15/12: SW3 không còn chuyển trang) |
 
 ## Chưa làm
 
-Quyển (chương 2, mục 2.7) vẫn ghi "OLED chưa dùng" và "cả bốn nút cùng làm chức năng xác nhận": cần sửa nếu nhóm đưa màn hình vào quyển.
+Quyển (mục 2.7) đã có phần màn hình và nút SW1, SW4 (15/12); còn phải đối chiếu loại màn (SH1106 1,3"), hai trang và tiêu đề trên màn với firmware này.

@@ -1,6 +1,6 @@
 # esp32 – firmware trạm cảnh báo (Thăng)
 
-PlatformIO + Arduino + PubSubClient + ArduinoJson. Chức năng: kết nối MQTT có LWT (`safecam/alarm01/status`), bật đèn/còi theo `state` của Pi, mất 3 nhịp `hb` (6 giây) thì đỏ vàng xen kẽ và bíp ngắn (đang cảnh báo xâm nhập thì giữ đỏ nháy và còi), SW1, SW2 và SW4 bấm nhanh là ACK (giữ SW4 từ 0,6 giây hoặc bấm SW3 thì chuyển trang OLED; ở trang 2 bấm nhanh SW4 là về trang 1): tắt còi tại chỗ, gửi ACK mỗi giây tới khi thấy mã trong `acked`, mất mạng thì nhớ ACK và gửi khi có mạng lại (K5).
+PlatformIO + Arduino + PubSubClient + ArduinoJson. Chức năng: kết nối MQTT có LWT (`safecam/alarm01/status`), bật đèn/còi theo `state` của Pi, mất 3 nhịp `hb` (6 giây) thì đỏ vàng xen kẽ và bíp ngắn (đang cảnh báo xâm nhập thì giữ đỏ nháy và còi), SW1 và SW4 bấm nhanh là ACK (giữ SW4 từ 0,6 giây thì chuyển trang OLED; ở trang 2 bấm nhanh SW4 là về trang 1; SW2, SW3 để dự phòng): tắt còi tại chỗ, gửi ACK mỗi giây tới khi thấy mã trong `acked`, mất mạng thì nhớ ACK và gửi khi có mạng lại (K5).
 
 Bản tin MQTT, bảng đèn còi: `docs/mqtt.md`. Chân đèn, nút, còi: `hardware/sododaunoi_d.md`.
 

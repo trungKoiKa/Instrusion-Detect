@@ -257,13 +257,13 @@ void onButton()
     Serial.printf("Bam nut: %u ma cho gui\n", (unsigned)ackIds.size());
 }
 
-// SW1, SW2 la ACK luc vua nhan; SW4 xem handleSw4(); SW3 chuyen trang OLED (docs/mqtt.md).
+// SW1 la ACK luc vua nhan; SW4 xem handleSw4(); SW2, SW3 de du phong (docs/mqtt.md).
 // Nut tich cuc muc thap
 void handleButtons()
 {
     static bool lastPressed = false;
     static uint32_t lastChangeMs = 0;
-    bool pressed = digitalRead(BTN_ACK) == LOW || digitalRead(BTN_MUTE) == LOW;
+    bool pressed = digitalRead(BTN_ACK) == LOW;
     uint32_t now = millis();
     if (pressed != lastPressed && now - lastChangeMs > DEBOUNCE_MS)
     {
@@ -391,7 +391,6 @@ void setup()
     mqtt.setBufferSize(512); // mac dinh 256 byte: state dai hon bi bo ma khong bao loi
     Serial.println("alarm01: buoc 6 - nut ACK");
     oledBegin(); // khong co man hinh thi chi in loi, van chay tiep
-    pinMode(BTN_NEXT, INPUT_PULLUP); // SW3: them keo len trong chip (GPIO32 co), phong duong R9 hong
 }
 
 // OLED: doi kieu den dang bat sang kieu man hinh
@@ -466,28 +465,6 @@ void handleSw4()
     }
 }
 
-// SW3: chuyen trang OLED, khong ACK. Chong doi rieng, chi tinh luc vua nhan xuong
-void handlePageButton()
-{
-    static bool lastPressed = false;
-    static uint32_t lastChangeMs = 0;
-    bool pressed = digitalRead(BTN_NEXT) == LOW;
-    uint32_t now = millis();
-    static bool lastRaw = false; // in muc chan moi khi doi, de biet nut co toi chip khong
-    if (pressed != lastRaw)
-    {
-        lastRaw = pressed;
-        Serial.printf("SW3 (GPIO32): %s\n", pressed ? "nhan" : "nha");
-    }
-    if (pressed != lastPressed && now - lastChangeMs > DEBOUNCE_MS)
-    {
-        lastChangeMs = now;
-        lastPressed = pressed;
-        if (pressed)
-            oledNextPage();
-    }
-}
-
 void loop()
 {
     reportWifi();
@@ -497,7 +474,6 @@ void loop()
     sendAcks();      // gui lap ACK moi giay
     decideOutputs(); // chon den/coi: theo Pi hay "mat Pi"
     updateOutputs(); // khong con delay
-    handlePageButton(); // SW3: chuyen trang OLED
     handleSw4();        // SW4: bam nhanh = ACK (o trang 2 thi ve trang 1), giu 0,6 s = chuyen trang
     refreshOled();   // man hinh theo den, ~8 khung/giay
 }
