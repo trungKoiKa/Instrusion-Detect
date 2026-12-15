@@ -9,7 +9,7 @@ import sys
 import docx
 from docx.oxml.ns import qn
 
-HEADINGS = {"Heading1": "#", "Heading2": "##", "Heading3": "###"}
+HEADINGS = {"Heading 1": "#", "Heading 2": "##", "Heading 3": "###"}
 CODE_FONTS = ("Consolas", "Courier New")
 
 
@@ -68,16 +68,18 @@ def render(parts, allow_format=True):
     return "".join(out)
 
 
-def style_of(p):
+def style_of(p, names):
+    """Tên style của đoạn. Tra theo tên vì WPS đổi mã style (Heading1 thành 2) khi lưu file."""
     ppr = p.find(qn("w:pPr"))
     if ppr is None or ppr.find(qn("w:pStyle")) is None:
         return ""
-    return ppr.find(qn("w:pStyle")).get(qn("w:val"))
+    style_id = ppr.find(qn("w:pStyle")).get(qn("w:val"))
+    return names.get(style_id, style_id)
 
 
-def paragraph_md(p):
-    style = style_of(p)
-    if style.startswith("TOC") or style == "Tieudekhongmucluc":
+def paragraph_md(p, names):
+    style = style_of(p, names)
+    if style.lower().startswith("toc") or style == "Tieu de khong muc luc":
         return None  # bỏ mục lục: số trang không có nghĩa trong Markdown
     parts = run_parts(p)
     if style in HEADINGS:
@@ -113,13 +115,15 @@ def table_md(tbl):
 
 
 def main(src, dst):
-    body = docx.Document(src).element.body
+    doc = docx.Document(src)
+    names = {s.style_id: s.name for s in doc.styles}
+    body = doc.element.body
     blocks = [
         f"<!-- Xuất tự động từ word/{os.path.basename(src)} bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->"
     ]
     for el in body.iterchildren():
         if el.tag == qn("w:p"):
-            md = paragraph_md(el)
+            md = paragraph_md(el, names)
         elif el.tag == qn("w:tbl"):
             md = table_md(el)
         else:
