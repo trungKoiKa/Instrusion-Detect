@@ -328,7 +328,9 @@ Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo
 
 Hình 3.4: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5
 
-Hình 3.5: Các bản tin MQTT khi che camera rồi đi vào khu cấm
+Hình 3.5: Log của chương trình chính khi che camera rồi đi vào khu 2 (mô hình v5_seed0)
+
+Hình 3.6: Các bản tin MQTT trong cùng lần thử với Hình 3.5
 
 # LỜI MỞ ĐẦU
 
@@ -1621,9 +1623,15 @@ Bootstrap theo ảnh trên tập s16 (lặp 2.000 lần, khoảng tin cậy 95%)
 
 ## 3.4 Truyền thông MQTT và trạm cảnh báo
 
-Phần này kiểm chứng CN6, CN7, CN9, PCN6 và PCN7. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.5 là các bản tin khi che camera rồi đi vào khu cấm: mỗi khi trạng thái đổi, Pi gửi trạng thái mới kèm sự kiện; bấm nút thì ESP32 gửi bản tin ACK, và Pi gửi lại trạng thái có mã vừa được xác nhận.
+Phần này kiểm chứng CN6, CN7, CN9, PCN6 và PCN7. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.5 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
 
-*Hình 3.5: Các bản tin MQTT khi che camera rồi đi vào khu cấm*
+*Hình 3.5: Log của chương trình chính khi che camera rồi đi vào khu 2 (mô hình v5_seed0)*
+
+*Nguồn: nhóm thực hiện*
+
+Hình 3.6 là các bản tin MQTT trong cùng lần thử với Hình 3.5: mỗi khi trạng thái đổi, Pi gửi trạng thái mới kèm sự kiện; bấm nút thì ESP32 gửi bản tin ACK, và Pi gửi lại trạng thái có mã vừa được xác nhận.
+
+*Hình 3.6: Các bản tin MQTT trong cùng lần thử với Hình 3.5*
 
 *Nguồn: nhóm thực hiện*
 
@@ -1730,7 +1738,7 @@ Bảng 3.12 đối chiếu kết quả thử nghiệm với các yêu cầu ch�
 | CN3 | 4 khu dọc, chọn khu cấm bằng cấu hình | Chạy đầu cuối: người vào khu 2, 3 thì báo động | Đạt |
 | CN4 | Chỉ báo động khi đủ bằng chứng trong cửa sổ thời gian | 3 lần nghi ngờ trong 6,4 giờ không gây báo động; người thoáng qua không báo | Đạt |
 | CN5 | Phát hiện camera không quan sát được, cảnh báo quan sát riêng | Che camera và rút cáp đều tạo cảnh báo quan sát (K1, K2, K6) | Đạt |
-| CN6 | Gửi trạng thái qua MQTT, ESP32 bật đèn, còi theo ưu tiên | Chạy đầu cuối, Hình 3.5 | Đạt |
+| CN6 | Gửi trạng thái qua MQTT, ESP32 bật đèn, còi theo ưu tiên | Chạy đầu cuối, Hình 3.6 | Đạt |
 | CN7 | Một lần bấm xác nhận mọi cảnh báo đang hiển thị | K2: một lần bấm xác nhận cả xâm nhập và quan sát | Đạt |
 | CN8 | Lưu trạng thái, khôi phục cảnh báo chưa xác nhận | K4 (2 lần), K7, thử dịch vụ | Đạt |
 | CN9 | ESP32 tự phát hiện mất tín hiệu từ Pi | Dừng chương trình chính: trạm chuyển đỏ vàng xen kẽ | Đạt |
