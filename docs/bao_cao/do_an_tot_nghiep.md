@@ -80,7 +80,7 @@ Nhóm xin chân thành cảm ơn!
 
 # LỜI CAM ĐOAN
 
-Nhóm xin cam đoan đồ án tốt nghiệp “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32” là kết quả làm việc của nhóm dưới sự hướng dẫn của PGS.TS. Lê Hải Châu. Các số liệu và kết quả trong đồ án do nhóm tự đo trên hệ thống thật và được ghi lại trung thực. Những nội dung tham khảo từ tài liệu khác đều được trích dẫn nguồn. Dữ liệu công khai (COCO) và các thư viện mã nguồn mở (Ultralytics, NCNN, Mosquitto) được dùng theo giấy phép của chúng.
+Nhóm xin cam đoan đồ án tốt nghiệp “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32” là kết quả làm việc của nhóm dưới sự hướng dẫn của PGS.TS. Lê Hải Châu. Các số liệu và kết quả trong đồ án do nhóm tự đo trên hệ thống thật và được ghi lại trung thực. Những nội dung tham khảo từ tài liệu khác đều được trích dẫn nguồn. Dữ liệu công khai và các thư viện mã nguồn mở được dùng theo giấy phép của chúng.
 
 Nếu có gì sai, nhóm xin hoàn toàn chịu trách nhiệm.
 
@@ -96,19 +96,11 @@ Nếu có gì sai, nhóm xin hoàn toàn chịu trách nhiệm.
 
 # TÓM TẮT ĐỒ ÁN
 
-Đồ án thiết kế và xây dựng một hệ thống giám sát phát hiện người xâm nhập chạy hoàn toàn trong mạng nội bộ, không cần Internet. Raspberry Pi 4 đọc ảnh từ camera USB, phát hiện người bằng mô hình học sâu YOLO11n định dạng NCNN ở ảnh 320 điểm ảnh, xác định người thuộc khu nào trong 4 khu dọc của khung hình, và chỉ báo động khi cửa sổ T giây của một khu cấm có đủ số ảnh thấy người. Pi giữ hai trạng thái độc lập là trạng thái xâm nhập và trạng thái quan sát camera, ghi trạng thái ra file theo cách nguyên tử để khôi phục sau khi khởi động lại, và gửi trạng thái qua broker MQTT chạy ngay trên Pi tới một trạm cảnh báo ESP32 do nhóm tự thiết kế bo mạch. Trạm bật đèn, còi theo trạng thái nhận được và gửi xác nhận khi người trực bấm nút.
+Đồ án thiết kế và xây dựng một hệ thống giám sát phát hiện người xâm nhập chạy hoàn toàn trong mạng nội bộ, không cần Internet. Raspberry Pi 4 đọc ảnh từ camera USB, phát hiện người bằng mô hình học sâu YOLO (You Only Look Once), xác định người thuộc khu nào trong 4 khu dọc của khung hình, và chỉ báo động khi cửa sổ T giây của một khu cấm có đủ số ảnh thấy người. Pi giữ hai trạng thái độc lập là trạng thái xâm nhập và trạng thái quan sát camera, ghi trạng thái ra file theo cách nguyên tử để khôi phục sau khi khởi động lại, và gửi trạng thái qua broker MQTT chạy ngay trên Pi tới một trạm cảnh báo ESP32 do nhóm tự thiết kế bo mạch. Trạm bật đèn, còi theo trạng thái nhận được và gửi xác nhận khi người trực bấm nút.
 
-Trên phần cứng thật, Pi xử lý trung bình 7,47 ảnh/giây, không bị hạ xung. Độ trễ cảnh báo trung bình 1,31 giây qua 8 lượt đo. Hệ thống chạy liên tục 6,4 giờ không có báo động giả; 8 lần thử trên 7 kịch bản sự cố (che camera, mất mạng, khởi động lại, rút cáp camera, mất điện) đều cho kết quả đúng; hệ thống vẫn cảnh báo khi router mất Internet. Nhóm cũng tinh chỉnh YOLO11n trên dữ liệu tự thu tại hiện trường; trên tập test độc lập chụp sau khi mô hình đã khóa, mô hình tinh chỉnh không vượt mô hình gốc, nên hệ thống dùng mô hình gốc.
+Thử nghiệm trên phần cứng thật cho thấy Raspberry Pi 4 phát hiện người theo thời gian thực mà không bị quá nhiệt, hệ thống cảnh báo kịp thời khi có người vào khu cấm và không phát sinh báo động giả trong thời gian chạy liên tục. Hệ thống cũng xử lý đúng các tình huống sự cố thường gặp như camera bị che, mất mạng, mất điện và khởi động lại thiết bị, hệ thống vẫn cảnh báo khi router mất Internet. Nhóm cũng tinh chỉnh mô hình YOLO trên dữ liệu tự thu tại hiện trường; trên tập kiểm thử độc lập chụp sau khi mô hình đã khóa, mô hình tinh chỉnh đang không vượt mô hình gốc, nên hệ thống dùng mô hình gốc.
 
 **Từ khóa:** phát hiện người xâm nhập, học sâu, YOLO11n, Raspberry Pi, ESP32, MQTT, xử lý tại biên.
-
-# ABSTRACT
-
-This thesis designs and builds an intrusion detection system that runs entirely on a local network without Internet access. A Raspberry Pi 4 reads frames from a USB camera, detects people with the deep learning model YOLO11n in NCNN format at 320-pixel input, assigns each person to one of four vertical zones of the frame, and raises an alarm only when the T-second window of a restricted zone contains enough frames with a person. The Pi keeps two independent states, intrusion and camera observation, writes them to a file atomically so that they survive a restart, and publishes them through an MQTT broker running on the Pi to an ESP32 alarm station on a board designed by the team. The station drives its lights and buzzer from the received state and sends an acknowledgement when the operator presses a button.
-
-On real hardware, the Pi processes 7.47 frames per second on average, without thermal throttling. The mean alarm latency is 1.31 seconds over 8 trials. The system ran for 6.4 hours without a false alarm; all 8 trials over 7 failure scenarios (camera covered, network loss, restart, camera unplugged, power loss) behaved correctly; the system still raises alarms when the router loses Internet access. The team also fine-tuned YOLO11n on data collected on site; on an independent test set captured after the model was frozen, the fine-tuned model did not outperform the original model, so the system uses the original model.
-
-**Keywords:** intrusion detection, deep learning, YOLO11n, Raspberry Pi, ESP32, MQTT, edge computing.
 
 # MỤC LỤC
 
