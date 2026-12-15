@@ -300,9 +300,13 @@ Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện
 
 Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo
 
-Hình 3.4: Log của chương trình chính khi che camera rồi đi vào khu 2
+Hình 3.4: Box loss trên tập train và tập val khi huấn luyện
 
-Hình 3.5: Các bản tin MQTT trong cùng lần thử với Hình 3.4
+Hình 3.5: Recall và mAP50-95 trên tập val khi huấn luyện
+
+Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2
+
+Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6
 
 # LỜI MỞ ĐẦU
 
@@ -1486,7 +1490,17 @@ Bảng 3.6 là kết quả trên tập val.
 
 *Bảng 3.6: Kết quả trên tập val*
 
-Cả ba seed cao hơn mô hình gốc ở cả bốn chỉ số, recall trung bình 0,791 so với 0,768, nên cổng val đạt; seed 2 được chốt để đưa lên Pi nếu yêu cầu về tinh chỉnh mô hình đạt. Bảng 3.7 là kết quả chạy một lần trên tập test.
+Cả ba seed cao hơn mô hình gốc ở cả bốn chỉ số, recall trung bình 0,791 so với 0,768, nên cổng val đạt; seed 2 được chốt để đưa lên Pi nếu yêu cầu về tinh chỉnh mô hình đạt.
+
+Hình 3.4 và Hình 3.5 là diễn biến của ba lần huấn luyện. Box loss trên tập train tăng nhẹ ở vài epoch đầu rồi giảm dần, còn khoảng 0,83 ở epoch 90 và 0,68 ở epoch 100; bước giảm đột ngột ở epoch 91 là do thư viện tắt phép ghép ảnh (mosaic) trong 10 epoch cuối, làm ảnh huấn luyện dễ hơn. Trong khi đó, box loss trên tập val dao động mạnh, thấp nhất khoảng 1,02–1,04 ở epoch 31, 62 và 46 (lần lượt seed 0, 1, 2), rồi tăng lại, trung bình 1,14–1,16 trong 10 epoch cuối. Train tiếp tục giảm mà val tăng lại là dấu hiệu mô hình bắt đầu quá khớp với tập train.
+
+*Hình 3.4: Box loss trên tập train và tập val khi huấn luyện*
+
+mAP50-95 trên tập val cũng cao nhất đúng ở ba epoch đó, và trọng số ở các epoch này được giữ lại để lập Bảng 3.6. Các đỉnh này chỉ kéo dài vài epoch: trong 100 epoch, số epoch có mAP50-95 cao hơn mô hình gốc của seed 0, 1 và 2 lần lượt là 30, 18 và 20; tới epoch 100, mAP50-95 còn 0,613, 0,615 và 0,602, ngang hoặc thấp hơn mức 0,613 của mô hình gốc. Recall ở epoch 100 vẫn cao hơn mô hình gốc (0,781–0,812 so với 0,768) nhưng dao động nhiều giữa các epoch. Vì vậy, mức hơn mô hình gốc trên tập val một phần đến từ việc chọn epoch tốt nhất trên chính tập này, và phải kiểm tra lại trên tập test.
+
+*Hình 3.5: Recall và mAP50-95 trên tập val khi huấn luyện*
+
+Bảng 3.7 là kết quả chạy một lần trên tập test.
 
 | **Mô hình** | **P** | **R** | **mAP50** | **mAP50-95** |
 | --- | --- | --- | --- | --- |
@@ -1504,13 +1518,13 @@ Phép đánh giá có một số giới hạn. Nhãn hai phiên test được v�
 
 ## 3.4 Truyền thông MQTT và trạm cảnh báo
 
-Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.4 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
+Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.6 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
 
-*Hình 3.4: Log của chương trình chính khi che camera rồi đi vào khu 2*
+*Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2*
 
-Hình 3.5 là các bản tin MQTT trong cùng lần thử với Hình 3.4: mỗi khi trạng thái đổi, Pi gửi trạng thái mới kèm sự kiện; bấm nút thì ESP32 gửi bản tin ACK, và Pi gửi lại trạng thái có mã vừa được xác nhận.
+Hình 3.7 là các bản tin MQTT trong cùng lần thử với Hình 3.6: mỗi khi trạng thái đổi, Pi gửi trạng thái mới kèm sự kiện; bấm nút thì ESP32 gửi bản tin ACK, và Pi gửi lại trạng thái có mã vừa được xác nhận.
 
-*Hình 3.5: Các bản tin MQTT trong cùng lần thử với Hình 3.4*
+*Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6*
 
 **Chạy đầu cuối.** Với mô hình gốc, người đi vào khu 2 hoặc 3 làm trạm cảnh báo nháy đỏ và còi kêu; bấm nút thì sự kiện được xác nhận; người rời khu thì đèn về xanh. Người chỉ thoáng qua khu cấm thì hệ thống lên trạng thái nghi ngờ rồi về bình thường, không báo động. Che camera làm đèn vàng nháy, xác nhận thì vàng sáng, bỏ che thì về xanh. Dừng chương trình chính làm trạm cảnh báo chuyển sang đỏ và vàng xen kẽ, báo mất tín hiệu từ Pi.
 
@@ -1601,7 +1615,7 @@ Khi Pi đang chạy, chương trình sẵn sàng sau khoảng 9 giây kể từ 
 | Chức năng | Phát hiện người ngay trên Raspberry Pi | 7,47 ảnh/giây trên Pi, ảnh không gửi ra ngoài; chạy liên tục 6,4 giờ; camera tự mở lại 9,48 s sau khi cắm lại cáp (K6) | Đạt |
 | Chức năng | Báo động xâm nhập theo khu cấm | Người vào khu 2, 3 thì báo động; 3 lần nghi ngờ trong 6,4 giờ không gây báo động; người chỉ đi ngang qua không gây báo động | Đạt |
 | Chức năng | Giám sát camera | Che camera và rút cáp đều tạo cảnh báo quan sát (K1, K2, K6) | Đạt |
-| Chức năng | Cảnh báo và xác nhận tại trạm cảnh báo | Hệ thống chạy đầu cuối (Hình 3.5); một lần bấm xác nhận cả xâm nhập và quan sát (K2); dừng chương trình chính thì trạm chuyển đỏ vàng xen kẽ | Đạt |
+| Chức năng | Cảnh báo và xác nhận tại trạm cảnh báo | Hệ thống chạy đầu cuối (Hình 3.7); một lần bấm xác nhận cả xâm nhập và quan sát (K2); dừng chương trình chính thì trạm chuyển đỏ vàng xen kẽ | Đạt |
 | Phi chức năng | Cảnh báo nhanh và ít báo nhầm | Độ trễ trung bình 1,31 s, 7/8 lượt dưới 2 s, cần ít nhất 59 lượt để kết luận; 0 báo động giả trong 6,4 giờ (không quá khoảng 0,47 lần/giờ, độ tin cậy 95%) | Độ trễ: chưa kết luận; báo nhầm: đã đo |
 | Phi chức năng | Tinh chỉnh mô hình | Đạt cổng val, nhưng trên tập test độc lập trung bình 3 seed có recall 0,701 so với 0,791, mAP50 0,691 so với 0,847 | Chưa đạt |
 | Phi chức năng | Hiệu năng trên Raspberry Pi | 7,47 ảnh/giây riêng mô hình; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung | Đạt |
