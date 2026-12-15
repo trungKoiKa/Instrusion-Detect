@@ -717,7 +717,7 @@ ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Esp
 
 Firmware của trạm cảnh báo được viết bằng Arduino framework, cách lập trình ESP32 phổ biến bên cạnh bộ công cụ ESP-IDF của Espressif. Nhóm dùng Arduino framework trên nền PlatformIO vì mã ngắn gọn hơn và dùng được sẵn hai thư viện đồ án cần là PubSubClient cho MQTT và ArduinoJson cho định dạng JSON.
 
-Khi thiết kế mạch trạm cảnh báo, nhóm dựa trên một số đặc điểm phần cứng của ESP32. Mức logic của ESP32 là 3,3 V [10] nên LED, nút bấm và màn hình trên bo đều dùng nguồn 3,3 V từ IC ổn áp. Chân GPIO chỉ cấp được dòng nhỏ, đủ cho LED, nên còi 5 V được đóng cắt qua transistor Q1. Hai nút SW1, SW2 nối vào GPIO34 và GPIO35, là các chân chỉ dùng làm đầu vào và không có điện trở kéo lên bên trong, nên có thêm điện trở kéo lên ngoài R7, R8. Chân GPIO0 quyết định chế độ nạp chương trình lúc khởi động nên được kéo lên bằng R3 và nối với nút FLASH.
+Khi thiết kế mạch trạm cảnh báo, nhóm dựa trên một số đặc điểm phần cứng của ESP32. Mức logic của ESP32 là 3,3 V [9] nên LED, nút bấm và màn hình trên bo đều dùng nguồn 3,3 V từ IC ổn áp. Chân GPIO chỉ cấp được dòng nhỏ, đủ cho LED, nên còi 5 V được đóng cắt qua transistor Q1. Hai nút SW1, SW2 nối vào GPIO34 và GPIO35, là các chân chỉ dùng làm đầu vào và không có điện trở kéo lên bên trong, nên có thêm điện trở kéo lên ngoài R7, R8. Chân GPIO0 quyết định chế độ nạp chương trình lúc khởi động nên được kéo lên bằng R3 và nối với nút FLASH.
 
 Trong hệ thống, ESP32 không cần năng lực tính toán lớn. Trạm cảnh báo chỉ nhận trạng thái từ Raspberry Pi qua MQTT, bật đèn và còi tương ứng, đọc nút bấm và gửi xác nhận. ESP32 phù hợp cho vai trò này nhờ có WiFi tích hợp, đủ chân cho 3 đèn, 1 còi, 4 nút, khởi động nhanh và tiêu thụ ít điện năng.
 
@@ -1625,6 +1625,4 @@ Hệ thống dùng camera quan sát con người và đưa ra cảnh báo an nin
 
 [8] Gareth Halfacree, *The Official Raspberry Pi Beginner's Guide*, 4th ed., Raspberry Pi Press, 2020.
 
-[9] Agus Kurniawan, *Internet of Things Projects with ESP32*, Packt Publishing, 2019.
-
-[10] Espressif Systems, *ESP32 Series Datasheet*, https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf.
+[9] Espressif Systems, *ESP32 Series Datasheet*, https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf.
