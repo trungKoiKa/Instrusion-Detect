@@ -700,6 +700,8 @@ ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Esp
 
 *Hình 1.7: Module ESP-32S dùng trong trạm cảnh báo*
 
+*Nguồn: nhóm thực hiện*
+
 Firmware của trạm cảnh báo được viết bằng Arduino framework trên nền PlatformIO thay vì bộ công cụ ESP-IDF của Espressif [4]. Nhóm chọn Arduino framework vì mã ngắn gọn hơn và dùng được sẵn hai thư viện đồ án cần là PubSubClient cho MQTT và ArduinoJson cho định dạng JSON.
 
 Khi thiết kế bo cảnh báo, nhóm dựa trên một số đặc điểm phần cứng của ESP32. Mức logic của ESP32 là 3,3 V nên LED, nút bấm và màn hình trên bo đều dùng nguồn 3,3 V từ IC ổn áp. Chân GPIO chỉ cấp được dòng nhỏ, đủ cho LED, nên còi 5 V được đóng cắt qua transistor Q1. Hai nút SW1, SW2 nối vào GPIO34 và GPIO35, là các chân chỉ dùng làm đầu vào và không có điện trở kéo lên bên trong, nên có thêm điện trở kéo lên ngoài R7, R8. Chân GPIO0 quyết định chế độ nạp chương trình lúc khởi động nên được kéo lên bằng R3 và nối với nút FLASH (mục 2.7).
