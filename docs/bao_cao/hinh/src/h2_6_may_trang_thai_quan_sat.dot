@@ -1,0 +1,21 @@
+// Hình 2.6: máy trạng thái quan sát camera
+digraph G {
+  graph [fontname="Times-Roman", fontsize=14, dpi=300, rankdir=TB, nodesep=2.2, ranksep=1.3, pad=0.2,
+         labelloc=b, labeljust=l,
+         label="\nGhi chú: nhìn được = có ảnh mới, độ chi tiết ≥ 25 và cửa sổ mọi khu cấm đủ ảnh.\lMất quan sát không tự tắt khi camera nhìn lại được: phải có ACK.\l"];
+  node  [shape=box, style="rounded,filled", color="#222222", penwidth=1.3, fontname="Times-Roman", fontsize=15, width=1.8, height=0.75];
+  edge  [color="#222222", penwidth=1.2, arrowsize=0.8, fontname="Times-Roman", fontsize=13];
+
+  ok         [label="Tốt\n(ok)",                                fillcolor="#E3F0E6"];
+  suspect    [label="Nghi lỗi\n(suspect)",                      fillcolor="#FDF5DC"];
+  lost_acked [label="Mất quan sát,\nđã xác nhận\n(lost_acked)", fillcolor="#FDF5DC"];
+  lost       [label="Mất quan sát\n(lost)",                     fillcolor="#F9E9B8"];
+  {rank=same; ok; suspect;}
+  {rank=same; lost_acked; lost;}
+
+  ok -> suspect         [label="lượt không nhìn được"];
+  suspect -> ok         [label="nhìn lại được"];
+  suspect -> lost       [label="    lỗi liên tục ≥ 5 s\n    mở sự kiện O"];
+  lost_acked -> lost    [label="ACK đúng mã", dir=back];
+  ok -> lost_acked      [label="    nhìn lại được", dir=back];
+}

@@ -1,0 +1,39 @@
+// Hình 2.1: sơ đồ khối hệ thống
+digraph G {
+  graph [fontname="Times-Roman", dpi=300, rankdir=TB, nodesep=0.25, ranksep=0.45, pad=0.2, newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#EEF1F6", color="#222222", penwidth=1.3, fontname="Times-Roman", fontsize=17, width=1.2, height=0.6, margin="0.08,0.06"];
+  edge  [color="#222222", penwidth=1.2, arrowsize=0.8, fontname="Times-Roman", fontsize=16];
+
+  cam [label="Webcam\nC270"];
+  subgraph cluster_pi {
+    label="Raspberry Pi 4"; fontsize=18; fontname="Times-Bold"; fontcolor="#2B5A8A";
+    color="#2B5A8A"; penwidth=1.6; style=rounded; margin=14;
+    read   [label="Luồng đọc\ncamera"];
+    yolo   [label="YOLO11n\nNCNN"];
+    zones  [label="4 khu dọc,\ncửa sổ T"];
+    obs    [label="Giám sát\ncamera"];
+    state  [label="Hai trạng thái:\nxâm nhập, quan sát", fillcolor="#FCF0E1", width=1.9];
+    save   [label="Lưu\nstate.json"];
+    client [label="MQTT client\npaho-mqtt"];
+    broker [label="Broker\nMosquitto", fillcolor="#E3ECF7"];
+  }
+  router [label="Router\nWiFi"];
+  esp    [label="Trạm ESP32:\n3 đèn, còi, 4 nút", fillcolor="#FBE7E4"];
+  laptop [label="Laptop\n(khi thử)", fillcolor=white];
+
+  {rank=same; cam; read; yolo; zones;}
+  {rank=same; obs; state;}
+  {rank=same; save; client; broker; router;}
+  esp; laptop;
+
+  cam -> read [label=" USB "];
+  read -> yolo -> zones;
+  zones -> state;
+  read -> obs -> state;
+  state -> save;
+  state -> client;
+  client -> broker [dir=both];
+  broker -> router [dir=both, label=" WiFi "];
+  router -> esp [dir=both, label=" WiFi"];
+  router -> laptop [dir=both, style=dashed];
+}
