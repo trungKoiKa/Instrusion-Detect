@@ -8,7 +8,7 @@
 
 **ĐỒ ÁN TỐT NGHIỆP**
 
-**XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
+**THIẾT KẾ HỆ THỐNG GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO ỨNG DỤNG HỌC SÂU TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
 
 ***Giảng viên hướng dẫn*** ***: PGS.TS. Lê Hải Châu***
 
@@ -30,7 +30,7 @@
 
 **ĐỒ ÁN TỐT NGHIỆP**
 
-**Đề tài: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
+**Đề tài: THIẾT KẾ HỆ THỐNG GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO ỨNG DỤNG HỌC SÂU TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
 
 **Giảng viên hướng dẫn** **: PGS.TS. Lê Hải Châu**
 
@@ -46,7 +46,7 @@
 
 # LỜI CẢM ƠN
 
-Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
+Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
 
 Trước hết, nhóm xin gửi lời cảm ơn chân thành tới PGS.TS. Lê Hải Châu, người đã trực tiếp hướng dẫn và góp ý cho nhóm trong suốt quá trình thực hiện đồ án.
 
@@ -65,6 +65,38 @@ Nhóm xin chân thành cảm ơn!
 *Hoàng Trung Anh*
 
 *Nguyễn Nhật Thăng*
+
+# LỜI CAM ĐOAN
+
+Nhóm xin cam đoan đồ án tốt nghiệp “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32” là kết quả làm việc của nhóm dưới sự hướng dẫn của PGS.TS. Lê Hải Châu. Các số liệu và kết quả trong đồ án do nhóm tự đo trên hệ thống thật và được ghi lại trung thực. Những nội dung tham khảo từ tài liệu khác đều được trích dẫn nguồn. Dữ liệu công khai (COCO, WiseNET) và các thư viện mã nguồn mở (Ultralytics, NCNN, Mosquitto) được dùng theo giấy phép của chúng.
+
+Nếu có gì sai, nhóm xin hoàn toàn chịu trách nhiệm.
+
+*Hà Nội, ngày … tháng 12 năm 2026*
+
+**ĐẠI DIỆN NHÓM SINH VIÊN**
+
+*(ký, họ tên)*
+
+*Hoàng Trung Anh*
+
+*Nguyễn Nhật Thăng*
+
+# TÓM TẮT ĐỒ ÁN
+
+Đồ án thiết kế và xây dựng một hệ thống giám sát phát hiện người xâm nhập chạy hoàn toàn trong mạng nội bộ, không cần Internet. Raspberry Pi 4 đọc ảnh từ camera USB, phát hiện người bằng mô hình học sâu YOLO11n định dạng NCNN ở ảnh 320 điểm ảnh, xác định người thuộc khu nào trong 4 khu dọc của khung hình, và chỉ báo động khi cửa sổ T giây của một khu cấm có đủ số ảnh thấy người. Pi giữ hai trạng thái độc lập là trạng thái xâm nhập và trạng thái quan sát camera, ghi trạng thái ra file theo cách nguyên tử để khôi phục sau khi khởi động lại, và gửi trạng thái qua broker MQTT chạy ngay trên Pi tới một trạm cảnh báo ESP32 do nhóm tự thiết kế bo mạch. Trạm bật đèn, còi theo trạng thái nhận được và gửi xác nhận khi người trực bấm nút.
+
+Trên phần cứng thật, Pi xử lý trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 8,2 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Độ trễ cảnh báo trung bình 1,31 giây qua 8 lượt đo. Hệ thống chạy liên tục 6,4 giờ không có báo động giả; 8 lần thử trên 7 kịch bản sự cố (che camera, mất mạng, khởi động lại, rút cáp camera, mất điện) đều cho kết quả đúng; hệ thống vẫn cảnh báo khi router mất Internet. Nhóm cũng tinh chỉnh YOLO11n qua năm vòng trên dữ liệu tự thu tại hiện trường; theo luật chọn viết trước, mô hình tinh chỉnh chưa vượt mô hình gốc, nên hệ thống dùng mô hình gốc.
+
+**Từ khóa:** phát hiện người xâm nhập, học sâu, YOLO11n, Raspberry Pi, ESP32, MQTT, xử lý tại biên.
+
+# ABSTRACT
+
+This thesis designs and builds an intrusion detection system that runs entirely on a local network without Internet access. A Raspberry Pi 4 reads frames from a USB camera, detects people with the deep learning model YOLO11n in NCNN format at 320-pixel input, assigns each person to one of four vertical zones of the frame, and raises an alarm only when the T-second window of a restricted zone contains enough frames with a person. The Pi keeps two independent states, intrusion and camera observation, writes them to a file atomically so that they survive a restart, and publishes them through an MQTT broker running on the Pi to an ESP32 alarm station on a board designed by the team. The station drives its lights and buzzer from the received state and sends an acknowledgement when the operator presses a button.
+
+On real hardware, the Pi processes 7.47 frames per second on average when running the model alone and about 8.2 frames per second with the full program, without thermal throttling. The mean alarm latency is 1.31 seconds over 8 trials. The system ran for 6.4 hours without a false alarm; all 8 trials over 7 failure scenarios (camera covered, network loss, restart, camera unplugged, power loss) behaved correctly; the system still raises alarms when the router loses Internet access. The team also fine-tuned YOLO11n in five rounds on data collected on site; under the selection rule written in advance, the fine-tuned model did not outperform the original model, so the system uses the original model.
+
+**Keywords:** intrusion detection, deep learning, YOLO11n, Raspberry Pi, ESP32, MQTT, edge computing.
 
 # MỤC LỤC
 
@@ -98,17 +130,17 @@ Nhóm xin chân thành cảm ơn!
 | CN | – | Yêu cầu chức năng (mã yêu cầu trong Bảng 2.1) |
 | CNN | Convolutional Neural Network | Mạng nơ-ron tích chập |
 | CoAP | Constrained Application Protocol | Giao thức ứng dụng cho thiết bị hạn chế tài nguyên |
-| COCO | Common Objects in Context | Bộ dữ liệu ảnh COCO của Microsoft |
+| COCO | Common Objects in Context | Bộ dữ liệu ảnh có nhãn của Microsoft cho phát hiện đối tượng |
 | CPU | Central Processing Unit | Bộ xử lý trung tâm |
 | CSV | Comma-Separated Values | Định dạng tệp giá trị phân tách bằng dấu phẩy |
-| CVAT | Computer Vision Annotation Tool | Công cụ gán nhãn ảnh CVAT |
+| CVAT | Computer Vision Annotation Tool | Công cụ mã nguồn mở để gán nhãn ảnh và video |
 | DAC | Digital-to-Analog Converter | Bộ chuyển đổi số sang tương tự |
 | DC | Direct Current | Dòng điện một chiều |
 | DTR | Data Terminal Ready | Tín hiệu đầu cuối sẵn sàng (cổng nối tiếp) |
 | ESP-IDF | Espressif IoT Development Framework | Bộ công cụ phát triển của Espressif |
 | F1 | F1 score | Điểm F1, trung bình điều hòa của precision và recall |
-| FN | False Negative | Bỏ sót |
-| FP | False Positive | Dự đoán sai |
+| FN | False Negative | Âm tính giả: người thật bị bỏ sót |
+| FP | False Positive | Dương tính giả: khung báo là người nhưng không khớp người thật |
 | FPN | Feature Pyramid Network | Mạng kim tự tháp đặc trưng |
 | FPS | Frames Per Second | Số khung hình (ảnh) xử lý mỗi giây |
 | GFLOPs | Giga Floating-point Operations | Tỷ phép tính dấu phẩy động |
@@ -123,15 +155,14 @@ Nhóm xin chân thành cảm ơn!
 | IoT | Internet of Things | Internet vạn vật |
 | IoU | Intersection over Union | Tỷ lệ giao trên hợp |
 | IP | Internet Protocol | Giao thức Internet |
-| JPEG | Joint Photographic Experts Group | Chuẩn nén ảnh JPEG |
-| JSON | JavaScript Object Notation | Định dạng dữ liệu JSON |
+| JPEG | Joint Photographic Experts Group | Chuẩn nén ảnh có tổn hao |
+| JSON | JavaScript Object Notation | Định dạng văn bản biểu diễn dữ liệu có cấu trúc |
 | LED | Light-Emitting Diode | Đi-ốt phát quang |
 | LWT | Last Will and Testament | Di chúc (bản tin báo thiết bị mất kết nối) |
 | mAP | Mean Average Precision | Trung bình AP của các lớp |
-| MJPEG | Motion JPEG | Luồng hình gồm các ảnh JPEG gửi liên tiếp |
-| MJPG | Motion JPEG | Định dạng video nén từng khung hình theo JPEG |
+| MJPEG | Motion JPEG | Định dạng video nén từng khung hình thành ảnh JPEG (còn viết là MJPG); luồng hình gửi liên tiếp các ảnh JPEG |
 | MLP | Multilayer Perceptron | Mạng nơ-ron nhiều lớp |
-| MQTT | Message Queuing Telemetry Transport | Giao thức truyền bản tin MQTT |
+| MQTT | Message Queuing Telemetry Transport | Giao thức truyền bản tin nhẹ theo mô hình xuất bản/đăng ký |
 | NMS | Non-Maximum Suppression | Triệt tiêu không cực đại |
 | NPN | Negative–Positive–Negative | Loại transistor lưỡng cực NPN |
 | NTP | Network Time Protocol | Giao thức đồng bộ thời gian mạng |
@@ -156,7 +187,7 @@ Nhóm xin chân thành cảm ơn!
 | SVM | Support Vector Machine | Máy vectơ hỗ trợ |
 | TCP | Transmission Control Protocol | Giao thức điều khiển truyền vận |
 | TLS | Transport Layer Security | Bảo mật tầng giao vận |
-| TP | True Positive | Dự đoán đúng |
+| TP | True Positive | Dương tính thật: khung báo là người và khớp một người thật |
 | UART | Universal Asynchronous Receiver-Transmitter | Bộ thu phát nối tiếp không đồng bộ |
 | UDP | User Datagram Protocol | Giao thức gói dữ liệu người dùng |
 | USB | Universal Serial Bus | Chuẩn kết nối nối tiếp đa năng |
@@ -289,9 +320,9 @@ Hình 2.11: Sơ đồ nguyên lý bo cảnh báo ESP32
 
 Hình 2.12: Mạch in trạm cảnh báo dạng 3D trên EasyEDA
 
-Hình 2.13: Sơ đồ chân module ESP-32S (vẽ lại theo [9])
+Hình 2.13: Sơ đồ chân module ESP-32S (vẽ lại theo datasheet của Ai-Thinker)
 
-Hình 2.14: Sơ đồ chân các linh kiện trên bo cảnh báo (vẽ lại theo [6], [7], [8])
+Hình 2.14: Sơ đồ chân các linh kiện trên bo cảnh báo (vẽ lại theo datasheet của từng linh kiện)
 
 Hình 2.15: Lưu đồ vòng lặp firmware ESP32
 
@@ -333,7 +364,7 @@ Danh sách đầy đủ các yêu cầu và cách kiểm chứng từng yêu c�
 
 - **Chương 1:** Tổng quan về kiến trúc IoT, học máy và nền tảng Raspberry Pi và ESP32. Kiến thức nền về IoT, giao thức MQTT, học sâu, mô hình YOLO và phần cứng sử dụng.
 
-- **Chương 2:** Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32. Yêu cầu và thiết kế chi tiết từng khối của hệ thống.
+- **Chương 2:** Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32. Yêu cầu và thiết kế chi tiết từng khối của hệ thống.
 
 - **Chương 3:** Triển khai và đánh giá hoạt động hệ thống. Triển khai trên phần cứng thật, kết quả đo và đối chiếu với các chỉ tiêu.
 
@@ -347,7 +378,7 @@ Chương này trình bày các kiến thức nền mà hệ thống của nhóm 
 
 Camera giám sát được lắp đặt rộng rãi ở nhà ở, văn phòng, kho bãi và các khu vực cần bảo vệ. Phần lớn hệ thống camera hiện nay vẫn hoạt động theo kiểu ghi hình và hiển thị: camera quay liên tục, hình ảnh được lưu lại hoặc đưa lên màn hình, còn việc phát hiện có người lạ hay không do con người đảm nhận.
 
-Cách làm này có ba hạn chế. Thứ nhất, hệ thống phụ thuộc hoàn toàn vào sự chú ý của người theo dõi. Một người trực phải nhìn nhiều màn hình trong nhiều giờ sẽ mệt mỏi và dễ bỏ sót những sự kiện chỉ kéo dài vài giây. Thứ hai, khi không có người trực, đoạn ghi hình chỉ có giá trị tra cứu sau khi sự việc đã xảy ra, không giúp ngăn chặn kịp thời. Thứ ba, nếu hình ảnh được truyền liên tục lên máy chủ ở xa để xử lý, hệ thống tiêu tốn nhiều băng thông và ngừng cảnh báo khi mất kết nối Internet.
+Cách làm này có ba hạn chế. Thứ nhất, hệ thống phụ thuộc hoàn toàn vào sự chú ý của người theo dõi. Một người trực phải nhìn nhiều màn hình trong nhiều giờ sẽ mệt mỏi và dễ bỏ sót những sự kiện chỉ kéo dài vài giây. Thứ hai, khi không có người trực, đoạn ghi hình chỉ có giá trị tra cứu sau khi sự việc đã xảy ra, không giúp ngăn chặn kịp thời. Thứ ba, nếu hình ảnh được truyền liên tục lên máy chủ ở xa để xử lý, hệ thống tiêu tốn nhiều băng thông và ngừng cảnh báo khi mất kết nối Internet [1].
 
 Bài toán của đồ án là tự động hóa bước phát hiện: hệ thống tự nhận ra khi có người đi vào một vùng cấm trong khung hình, phát cảnh báo bằng đèn và còi tại chỗ người trực, và chờ người trực xác nhận đã biết. Việc xử lý diễn ra ngay tại chỗ, không phụ thuộc vào Internet.
 
@@ -355,13 +386,13 @@ Bài toán của đồ án là tự động hóa bước phát hiện: hệ th�
 
 Có bốn nhóm giải pháp thường gặp cho bài toán phát hiện người xâm nhập.
 
-Cảm biến hồng ngoại thụ động (PIR). Cảm biến PIR phát hiện sự thay đổi bức xạ hồng ngoại khi có vật thể ấm di chuyển trong vùng quan sát. Cảm biến rẻ, tiêu thụ ít điện năng và dễ lắp đặt. Tuy nhiên PIR không phân biệt được người với vật nuôi hay luồng khí nóng, không cho biết người ở vị trí nào trong vùng quan sát, và không phát hiện được người đứng yên.
+Cảm biến hồng ngoại thụ động (PIR). Cảm biến PIR phát hiện sự thay đổi bức xạ hồng ngoại khi có vật thể ấm di chuyển trong vùng quan sát. Cảm biến rẻ, tiêu thụ ít điện năng và dễ lắp đặt. Tuy nhiên PIR không phân biệt được người với vật nuôi hay luồng khí nóng, không cho biết người ở vị trí nào trong vùng quan sát, và không phát hiện được người đứng yên [1].
 
 Camera có người trực. Đây là cách làm truyền thống đã nêu ở mục 1.1.1. Con người phân biệt đối tượng rất tốt, nhưng chi phí nhân lực cao và chất lượng giám sát giảm theo thời gian trực.
 
-Camera thông minh xử lý trên đám mây. Camera gửi hình ảnh lên máy chủ đám mây, tại đó các mô hình học sâu phát hiện người và gửi thông báo về điện thoại. Giải pháp này cho độ chính xác cao nhờ dùng mô hình lớn, nhưng cần đường truyền Internet ổn định, có độ trễ do truyền dữ liệu đi xa, và đưa hình ảnh trong nhà ra ngoài, gây lo ngại về quyền riêng tư.
+Camera thông minh xử lý trên đám mây. Camera gửi hình ảnh lên máy chủ đám mây, tại đó các mô hình học sâu phát hiện người và gửi thông báo về điện thoại. Giải pháp này cho độ chính xác cao nhờ dùng mô hình lớn, nhưng cần đường truyền Internet ổn định, có độ trễ do truyền dữ liệu đi xa, và đưa hình ảnh trong nhà ra ngoài, gây lo ngại về quyền riêng tư [1].
 
-Phát hiện bằng học sâu tại biên. Mô hình học sâu chạy ngay trên một thiết bị nhúng đặt cạnh camera. Hình ảnh không rời khỏi thiết bị, cảnh báo được phát qua mạng nội bộ. Khó khăn chính là thiết bị nhúng có năng lực tính toán hạn chế, nên phải dùng mô hình nhỏ và tối ưu cách chạy.
+Phát hiện bằng học sâu tại biên. Mô hình học sâu chạy ngay trên một thiết bị nhúng đặt cạnh camera. Hình ảnh không rời khỏi thiết bị, cảnh báo được phát qua mạng nội bộ. Khó khăn chính là thiết bị nhúng có năng lực tính toán hạn chế, nên phải dùng mô hình nhỏ và tối ưu cách chạy [1].
 
 *Bảng 1.1: So sánh các giải pháp phát hiện người xâm nhập*
 
@@ -396,13 +427,13 @@ Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết b
 
 *Nguồn: nhóm vẽ theo [1]*
 
-Đối chiếu với hệ thống của đồ án: camera USB là thiết bị cảm nhận; đèn, còi và nút bấm trên trạm ESP32 là bộ chấp hành và giao diện với người trực; mạng WiFi nội bộ cùng giao thức MQTT thuộc lớp mạng; Raspberry Pi vừa xử lý hình ảnh, vừa giữ trạng thái và chạy broker MQTT, tức đảm nhận lớp xử lý ngay tại hiện trường.
+Đối chiếu với hệ thống của đồ án: camera USB là thiết bị cảm nhận; đèn, còi và nút bấm trên trạm ESP32 là bộ chấp hành và giao diện với người trực; mạng WiFi nội bộ cùng giao thức MQTT thuộc lớp mạng; Raspberry Pi vừa xử lý hình ảnh, vừa giữ trạng thái và chạy broker MQTT, tức đảm nhận lớp xử lý ngay tại hiện trường [1].
 
 ### 1.2.2 Điện toán đám mây và xử lý tại biên
 
-Trong mô hình điện toán đám mây, dữ liệu từ thiết bị được gửi về trung tâm dữ liệu ở xa để lưu trữ và xử lý. Mô hình này có năng lực tính toán gần như không giới hạn và dễ quản lý tập trung. Đổi lại, mọi dữ liệu phải đi qua Internet, nên độ trễ phụ thuộc vào đường truyền, chi phí băng thông tăng theo lượng dữ liệu, và hệ thống ngừng hoạt động khi mất kết nối.
+Trong mô hình điện toán đám mây, dữ liệu từ thiết bị được gửi về trung tâm dữ liệu ở xa để lưu trữ và xử lý. Mô hình này có năng lực tính toán gần như không giới hạn và dễ quản lý tập trung. Đổi lại, mọi dữ liệu phải đi qua Internet, nên độ trễ phụ thuộc vào đường truyền, chi phí băng thông tăng theo lượng dữ liệu, và hệ thống ngừng hoạt động khi mất kết nối [1].
 
-Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường [1]. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả, ví dụ một bản tin vài trăm byte cho biết "có người ở khu 2", thay vì gửi cả luồng video. Bảng 1.2 so sánh hai cách xử lý này với bài toán của đồ án.
+Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường [1]. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả, ví dụ một bản tin vài trăm byte cho biết “có người ở khu 2”, thay vì gửi cả luồng video. Bảng 1.2 so sánh hai cách xử lý này với bài toán của đồ án [1].
 
 *Bảng 1.2: So sánh xử lý trên đám mây và xử lý tại biên cho bài toán của đồ án*
 
@@ -428,7 +459,7 @@ Khác với mô hình hỏi đáp (request/response) của HTTP, MQTT dùng mô 
 
 - Client: bất kỳ thiết bị hoặc chương trình nào kết nối tới broker. Một client có thể xuất bản (publish) bản tin, đăng ký (subscribe) nhận bản tin, hoặc làm cả hai.
 
-- Broker: máy chủ trung gian nhận mọi bản tin từ các client xuất bản, rồi chuyển tới đúng những client đã đăng ký nhận.
+- Broker: máy chủ trung gian nhận mọi bản tin từ các client xuất bản, rồi chuyển tới đúng những client đã đăng ký nhận [1].
 
 Mỗi bản tin được gắn với một topic, là một chuỗi phân cấp bằng dấu gạch chéo, ví dụ `safecam/cam01/state`. Client đăng ký theo topic và có thể dùng ký tự đại diện: `+` thay cho đúng một cấp (`safecam/+/state`), `#` thay cho mọi cấp phía sau (`safecam/#`). Nội dung bản tin (payload) là một chuỗi byte tùy ý; MQTT không quy định định dạng, nên ứng dụng thường dùng JSON hoặc văn bản thuần. Hình 1.2 minh họa cách các client trao đổi bản tin qua broker.
 
@@ -436,9 +467,9 @@ Mỗi bản tin được gắn với một topic, là một chuỗi phân cấp 
 
 *Nguồn: nhóm vẽ theo [1]*
 
-Mô hình này tách rời bên gửi và bên nhận theo ba nghĩa. Bên gửi không cần biết địa chỉ hay số lượng bên nhận. Hai bên không cần chạy cùng lúc nếu broker được cấu hình giữ bản tin. Bên gửi không phải chờ bên nhận xử lý xong. Nhờ vậy, thêm một thiết bị nhận mới, ví dụ một trạm báo động thứ hai hay một máy tính theo dõi, chỉ cần đăng ký đúng topic mà không phải sửa chương trình bên gửi.
+Mô hình này tách rời bên gửi và bên nhận theo ba nghĩa. Bên gửi không cần biết địa chỉ hay số lượng bên nhận. Hai bên không cần chạy cùng lúc nếu broker được cấu hình giữ bản tin. Bên gửi không phải chờ bên nhận xử lý xong. Nhờ vậy, thêm một thiết bị nhận mới, ví dụ một trạm báo động thứ hai hay một máy tính theo dõi, chỉ cần đăng ký đúng topic mà không phải sửa chương trình bên gửi [1].
 
-Phần mào đầu cố định của một gói tin MQTT chỉ dài 2 byte, nên MQTT phù hợp với vi điều khiển có bộ nhớ nhỏ như ESP32. Broker MQTT có nhiều lựa chọn, trong đó Eclipse Mosquitto là broker mã nguồn mở, gọn nhẹ, chạy được trên Raspberry Pi.
+Phần mào đầu cố định của một gói tin MQTT chỉ dài 2 byte, nên MQTT phù hợp với vi điều khiển có bộ nhớ nhỏ như ESP32. Broker MQTT có nhiều lựa chọn, trong đó Eclipse Mosquitto là broker mã nguồn mở, gọn nhẹ, chạy được trên Raspberry Pi [1].
 
 ### 1.3.2 Các cơ chế QoS, retain, LWT và keep-alive
 
@@ -456,21 +487,21 @@ Chất lượng dịch vụ (QoS). Mỗi bản tin được gửi với một tr
 
 *Nguồn: nhóm tổng hợp theo [1]*
 
-Mức QoS càng cao càng tin cậy nhưng càng tốn thêm gói tin và độ trễ. Mức QoS thực tế giữa bên gửi và bên nhận là mức nhỏ hơn trong hai mức: mức bên gửi dùng khi xuất bản và mức bên nhận chọn khi đăng ký. Với bản tin lặp lại đều đặn như tín hiệu "còn sống", mất một bản không ảnh hưởng nên QoS 0 là đủ. Với bản tin trạng thái hay sự kiện, QoS 1 đảm bảo bản tin đến nơi; ứng dụng chỉ cần chịu được việc nhận trùng.
+Mức QoS càng cao càng tin cậy nhưng càng tốn thêm gói tin và độ trễ. Mức QoS thực tế giữa bên gửi và bên nhận là mức nhỏ hơn trong hai mức: mức bên gửi dùng khi xuất bản và mức bên nhận chọn khi đăng ký. Với bản tin lặp lại đều đặn như tín hiệu “còn sống”, mất một bản không ảnh hưởng nên QoS 0 là đủ. Với bản tin trạng thái hay sự kiện, QoS 1 đảm bảo bản tin đến nơi; ứng dụng chỉ cần chịu được việc nhận trùng.
 
-Bản tin giữ lại (retain). Khi một bản tin được gửi với cờ retain, broker lưu bản tin cuối cùng của topic đó. Client nào đăng ký topic về sau sẽ nhận ngay bản tin đã lưu, không phải chờ lần xuất bản tiếp theo. Cơ chế này phù hợp với các topic mang trạng thái hiện tại: một thiết bị vừa khởi động hoặc vừa kết nối lại biết ngay trạng thái mới nhất.
+Bản tin giữ lại (retain). Khi một bản tin được gửi với cờ retain, broker lưu bản tin cuối cùng của topic đó. Client nào đăng ký topic về sau sẽ nhận ngay bản tin đã lưu, không phải chờ lần xuất bản tiếp theo. Cơ chế này phù hợp với các topic mang trạng thái hiện tại: một thiết bị vừa khởi động hoặc vừa kết nối lại biết ngay trạng thái mới nhất [1].
 
-Di chúc (Last Will and Testament, LWT). Khi kết nối, client có thể đăng ký trước với broker một bản tin di chúc gồm topic, nội dung, QoS và cờ retain. Nếu client mất kết nối đột ngột, không gửi gói DISCONNECT, broker sẽ tự xuất bản bản tin di chúc đó thay cho client. Các thiết bị khác nhờ vậy biết một thiết bị đã rớt mạng. Cách dùng thông dụng là cho mỗi thiết bị một topic trạng thái: thiết bị tự gửi `online` khi kết nối, và đăng ký di chúc `offline` cho cùng topic.
+Di chúc (Last Will and Testament, LWT). Khi kết nối, client có thể đăng ký trước với broker một bản tin di chúc gồm topic, nội dung, QoS và cờ retain. Nếu client mất kết nối đột ngột, không gửi gói DISCONNECT, broker sẽ tự xuất bản bản tin di chúc đó thay cho client. Các thiết bị khác nhờ vậy biết một thiết bị đã rớt mạng. Cách dùng thông dụng là cho mỗi thiết bị một topic trạng thái: thiết bị tự gửi `online` khi kết nối, và đăng ký di chúc `offline` cho cùng topic [1].
 
-Keep-alive. Khi kết nối, client khai báo khoảng thời gian keep-alive tính bằng giây. Nếu trong khoảng đó client không gửi gói tin nào, nó phải gửi gói PINGREQ để báo còn sống. Nếu broker không nhận được gói tin nào từ client trong 1,5 lần khoảng keep-alive, broker coi client đã mất kết nối, đóng kết nối và phát bản tin di chúc.
+Keep-alive. Khi kết nối, client khai báo khoảng thời gian keep-alive tính bằng giây. Nếu trong khoảng đó client không gửi gói tin nào, nó phải gửi gói PINGREQ để báo còn sống. Nếu broker không nhận được gói tin nào từ client trong 1,5 lần khoảng keep-alive, broker coi client đã mất kết nối, đóng kết nối và phát bản tin di chúc [1].
 
-Phiên làm việc và xác thực. Client có thể yêu cầu broker giữ phiên (persistent session) để nhận lại các bản tin QoS 1, QoS 2 bị lỡ trong lúc mất kết nối. Về bảo mật, MQTT cho phép gửi tên đăng nhập và mật khẩu trong gói CONNECT; broker như Mosquitto còn hỗ trợ danh sách phân quyền (ACL) quy định mỗi tài khoản được đọc, ghi những topic nào.
+Phiên làm việc và xác thực. Client có thể yêu cầu broker giữ phiên (persistent session) để nhận lại các bản tin QoS 1, QoS 2 bị lỡ trong lúc mất kết nối. Về bảo mật, MQTT cho phép gửi tên đăng nhập và mật khẩu trong gói CONNECT; broker như Mosquitto còn hỗ trợ danh sách phân quyền (ACL) quy định mỗi tài khoản được đọc, ghi những topic nào [1].
 
 ### 1.3.3 So sánh MQTT với HTTP và CoAP
 
-HTTP là giao thức của web, dùng mô hình hỏi đáp trên TCP. Mỗi yêu cầu HTTP mang phần mào đầu dạng văn bản dài hàng trăm byte, và máy chủ không chủ động gửi dữ liệu xuống thiết bị được nếu thiết bị không hỏi trước. Để nhận cảnh báo tức thời qua HTTP, thiết bị phải hỏi liên tục (polling) hoặc giữ kết nối dài, gây tốn tài nguyên.
+HTTP là giao thức của web, dùng mô hình hỏi đáp trên TCP. Mỗi yêu cầu HTTP mang phần mào đầu dạng văn bản dài hàng trăm byte, và máy chủ không chủ động gửi dữ liệu xuống thiết bị được nếu thiết bị không hỏi trước. Để nhận cảnh báo tức thời qua HTTP, thiết bị phải hỏi liên tục (polling) hoặc giữ kết nối dài, gây tốn tài nguyên [1].
 
-CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau. Bảng 1.4 so sánh ba giao thức theo các tiêu chí liên quan tới đồ án.
+CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau. Bảng 1.4 so sánh ba giao thức theo các tiêu chí liên quan tới đồ án [1].
 
 *Bảng 1.4: So sánh MQTT, HTTP và CoAP*
 
@@ -492,7 +523,7 @@ Với bài toán cảnh báo xâm nhập, Raspberry Pi cần đẩy trạng thá
 
 ### 1.4.1 Học máy và học sâu
 
-Học máy (machine learning) là lĩnh vực nghiên cứu cách để máy tính tự cải thiện hiệu quả thực hiện một nhiệm vụ nhờ kinh nghiệm, tức nhờ dữ liệu, thay vì được lập trình tường minh từng quy tắc [5]. Thay vì viết tay các luật như "nếu có hình dạng đầu, thân, hai chân thì là người", người làm học máy cung cấp cho thuật toán nhiều ví dụ có sẵn đáp án, và thuật toán tự tìm ra quy luật.
+Học máy (machine learning) là lĩnh vực nghiên cứu cách để máy tính tự cải thiện hiệu quả thực hiện một nhiệm vụ nhờ kinh nghiệm, tức nhờ dữ liệu, thay vì được lập trình tường minh từng quy tắc [5]. Thay vì viết tay các luật như “nếu có hình dạng đầu, thân, hai chân thì là người”, người làm học máy cung cấp cho thuật toán nhiều ví dụ có sẵn đáp án, và thuật toán tự tìm ra quy luật [3].
 
 Theo cách học từ dữ liệu, các thuật toán học máy thường được chia thành bốn nhóm [3]:
 
@@ -504,7 +535,7 @@ Theo cách học từ dữ liệu, các thuật toán học máy thường đư�
 
 - **Học củng cố (reinforcement learning):** tác tử học cách hành động dựa trên phần thưởng nhận được từ môi trường.
 
-Một mô hình học có giám sát được huấn luyện bằng cách tối thiểu hóa một hàm mất mát, đo mức sai khác giữa dự đoán của mô hình và nhãn đúng, thường bằng các biến thể của thuật toán hạ gradient. Mục tiêu cuối cùng không phải là dự đoán đúng trên dữ liệu đã học, mà là dự đoán đúng trên dữ liệu mới chưa từng thấy, gọi là khả năng tổng quát hóa.
+Một mô hình học có giám sát được huấn luyện bằng cách tối thiểu hóa một hàm mất mát, đo mức sai khác giữa dự đoán của mô hình và nhãn đúng, thường bằng các biến thể của thuật toán hạ gradient. Mục tiêu cuối cùng không phải là dự đoán đúng trên dữ liệu đã học, mà là dự đoán đúng trên dữ liệu mới chưa từng thấy, gọi là khả năng tổng quát hóa [3].
 
 Khi mô hình quá phức tạp so với lượng dữ liệu, nó có thể ghi nhớ cả những chi tiết ngẫu nhiên của tập huấn luyện: sai số trên tập huấn luyện rất nhỏ nhưng sai số trên dữ liệu mới lớn. Hiện tượng này gọi là quá khớp (overfitting) [3], [5]. Để phát hiện và hạn chế quá khớp, dữ liệu được chia thành ba phần tách biệt [5]:
 
@@ -514,21 +545,23 @@ Khi mô hình quá phức tạp so với lượng dữ liệu, nó có thể ghi
 
 - **Tập kiểm tra (test):** chỉ dùng một lần ở cuối để ước lượng hiệu năng thật của mô hình trên dữ liệu mới.
 
-Các tập phải độc lập với nhau. Nếu hai mẫu gần giống hệt nhau, ví dụ hai khung hình liên tiếp của cùng một đoạn video, nằm ở hai tập khác nhau, kết quả trên tập kiểm tra sẽ cao giả. Đây là cơ sở cho cách chia dữ liệu theo phiên chụp mà nhóm áp dụng ở chương 2.
+Các tập phải độc lập với nhau. Nếu hai mẫu gần giống hệt nhau, ví dụ hai khung hình liên tiếp của cùng một đoạn video, nằm ở hai tập khác nhau, kết quả trên tập kiểm tra sẽ cao giả. Đây là cơ sở cho cách chia dữ liệu theo phiên chụp mà nhóm áp dụng ở chương 2 [3].
+
+Một số thuật ngữ huấn luyện được dùng xuyên suốt đồ án: một **epoch** là một lượt mô hình học hết toàn bộ tập train; một **batch** là nhóm ảnh được đưa vào mô hình cùng lúc trong một bước cập nhật tham số (đồ án dùng batch 16); **seed** là giá trị khởi tạo bộ sinh số ngẫu nhiên, quyết định trọng số khởi tạo, thứ tự ảnh và các phép biến đổi ngẫu nhiên khi huấn luyện, nên cùng một cấu hình huấn luyện với seed khác nhau cho ra các mô hình hơi khác nhau. Trong các bảng ở chương 2 và 3, train, val và test là tên ngắn của tập huấn luyện, tập kiểm định và tập kiểm tra ở trên [3].
 
 Học sâu (deep learning) là một nhánh của học máy, dùng mạng nơ-ron nhiều lớp để tự học cách biểu diễn dữ liệu qua nhiều cấp độ trừu tượng [5]. Mỗi nơ-ron nhân tạo tính tổng có trọng số của các đầu vào, cộng thêm hệ số điều chỉnh (bias), rồi đưa qua một hàm kích hoạt phi tuyến như ReLU hoặc sigmoid. Nhiều nơ-ron xếp thành lớp, nhiều lớp nối tiếp nhau tạo thành mạng nơ-ron nhiều lớp (multilayer perceptron, MLP). Mạng được huấn luyện bằng thuật toán lan truyền ngược (backpropagation): tính gradient của hàm mất mát theo từng trọng số, đi ngược từ lớp ra về lớp vào, rồi cập nhật trọng số theo hướng làm giảm mất mát [3].
 
-Với ảnh, điểm khác biệt quan trọng của học sâu so với học máy truyền thống là không cần thiết kế đặc trưng bằng tay. Các phương pháp cũ như HOG kết hợp SVM yêu cầu chuyên gia chọn trước đặc trưng cần trích (hướng cạnh, biểu đồ gradient). Mạng học sâu tự học đặc trưng từ dữ liệu: các lớp đầu học được cạnh và góc, các lớp giữa học được bộ phận như đầu, tay, các lớp sâu học được cả đối tượng.
+Với ảnh, điểm khác biệt quan trọng của học sâu so với học máy truyền thống là không cần thiết kế đặc trưng bằng tay. Các phương pháp cũ như HOG kết hợp SVM yêu cầu chuyên gia chọn trước đặc trưng cần trích (hướng cạnh, biểu đồ gradient). Mạng học sâu tự học đặc trưng từ dữ liệu: các lớp đầu học được cạnh và góc, các lớp giữa học được bộ phận như đầu, tay, các lớp sâu học được cả đối tượng [5].
 
 ### 1.4.2 Mạng nơ-ron tích chập
 
 Nếu dùng mạng MLP thông thường cho ảnh, mỗi nơ-ron của lớp đầu tiên phải nối với tất cả điểm ảnh. Với ảnh màu 640×480, mỗi nơ-ron có gần một triệu trọng số, quá lớn để huấn luyện. Mạng nơ-ron tích chập (convolutional neural network, CNN) giải quyết vấn đề này nhờ ba ý tưởng [5]:
 
-- **Kết nối cục bộ (sparse interactions):** mỗi nơ-ron chỉ nhìn một vùng nhỏ của ảnh, ví dụ 3×3 điểm ảnh, gọi là trường tiếp nhận.
+- **Kết nối cục bộ (sparse interactions):** mỗi nơ-ron chỉ nhìn một vùng nhỏ của ảnh, ví dụ 3×3 điểm ảnh, gọi là trường tiếp nhận [5].
 
-- **Chia sẻ trọng số (parameter sharing):** cùng một bộ lọc nhỏ (kernel) được trượt qua toàn bộ ảnh. Một bộ lọc phát hiện cạnh dọc dùng được ở mọi vị trí, nên số tham số không phụ thuộc kích thước ảnh.
+- **Chia sẻ trọng số (parameter sharing):** cùng một bộ lọc nhỏ (kernel) được trượt qua toàn bộ ảnh. Một bộ lọc phát hiện cạnh dọc dùng được ở mọi vị trí, nên số tham số không phụ thuộc kích thước ảnh [5].
 
-- **Tính đồng biến với phép dịch (equivariance to translation):** khi đối tượng dịch chuyển trong ảnh, đặc trưng tương ứng cũng dịch chuyển theo, nên mạng nhận ra người dù người đứng ở góc nào của khung hình.
+- **Tính đồng biến với phép dịch (equivariance to translation):** khi đối tượng dịch chuyển trong ảnh, đặc trưng tương ứng cũng dịch chuyển theo, nên cùng một bộ lọc nhận ra đặc trưng của người ở mọi vị trí trong khung hình, và vị trí của đặc trưng trên bản đồ đặc trưng cho biết người đang ở đâu [5].
 
 Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích giữa bộ lọc và vùng ảnh tương ứng. Một lớp tích chập có nhiều bộ lọc, mỗi bộ lọc cho ra một bản đồ đặc trưng (feature map). Sau lớp tích chập thường có hàm kích hoạt phi tuyến và lớp gộp (pooling), ví dụ lấy giá trị lớn nhất trong mỗi ô 2×2. Lớp gộp làm giảm kích thước bản đồ đặc trưng và giúp mạng ít nhạy với những dịch chuyển nhỏ [5]. Trong các mạng hiện đại, việc giảm kích thước thường được thực hiện bằng tích chập với bước nhảy (stride) bằng 2. Hình 1.3 minh họa cấu trúc cơ bản này.
 
@@ -536,7 +569,7 @@ Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích gi�
 
 *Nguồn: nhóm vẽ theo [5]*
 
-Xếp chồng nhiều lớp tích chập, kích thước không gian của bản đồ đặc trưng giảm dần trong khi số kênh tăng dần. Lớp càng sâu thì trường tiếp nhận càng rộng và đặc trưng càng mang tính ngữ nghĩa. Phần mạng làm nhiệm vụ trích đặc trưng này gọi là **xương sống** (backbone), và là thành phần chung của hầu hết các mô hình thị giác máy tính hiện nay, kể cả YOLO.
+Xếp chồng nhiều lớp tích chập, kích thước không gian của bản đồ đặc trưng giảm dần trong khi số kênh tăng dần. Lớp càng sâu thì trường tiếp nhận càng rộng và đặc trưng càng mang tính ngữ nghĩa. Phần mạng làm nhiệm vụ trích đặc trưng này gọi là **xương sống** (backbone), và là thành phần chung của hầu hết các mô hình thị giác máy tính hiện nay, kể cả YOLO [5].
 
 ### 1.4.3 Bài toán phát hiện đối tượng và chỉ số đánh giá
 
@@ -552,7 +585,7 @@ Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết 
 
 *Nguồn: nhóm thực hiện*
 
-Hệ thống của đồ án cần biết người đứng ở khu nào trong khung hình, nên phải dùng phát hiện đối tượng. Mỗi kết quả phát hiện gồm tọa độ hộp bao (x1, y1, x2, y2), lớp "người" và độ tin cậy từ 0 đến 1. Chỉ những kết quả có độ tin cậy lớn hơn một ngưỡng (`conf`) mới được giữ lại.
+Hệ thống của đồ án cần biết người đứng ở khu nào trong khung hình, nên phải dùng phát hiện đối tượng. Mỗi kết quả phát hiện gồm tọa độ hộp bao (x1, y1, x2, y2), lớp “người” và độ tin cậy từ 0 đến 1. Chỉ những kết quả có độ tin cậy lớn hơn một ngưỡng (`conf`) mới được giữ lại.
 
 IoU (Intersection over Union). Để biết một hộp dự đoán có khớp với hộp nhãn đúng hay không, người ta dùng tỷ lệ giữa diện tích phần giao và diện tích phần hợp của hai hộp (Hình 1.5):
 
@@ -574,7 +607,7 @@ Recall = TP / (TP + FN) (1.3)
 
 Recall cho biết trong các người thật có trong ảnh, mô hình tìm ra được bao nhiêu phần. Recall thấp nghĩa là nhiều bỏ sót.
 
-Hai chỉ số này đánh đổi với nhau qua ngưỡng tin cậy. Hạ ngưỡng thì mô hình giữ lại nhiều hộp hơn, recall tăng nhưng precision giảm; nâng ngưỡng thì ngược lại. Với hệ thống cảnh báo xâm nhập, bỏ sót người nguy hiểm hơn báo nhầm một lần, nên recall được ưu tiên; báo nhầm được hạn chế ở tầng sau bằng cơ chế cửa sổ thời gian trình bày ở chương 2. Khi cần một con số chung, người ta dùng điểm F1, là trung bình điều hòa của hai chỉ số: F1 = 2 × Precision × Recall / (Precision + Recall). Ngưỡng tin cậy cho F1 cao nhất là ngưỡng cân bằng tốt nhất giữa báo nhầm và bỏ sót.
+Hai chỉ số này đánh đổi với nhau qua ngưỡng tin cậy. Hạ ngưỡng thì mô hình giữ lại nhiều hộp hơn, recall tăng nhưng precision giảm; nâng ngưỡng thì ngược lại. Với hệ thống cảnh báo xâm nhập, bỏ sót người nguy hiểm hơn báo nhầm một lần, nên recall được ưu tiên; báo nhầm được hạn chế ở tầng sau bằng cơ chế cửa sổ thời gian trình bày ở chương 2. Khi cần một con số chung, người ta dùng điểm F1, là trung bình điều hòa của hai chỉ số: F1 = 2 × Precision × Recall / (Precision + Recall). Ngưỡng tin cậy cho F1 cao nhất là ngưỡng cân bằng tốt nhất giữa báo nhầm và bỏ sót [5].
 
 AP và mAP. Quét ngưỡng tin cậy từ cao xuống thấp sẽ được một đường cong precision–recall. Diện tích dưới đường cong này là độ chính xác trung bình (average precision, AP) của một lớp. Trung bình AP của các lớp là mAP (mean average precision). Hai cách tính thông dụng:
 
@@ -582,15 +615,15 @@ AP và mAP. Quét ngưỡng tin cậy từ cao xuống thấp sẽ được mộ
 
 - mAP50-95: trung bình mAP ở 10 ngưỡng IoU từ 0,5 đến 0,95, bước 0,05. Chỉ số này khắt khe hơn, đòi hỏi hộp dự đoán ôm sát đối tượng.
 
-Hệ thống của đồ án chỉ có một lớp "người", nên mAP cũng chính là AP của lớp người.
+Hệ thống của đồ án chỉ có một lớp “người”, nên mAP cũng chính là AP của lớp người.
 
-Bộ dữ liệu COCO. Microsoft COCO (Common Objects in Context) là bộ dữ liệu chuẩn cho bài toán phát hiện đối tượng, gồm hơn 200.000 ảnh có nhãn với 80 lớp đối tượng thường gặp, trong đó lớp "người" (person) mang số thứ tự 0. Phần lớn các mô hình phát hiện đối tượng hiện nay, kể cả YOLO, được huấn luyện sẵn trên COCO, và độ chính xác mAP50-95 trên tập kiểm định của COCO là thước đo thường dùng để so sánh các mô hình.
+Bộ dữ liệu COCO. Microsoft COCO (Common Objects in Context) là bộ dữ liệu chuẩn cho bài toán phát hiện đối tượng, gồm hơn 200.000 ảnh có nhãn với 80 lớp đối tượng thường gặp, trong đó lớp “người” (person) mang số thứ tự 0. Phần lớn các mô hình phát hiện đối tượng hiện nay, kể cả YOLO, được huấn luyện sẵn trên COCO, và độ chính xác mAP50-95 trên tập kiểm định của COCO là thước đo thường dùng để so sánh các mô hình.
 
 ### 1.4.4 Học chuyển giao và tinh chỉnh mô hình
 
-Huấn luyện một mạng học sâu từ đầu cần hàng trăm nghìn ảnh có nhãn và nhiều ngày tính toán. Học chuyển giao (transfer learning) tận dụng một mô hình đã học trên một bộ dữ liệu lớn, như COCO, làm điểm xuất phát cho một bài toán mới [5]. Các lớp đầu của mạng đã học được đặc trưng chung như cạnh, góc, kết cấu, dùng lại được cho hầu hết bài toán ảnh; chỉ cần điều chỉnh mạng cho phù hợp với dữ liệu mới.
+Huấn luyện một mạng học sâu từ đầu cần hàng trăm nghìn ảnh có nhãn và nhiều ngày tính toán. Học chuyển giao (transfer learning) tận dụng một mô hình đã học trên một bộ dữ liệu lớn, như COCO, làm điểm xuất phát cho một bài toán mới [5]. Các lớp đầu của mạng đã học được đặc trưng chung như cạnh, góc, kết cấu, dùng lại được cho hầu hết bài toán ảnh; chỉ cần điều chỉnh mạng cho phù hợp với dữ liệu mới [5].
 
-Tinh chỉnh (fine-tuning) là tiếp tục huấn luyện mô hình đã học sẵn trên bộ dữ liệu của bài toán mới, thường với số vòng huấn luyện ít hơn. Có thể cập nhật toàn bộ trọng số, hoặc khóa (freeze) phần xương sống và chỉ huấn luyện các lớp sau. Với bộ dữ liệu nhỏ vài trăm đến vài nghìn ảnh, tinh chỉnh cho kết quả tốt hơn nhiều so với huấn luyện từ đầu, và ít bị quá khớp hơn.
+Tinh chỉnh (fine-tuning) là tiếp tục huấn luyện mô hình đã học sẵn trên bộ dữ liệu của bài toán mới, thường với số vòng huấn luyện ít hơn. Có thể cập nhật toàn bộ trọng số, hoặc khóa (freeze) phần xương sống và chỉ huấn luyện các lớp sau. Với bộ dữ liệu nhỏ vài trăm đến vài nghìn ảnh, tinh chỉnh cho kết quả tốt hơn nhiều so với huấn luyện từ đầu, và ít bị quá khớp hơn [5].
 
 Khi dữ liệu ít, tăng cường dữ liệu (data augmentation) giúp mô hình tổng quát hóa tốt hơn: mỗi lần đưa ảnh vào huấn luyện, ảnh được biến đổi ngẫu nhiên như lật ngang, thay đổi độ sáng, màu sắc, phóng to thu nhỏ, cắt ghép, trong khi nhãn được biến đổi tương ứng [5]. Mô hình vì thế thấy nhiều biến thể hơn số ảnh thật sự có.
 
@@ -604,7 +637,7 @@ Các phương pháp phát hiện đối tượng bằng học sâu chia thành h
 
 Phát hiện hai giai đoạn (two-stage), tiêu biểu là họ R-CNN và Faster R-CNN. Giai đoạn một đề xuất các vùng có khả năng chứa đối tượng; giai đoạn hai phân loại và tinh chỉnh hộp bao cho từng vùng. Cách này cho độ chính xác cao nhưng chậm, vì mỗi ảnh phải xử lý hàng trăm vùng đề xuất.
 
-Phát hiện một giai đoạn (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của "You Only Look Once", nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực. Hình 1.6 so sánh hai cách tiếp cận.
+Phát hiện một giai đoạn (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của “You Only Look Once”, nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực. Hình 1.6 so sánh hai cách tiếp cận.
 
 *Hình 1.6: So sánh phát hiện hai giai đoạn và một giai đoạn*
 
@@ -660,7 +693,7 @@ Một mô hình NCNN gồm hai tệp: tệp `.param` mô tả cấu trúc mạng
 
 ### 1.6.1 Raspberry Pi 4
 
-Raspberry Pi 4 là một máy tính một bo mạch nhỏ gọn, có khả năng chạy các hệ điều hành dựa trên Linux và được sử dụng rộng rãi trong học tập, nghiên cứu cũng như phát triển các hệ thống nhúng. Raspberry Pi chạy hệ điều hành Linux đầy đủ, thường là Raspberry Pi OS dựa trên Debian, nên dùng được các ngôn ngữ và thư viện như trên máy tính để bàn, gồm Python, OpenCV và PyTorch.
+Raspberry Pi 4 là một máy tính một bo mạch nhỏ gọn, có khả năng chạy các hệ điều hành dựa trên Linux và được sử dụng rộng rãi trong học tập, nghiên cứu cũng như phát triển các hệ thống nhúng. Raspberry Pi chạy hệ điều hành Linux đầy đủ, thường là Raspberry Pi OS dựa trên Debian, nên dùng được các ngôn ngữ và thư viện như trên máy tính để bàn, gồm Python, OpenCV và PyTorch [2].
 
 Về phần cứng, Raspberry Pi 4 được trang bị bộ xử lý đa nhân, bộ nhớ RAM, cổng Gigabit Ethernet, kết nối Wi-Fi và nhiều giao diện mở rộng. Phiên bản Raspberry Pi 4 Model B, ra mắt năm 2019, có các thông số chính như Bảng 1.6 [2].
 
@@ -680,7 +713,7 @@ Về phần cứng, Raspberry Pi 4 được trang bị bộ xử lý đa nhân, 
 
 *Nguồn: [2]*
 
-Với đồ án, Raspberry Pi 4 có ba ưu điểm. CPU 4 nhân 64 bit đủ mạnh để chạy mô hình YOLO bản nhỏ ở vài khung hình mỗi giây. Cổng USB 3.0 nhận camera USB trực tiếp. WiFi tích hợp cho phép kết nối vào mạng nội bộ cùng với ESP32 mà không cần thêm mô-đun. Nhược điểm chính là CPU nóng lên nhanh khi chạy liên tục với tải cao; khi nhiệt độ vượt ngưỡng, Raspberry Pi tự hạ xung nhịp để bảo vệ chip, làm giảm tốc độ xử lý. Vì vậy hệ thống bắt buộc dùng tản nhiệt và quạt, và nhóm theo dõi cờ hạ xung trong mọi lần đo.
+Với đồ án, Raspberry Pi 4 có ba ưu điểm. CPU 4 nhân 64 bit đủ mạnh để chạy mô hình YOLO bản nhỏ ở vài khung hình mỗi giây. Cổng USB 3.0 nhận camera USB trực tiếp. WiFi tích hợp cho phép kết nối vào mạng nội bộ cùng với ESP32 mà không cần thêm mô-đun. Nhược điểm chính là CPU nóng lên nhanh khi chạy liên tục với tải cao; khi nhiệt độ vượt ngưỡng, Raspberry Pi tự hạ xung nhịp để bảo vệ chip, làm giảm tốc độ xử lý. Vì vậy hệ thống bắt buộc dùng tản nhiệt và quạt, và nhóm theo dõi cờ hạ xung trong mọi lần đo [2].
 
 ### 1.6.2 ESP32
 
@@ -696,7 +729,7 @@ ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Esp
 | Ngoại vi | GPIO, ADC 12 bit, DAC, PWM, UART, SPI, I2C, touch |
 | Điện áp hoạt động | 3,3 V |
 
-*Nguồn: [4], [9]*
+*Nguồn: [4]*
 
 *Hình 1.7: Module ESP-32S dùng trong trạm cảnh báo*
 
@@ -704,9 +737,9 @@ ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Esp
 
 Firmware của trạm cảnh báo được viết bằng Arduino framework trên nền PlatformIO thay vì bộ công cụ ESP-IDF của Espressif [4]. Nhóm chọn Arduino framework vì mã ngắn gọn hơn và dùng được sẵn hai thư viện đồ án cần là PubSubClient cho MQTT và ArduinoJson cho định dạng JSON.
 
-Khi thiết kế bo cảnh báo, nhóm dựa trên một số đặc điểm phần cứng của ESP32. Mức logic của ESP32 là 3,3 V nên LED, nút bấm và màn hình trên bo đều dùng nguồn 3,3 V từ IC ổn áp. Chân GPIO chỉ cấp được dòng nhỏ, đủ cho LED, nên còi 5 V được đóng cắt qua transistor Q1. Hai nút SW1, SW2 nối vào GPIO34 và GPIO35, là các chân chỉ dùng làm đầu vào và không có điện trở kéo lên bên trong, nên có thêm điện trở kéo lên ngoài R7, R8. Chân GPIO0 quyết định chế độ nạp chương trình lúc khởi động nên được kéo lên bằng R3 và nối với nút FLASH (mục 2.7).
+Khi thiết kế bo cảnh báo, nhóm dựa trên một số đặc điểm phần cứng của ESP32. Mức logic của ESP32 là 3,3 V nên LED, nút bấm và màn hình trên bo đều dùng nguồn 3,3 V từ IC ổn áp. Chân GPIO chỉ cấp được dòng nhỏ, đủ cho LED, nên còi 5 V được đóng cắt qua transistor Q1. Hai nút SW1, SW2 nối vào GPIO34 và GPIO35, là các chân chỉ dùng làm đầu vào và không có điện trở kéo lên bên trong, nên có thêm điện trở kéo lên ngoài R7, R8. Chân GPIO0 quyết định chế độ nạp chương trình lúc khởi động nên được kéo lên bằng R3 và nối với nút FLASH (mục 2.7) [4].
 
-Trong hệ thống, ESP32 không cần năng lực tính toán lớn. Nó chỉ nhận trạng thái từ Raspberry Pi qua MQTT, bật đèn và còi tương ứng, đọc nút bấm và gửi xác nhận. ESP32 phù hợp cho vai trò này nhờ có WiFi tích hợp, đủ chân cho 3 đèn, 1 còi, 4 nút, khởi động nhanh và tiêu thụ ít điện năng.
+Trong hệ thống, ESP32 không cần năng lực tính toán lớn. Nó chỉ nhận trạng thái từ Raspberry Pi qua MQTT, bật đèn và còi tương ứng, đọc nút bấm và gửi xác nhận. ESP32 phù hợp cho vai trò này nhờ có WiFi tích hợp, đủ chân cho 3 đèn, 1 còi, 4 nút, khởi động nhanh và tiêu thụ ít điện năng [4].
 
 ### 1.6.3 Camera USB
 
@@ -735,7 +768,7 @@ Sự phân chia này đặt toàn bộ phần tính toán nặng và toàn bộ 
 
 Chương 1 đã trình bày nền tảng lý thuyết và công nghệ của đồ án. Camera giám sát truyền thống phụ thuộc vào người theo dõi, còn giải pháp xử lý trên đám mây phụ thuộc vào Internet và đưa hình ảnh ra ngoài; xử lý học sâu tại biên khắc phục được cả hai, với điều kiện chọn được mô hình đủ nhẹ. Về truyền thông, MQTT với mô hình xuất bản/đăng ký, các mức QoS, bản tin giữ lại, di chúc và keep-alive đáp ứng nhu cầu đẩy cảnh báo tức thời, nhận xác nhận và phát hiện thiết bị mất kết nối. Về phát hiện, mạng nơ-ron tích chập và mô hình một giai đoạn YOLO cho phép phát hiện người theo thời gian thực; YOLO11n ở ảnh 320 điểm ảnh, chạy bằng NCNN, là lựa chọn phù hợp với CPU của Raspberry Pi 4, và có thể tinh chỉnh bằng học chuyển giao cho điều kiện hiện trường. Raspberry Pi 4, ESP32 và camera USB lần lượt đảm nhận vai trò xử lý tại biên, trạm báo động và thiết bị thu hình.
 
-# CHƯƠNG 2: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32
+# CHƯƠNG 2: THIẾT KẾ HỆ THỐNG GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO ỨNG DỤNG HỌC SÂU TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32
 
 Chương 1 đã trình bày các kiến thức nền: giao thức MQTT, mô hình YOLO và hai nền tảng phần cứng Raspberry Pi, ESP32. Chương này đi vào thiết kế cụ thể của hệ thống. Nhóm bắt đầu từ yêu cầu, sau đó dựng kiến trúc tổng thể, rồi lần lượt mô tả từng khối: thu ảnh và phát hiện người trên Raspberry Pi, dữ liệu và quy trình tinh chỉnh mô hình, quản lý trạng thái sự kiện, giao tiếp MQTT và trạm cảnh báo ESP32.
 
@@ -838,7 +871,7 @@ Hệ thống có ba luồng dữ liệu chính, minh họa trong Hình 2.2.
 
 *Nguồn: nhóm thực hiện*
 
-Luồng phát hiện và cảnh báo. Luồng đọc camera giữ ảnh mới nhất. Vòng lặp chính lấy ảnh, kiểm tra ảnh có bị che không, đưa ảnh qua YOLO, rồi ghi kết quả "có người hay không" vào cửa sổ của từng khu cấm. Khi cửa sổ đủ bằng chứng, máy trạng thái xâm nhập mở sự kiện mới. Pi ghi trạng thái ra file trước, sau đó mới gửi bản tin `event` và `state` lên broker. ESP32 nhận `state` và bật đèn đỏ nháy, còi kêu.
+Luồng phát hiện và cảnh báo. Luồng đọc camera giữ ảnh mới nhất. Vòng lặp chính lấy ảnh, kiểm tra ảnh có bị che không, đưa ảnh qua YOLO, rồi ghi kết quả “có người hay không” vào cửa sổ của từng khu cấm. Khi cửa sổ đủ bằng chứng, máy trạng thái xâm nhập mở sự kiện mới. Pi ghi trạng thái ra file trước, sau đó mới gửi bản tin `event` và `state` lên broker. ESP32 nhận `state` và bật đèn đỏ nháy, còi kêu.
 
 Luồng xác nhận. Người trực bấm nút. ESP32 tắt còi ngay tại chỗ, ghi lại các mã sự kiện đang chờ xác nhận và gửi bản tin `ack` mỗi giây. Pi nhận ACK, chuyển sự kiện sang trạng thái đã xác nhận, ghi file, rồi gửi lại `state` có mã vừa xác nhận trong trường `acked`. ESP32 thấy mã của mình trong `acked` thì ngừng gửi lặp.
 
@@ -869,7 +902,7 @@ Bảng 2.4 tóm tắt các lựa chọn chính, kèm phương án thay thế mà
 
 Camera C270 xuất 30 ảnh mỗi giây, trong khi YOLO trên Pi chỉ xử lý được khoảng 7 ảnh mỗi giây. Nếu chương trình đọc camera và chạy YOLO tuần tự trong cùng một vòng lặp, các ảnh chưa đọc sẽ dồn lại trong bộ đệm của camera. Khi đó YOLO luôn xử lý ảnh cũ, và độ trễ tăng dần lên vài giây. Với hệ thống báo động, đây là lỗi nghiêm trọng vì người đã vào khu cấm mà hệ thống vẫn đang xem cảnh của mấy giây trước.
 
-Nhóm giải quyết bằng một luồng riêng chỉ làm việc đọc camera (`camera.py`). Luồng này gọi `grab()` liên tục để lấy ảnh nén ra khỏi bộ đệm, đánh số thứ tự cho mỗi ảnh, nhưng chỉ gọi `retrieve()` để giải nén khi vòng lặp chính đang chờ ảnh. Cách này đỡ tốn CPU cho những ảnh không dùng tới. Hai lệnh `grab()` và `retrieve()` được gọi trong cùng một luồng vì OpenCV không đảm bảo an toàn khi hai luồng cùng dùng một đối tượng camera. Vòng lặp chính gọi `get_latest(last_seq)` để lấy ảnh có số thứ tự lớn hơn ảnh vừa xử lý; nếu sau 2 giây vẫn không có ảnh mới thì hàm trả về rỗng, và vòng lặp coi lượt đó là "không nhìn được". Nhờ số thứ tự, một ảnh không bao giờ bị xử lý hai lần. Hình 2.3 minh họa cách hai luồng trao đổi ảnh.
+Nhóm giải quyết bằng một luồng riêng chỉ làm việc đọc camera (`camera.py`). Luồng này gọi `grab()` liên tục để lấy ảnh nén ra khỏi bộ đệm, đánh số thứ tự cho mỗi ảnh, nhưng chỉ gọi `retrieve()` để giải nén khi vòng lặp chính đang chờ ảnh. Cách này đỡ tốn CPU cho những ảnh không dùng tới. Hai lệnh `grab()` và `retrieve()` được gọi trong cùng một luồng vì OpenCV không đảm bảo an toàn khi hai luồng cùng dùng một đối tượng camera. Vòng lặp chính gọi `get_latest(last_seq)` để lấy ảnh có số thứ tự lớn hơn ảnh vừa xử lý; nếu sau 2 giây vẫn không có ảnh mới thì hàm trả về rỗng, và vòng lặp coi lượt đó là “không nhìn được”. Nhờ số thứ tự, một ảnh không bao giờ bị xử lý hai lần. Hình 2.3 minh họa cách hai luồng trao đổi ảnh.
 
 *Hình 2.3: Luồng đọc camera và vòng lặp chính trao đổi ảnh qua số thứ tự*
 
@@ -929,7 +962,7 @@ Mỗi khu cấm có một cửa sổ trượt dài T giây. Mỗi ảnh đã qua
 
 4. Vắng (EMPTY) khi đủ ảnh và không ảnh nào thấy người.
 
-Điều kiện báo động được xét trước điều kiện "quá ít ảnh". Như vậy, dù Pi đang chạy chậm, nếu đã đủ bằng chứng có người thì vẫn báo. Ngược lại, kết luận "vắng" chỉ được đưa ra khi có đủ ảnh. Đây là ng uyên tắc xuyên suốt của hệ thống: khung hình không quan sát được thì không bao giờ được coi là không có người.
+Điều kiện báo động được xét trước điều kiện “quá ít ảnh”. Như vậy, dù Pi đang chạy chậm, nếu đã đủ bằng chứng có người thì vẫn báo. Ngược lại, kết luận “vắng” chỉ được đưa ra khi có đủ ảnh. Đây là nguyên tắc xuyên suốt của hệ thống: khung hình không quan sát được thì không bao giờ được coi là không có người.
 
 *Bảng 2.5: Tham số cửa sổ thời gian đang dùng*
 
@@ -977,9 +1010,9 @@ Nhóm không đưa điều kiện thiếu sáng vào phạm vi. Xử lý ảnh t
 
 Dữ liệu được chụp bằng camera. Nhóm viết công cụ `capture_frames.py`; công cụ mở camera qua đúng mô-đun `camera.py` của chương trình chính, nên ảnh thu được có cùng định dạng, độ phân giải và tần số điện lưới như lúc chạy thật. Mỗi lần chạy công cụ gọi là một phiên; ảnh của mỗi phiên lưu trong một thư mục riêng, tên ảnh mang tên phiên.
 
-Công cụ hiện hình trực tiếp trên màn hình, người chụp bấm phím để lấy ảnh, tối đa 220 ảnh mỗi phiên. Nhóm chụp từng ảnh thay vì quay video rồi tách ảnh vì hai lý do: không cần thêm bước tách ảnh, và tránh được rất nhiều ảnh gần trùng nhau của video 30 ảnh/giây, đỡ công gán nhãn. Người chụp thấy cảnh nên bảo đảm được mỗi phiên có đủ các cảnh khó; quy định là bấm đều tay suốt trình tự, kể cả lúc người đang đi, cúi hoặc bị che, không chỉ lúc người đứng yên. Đổi lại, người chụp có thể vô tình bấm nhiều hơn ở cảnh dễ.
+Công cụ hiện hình trực tiếp trên màn hình, người chụp bấm phím để lấy ảnh, tối đa 220 ảnh mỗi phiên. Nhóm chụp từng ảnh thay vì quay video rồi tách ảnh vì hai lý do: không cần thêm bước tách ảnh, và tránh được rất nhiều ảnh gần trùng nhau của video 30 ảnh/giây, giảm công gán nhãn. Người chụp thấy cảnh nên bảo đảm được mỗi phiên có đủ các cảnh khó; quy định là bấm đều tay suốt trình tự, kể cả lúc người đang đi, cúi hoặc bị che, không chỉ lúc người đứng yên. Đổi lại, người chụp có thể vô tình bấm nhiều hơn ở cảnh dễ.
 
-Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau đồ vật, cúi hoặc ngồi; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng tương phản ở trong căn phòng và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được nêu ở mục 3.3.3. Nhóm chụp tổng cộng 16 phiên (s01–s16), phần lớn ở góc cửa sổ là chỗ đặt camera khi chạy thật; danh sách phiên ở Bảng 3.5.
+Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau đồ vật, cúi hoặc ngồi; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng trong phòng (bật, tắt bớt đèn, mở, đóng rèm, không làm tối hẳn) và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được nêu ở mục 3.3.3. Nhóm chụp tổng cộng 16 phiên (s01–s16), phần lớn ở góc cửa sổ là chỗ đặt camera khi chạy thật; danh sách phiên ở Bảng 3.5.
 
 Ngoài ảnh tự chụp, nhóm dùng hai nguồn dữ liệu công khai (Bảng 2.6). Ảnh tự chụp phần lớn có vài người ở trong một căn phòng. Nếu chỉ học dữ liệu này, mô hình dễ quên cách tách từng người trong ảnh nhiều người mà nó đã học từ COCO. Trộn lại một phần ảnh COCO vào tập train (phát lại dữ liệu cũ) giúp mô hình giữ kiến thức đó. Vì COCO là dữ liệu mô hình gốc đã học, COCO chỉ được đưa vào train, không dùng làm val hay test.
 
@@ -995,11 +1028,11 @@ Ngoài ảnh tự chụp, nhóm dùng hai nguồn dữ liệu công khai (Bảng
 
 ### 2.4.3 Gán nhãn và chia tập theo phiên
 
-Nhóm gán nhãn trên CVAT với một nhãn duy nhất là person, xuất ra định dạng YOLO 1.1. Mọi người nhìn thấy trong ảnh đều có khung, kể cả người chỉ lộ một phần, và khung ôm phần nhìn thấy. Quy trình gồm hai bước: mô hình YOLO vẽ khung nháp tự động và nạp vào CVAT, sau đó người gán nhãn soát và sửa tay và kiểm tra lại từng ảnh sao cho không có nhãn não được gán bị nhầm lẫn. Bước soát tay là bắt buộc vì khung nháp bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
+Nhóm gán nhãn trên CVAT với một nhãn duy nhất là person, xuất ra định dạng YOLO 1.1. Mọi người nhìn thấy trong ảnh đều có khung, kể cả người chỉ lộ một phần, và khung ôm phần nhìn thấy. Quy trình gồm hai bước: mô hình YOLO vẽ khung nháp tự động và nạp vào CVAT, sau đó người gán nhãn soát, sửa tay và kiểm tra lại từng ảnh để không có nhãn nào bị gán nhầm. Bước soát tay là bắt buộc vì khung nháp bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
 
-Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho tập test: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót, nên nhãn nghiêng về mô hình gốc. Vì vậy phiên các phiên test được vẽ nháp bằng mô hình gốc rồi sau đó sửa lại bằng tay sao cho chính xác nhất.
+Khung nháp do mô hình gốc vẽ có một nhược điểm khi dùng cho tập test: người sửa dễ giữ khung có sẵn và bỏ sót đúng những người mà mô hình gốc cũng bỏ sót, nên nhãn nghiêng về mô hình gốc. Cách khắc phục đúng là gán tay hoàn toàn các phiên test, hoặc vẽ nháp bằng một mô hình khác với các mô hình được so sánh. Nhóm chỉ làm được như vậy với phiên s10 (gán tay hoàn toàn). Các phiên test khác (s05, s07, s08, s15, s16) vẫn được vẽ nháp bằng mô hình YOLO rồi sửa tay từng ảnh, nên nhãn của chúng có thể nghiêng về mô hình gốc. Đây là một giới hạn của phép đánh giá mô hình, được nêu lại ở mục 3.3.3 và 3.6.2.
 
-Điểm quan trọng nhất của bước này là chia tập theo phiên chứ không chia theo từng ảnh. Hai ảnh liên tiếp trong một phiên chụp cách nhau khoảng một giây hoặc ít hơn, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như "đã thấy đáp án", và điểm số trên test sẽ cao giả. Mỗi phiên vì vậy chỉ thuộc một tập, với vai trò như Bảng 2.7.
+Điểm quan trọng nhất của bước này là chia tập theo phiên chứ không chia theo từng ảnh. Hai ảnh liên tiếp trong một phiên chụp cách nhau khoảng một giây hoặc ít hơn, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như “đã thấy đáp án”, và điểm số trên test sẽ cao giả. Mỗi phiên vì vậy chỉ thuộc một tập, với vai trò như Bảng 2.7.
 
 *Bảng 2.7: Vai trò của ba tập dữ liệu*
 
@@ -1033,9 +1066,9 @@ Kết quả huấn luyện có tính ngẫu nhiên, nên mỗi cấu hình đư�
 
 ### 2.5.1 Hai trạng thái độc lập: xâm nhập và quan sát camera
 
-Hệ thống phải theo dõi cùng lúc hai câu hỏi khác nhau: "có người trong khu cấm không" và "camera có đang nhìn được không". Nếu gộp hai câu hỏi vào một máy trạng thái, một sự cố có thể xóa mất sự cố kia. Ví dụ, đang báo động xâm nhập mà camera bị che, một máy trạng thái chung dễ chuyển sang "mất quan sát" và quên mất rằng vẫn còn một cảnh báo xâm nhập chưa xác nhận.
+Hệ thống phải theo dõi cùng lúc hai câu hỏi khác nhau: “có người trong khu cấm không” và “camera có đang nhìn được không”. Nếu gộp hai câu hỏi vào một máy trạng thái, một sự cố có thể xóa mất sự cố kia. Ví dụ, đang báo động xâm nhập mà camera bị che, một máy trạng thái chung dễ chuyển sang “mất quan sát” và quên mất rằng vẫn còn một cảnh báo xâm nhập chưa xác nhận.
 
-Vì vậy nhóm tách thành hai máy trạng thái độc lập: máy trạng thái xâm nhập (`intrusion.py`) và máy trạng thái quan sát (`observation.py`). Mỗi máy có bộ đếm mã sự kiện riêng: sự kiện xâm nhập mang mã `I1`, `I2`..., sự kiện quan sát mang mã `O1`, `O2`... Chỉ vòng lặp chính `main.py` nhìn thấy cả hai, và nó dùng trạng thái quan sát để quyết định khi nào được tin kết luận "vắng" của các cửa sổ khu.
+Vì vậy nhóm tách thành hai máy trạng thái độc lập: máy trạng thái xâm nhập (`intrusion.py`) và máy trạng thái quan sát (`observation.py`). Mỗi máy có bộ đếm mã sự kiện riêng: sự kiện xâm nhập mang mã `I1`, `I2`..., sự kiện quan sát mang mã `O1`, `O2`... Chỉ vòng lặp chính `main.py` nhìn thấy cả hai, và nó dùng trạng thái quan sát để quyết định khi nào được tin kết luận “vắng” của các cửa sổ khu.
 
 Raspberry Pi là nơi duy nhất giữ trạng thái. ESP32 không tự suy luận gì về xâm nhập hay quan sát, chỉ làm theo đèn và còi mà Pi yêu cầu. Thiết kế này nhằm tránh việc hai thiết bị giữ hai phiên bản trạng thái khác nhau sau khi mất kết nối.
 
@@ -1059,7 +1092,7 @@ Máy trạng thái xâm nhập có bốn trạng thái, như Hình 2.5 và Bản
 
 *Nguồn: nhóm thực hiện*
 
-Có hai quy tắc đáng chú ý. Thứ nhất, cảnh báo không tự tắt khi người đã rời đi. Chỉ người trực bấm nút mới đưa sự kiện sang "đã xác nhận". Một người lẻn vào rồi ra nhanh vẫn để lại cảnh báo cho người trực biết. Thứ hai, sự kiện chỉ kết thúc khi mọi khu cấm có kết luận EMPTY, tức camera nhìn đủ ảnh và không thấy ai. Kết luận UNKNOWN (camera bị che, Pi chạy chậm) giữ nguyên sự kiện. Trong lúc sự kiện còn mở, khu nào báo động thêm thì được bổ sung vào danh sách khu của sự kiện.
+Có hai quy tắc đáng chú ý. Thứ nhất, cảnh báo không tự tắt khi người đã rời đi. Chỉ người trực bấm nút mới đưa sự kiện sang “đã xác nhận”. Một người lẻn vào rồi ra nhanh vẫn để lại cảnh báo cho người trực biết. Thứ hai, sự kiện chỉ kết thúc khi mọi khu cấm có kết luận EMPTY, tức camera nhìn đủ ảnh và không thấy ai. Kết luận UNKNOWN (camera bị che, Pi chạy chậm) giữ nguyên sự kiện. Trong lúc sự kiện còn mở, khu nào báo động thêm thì được bổ sung vào danh sách khu của sự kiện.
 
 Sau khi sự kiện kết thúc, nếu người quay lại khu cấm thì máy trạng thái mở một sự kiện mới với mã mới, còi kêu lại dù trước đó đã bấm nút. Đây là kịch bản K5 ở chương 3.
 
@@ -1080,7 +1113,7 @@ Máy trạng thái quan sát cần trả lời mỗi vòng lặp một câu hỏ
 
 *Nguồn: nhóm thực hiện*
 
-Ảnh có độ chi tiết dưới ngưỡng không được đưa vào cửa sổ khu, giống hệt trường hợp mất hình. Như vậy cửa sổ của các khu cấm không nhận thêm mẫu "không thấy người" từ những ảnh bị che, và không thể đi tới kết luận "vắng".
+Ảnh có độ chi tiết dưới ngưỡng không được đưa vào cửa sổ khu, giống hệt trường hợp mất hình. Như vậy cửa sổ của các khu cấm không nhận thêm mẫu “không thấy người” từ những ảnh bị che, và không thể đi tới kết luận “vắng”.
 
 *Hình 2.6: Máy trạng thái quan sát camera*
 
@@ -1098,9 +1131,9 @@ Máy trạng thái quan sát có bốn trạng thái (Hình 2.6):
 
 Ngưỡng 5 giây được chọn từ thực tế: mỗi lần mở camera mất khoảng 3,5 giây không có ảnh dùng được. Ngưỡng ngắn hơn sẽ làm hệ thống báo mất quan sát ngay mỗi lần khởi động.
 
-Riêng ngưỡng độ chi tiết chưa đủ để bảo vệ kết luận "vắng". Trong lúc camera đang bị che dần hoặc vừa được bỏ che, có những ảnh chỉ bị che một nửa: độ chi tiết vẫn trên 25 nên ảnh vẫn vào cửa sổ, trong khi YOLO không thấy người vì người đã bị che khuất. Nếu chỉ dựa vào ngưỡng, cửa sổ có thể kết luận "vắng" và đóng sai một sự kiện đang mở. Vì vậy hệ thống có thêm quy tắc: chỉ tin kết luận "vắng" khi camera đã nhìn tốt liên tục ít nhất T giây. Máy trạng thái quan sát ghi lại thời điểm cuối cùng không nhìn được; nếu chưa qua đủ T giây kể từ thời điểm đó, vòng lặp chính đổi mọi kết luận EMPTY thành UNKNOWN trước khi đưa sang máy trạng thái xâm nhập.
+Riêng ngưỡng độ chi tiết chưa đủ để bảo vệ kết luận “vắng”. Trong lúc camera đang bị che dần hoặc vừa được bỏ che, có những ảnh chỉ bị che một nửa: độ chi tiết vẫn trên 25 nên ảnh vẫn vào cửa sổ, trong khi YOLO không thấy người vì người đã bị che khuất. Nếu chỉ dựa vào ngưỡng, cửa sổ có thể kết luận “vắng” và đóng sai một sự kiện đang mở. Vì vậy hệ thống có thêm quy tắc: chỉ tin kết luận “vắng” khi camera đã nhìn tốt liên tục ít nhất T giây. Máy trạng thái quan sát ghi lại thời điểm cuối cùng không nhìn được; nếu chưa qua đủ T giây kể từ thời điểm đó, vòng lặp chính đổi mọi kết luận EMPTY thành UNKNOWN trước khi đưa sang máy trạng thái xâm nhập.
 
-Hai máy trạng thái còn liên hệ với nhau ở một điểm nữa. Khi một sự kiện xâm nhập được mở lúc trạng thái quan sát không phải "tốt", bản tin `event` mang cờ `after_blind: true`, nghĩa là "xâm nhập sau mất quan sát". Cờ này cho người trực biết người đó có thể đã vào khu cấm trong lúc camera bị che (kịch bản K2).
+Hai máy trạng thái còn liên hệ với nhau ở một điểm nữa. Khi một sự kiện xâm nhập được mở lúc trạng thái quan sát không phải “tốt”, bản tin `event` mang cờ `after_blind: true`, nghĩa là “xâm nhập sau mất quan sát”. Cờ này cho người trực biết người đó có thể đã vào khu cấm trong lúc camera bị che (kịch bản K2).
 
 Phương pháp độ chi tiết cũng có giới hạn: vật che mỏng hoặc che một phần có thể không bị phát hiện, và người đứng sát camera có thể làm độ chi tiết xuống dưới ngưỡng.
 
@@ -1239,7 +1272,7 @@ Thư viện PubSubClient trên ESP32 chỉ gửi được bản tin QoS 0, tức
 
 Heartbeat được gửi mỗi 2 giây từ vòng lặp chính. ESP32 chỉ dùng `hb` để biết Pi còn sống, không dùng `state`, vì `state` có retain: broker có thể gửi lại bản `state` cũ dù Pi đã dừng từ lâu. ESP32 chưa nhận được nhịp `hb` nào kể từ khi khởi động cũng coi là mất tín hiệu từ Pi.
 
-Cả Pi và ESP32 đều đăng ký "di chúc" (Last Will and Testament, LWT) khi kết nối: nếu thiết bị rớt mạng đột ngột, broker tự gửi `offline` lên topic `status` của thiết bị đó. Thời gian keep-alive đặt là 10 giây, nên broker phát hiện thiết bị mất kết nối sau khoảng 15 giây (1,5 lần keep-alive). Khi Pi dừng chương trình một cách bình thường, broker không gửi di chúc, nên Pi tự gửi `offline` trước khi ngắt kết nối.
+Cả Pi và ESP32 đều đăng ký “di chúc” (Last Will and Testament, LWT) khi kết nối: nếu thiết bị rớt mạng đột ngột, broker tự gửi `offline` lên topic `status` của thiết bị đó. Thời gian keep-alive đặt là 10 giây, nên broker phát hiện thiết bị mất kết nối sau khoảng 15 giây (1,5 lần keep-alive). Khi Pi dừng chương trình một cách bình thường, broker không gửi di chúc, nên Pi tự gửi `offline` trước khi ngắt kết nối.
 
 ### 2.6.5 Xử lý mất kết nối và kết nối lại
 
@@ -1257,7 +1290,7 @@ Thiết kế còn một giới hạn: khi WiFi vẫn còn nhưng Pi tắt hẳn,
 
 Trạm cảnh báo dùng module ESP-32S (chip ESP32-D0WDQ6) hàn trực tiếp lên bo mạch in do nhóm thiết kế. Mạch gồm sáu khối: nguồn, vi điều khiển, đèn trạng thái, điều khiển còi, nút bấm và màn hình.
 
-Khối nguồn (Hình 2.7) nhận 5 V từ adapter qua jack DC. Đường 5 V cấp thẳng cho còi, còn IC ổn áp tuyến tính U2 (vỏ SOT-223) hạ xuống 3,3 V cho module ESP32, các LED, nút bấm và màn hình. Nhóm chọn ổn áp tuyến tính thay vì mạch nguồn xung vì mạch đơn giản, ít linh kiện và không gây nhiễu chuyển mạch. U2 là IC 1117-3.3 (họ AMS1117), dòng ra tối đa 1 A, điện áp rơi tối thiểu tối đa 1,3 V [6]; chênh lệch vào ra 1,7 V nên U2 vẫn ổn áp khi nguồn vào sụt tới khoảng 4,6 V. Dòng tổng đo được của bo là 75 mA khi bình thường và 100 mA khi cảnh báo (mục 3.4); phần tăng thêm chủ yếu là dòng còi lấy trực tiếp từ đường 5 V, nên dòng qua U2 chỉ khoảng 75–80 mA. Lấy cận trên 0,1 A, tổn hao trên U2 khoảng 1,8 × 0,1 ≈ 0,18 W; với nhiệt trở vỏ SOT-223 là 150 °C/W [6], nhiệt độ mối nối chỉ tăng khoảng 27 °C, xa giới hạn 125 °C. Các đỉnh dòng khoảng 0,5 A khi ESP32 phát WiFi chỉ kéo dài cỡ mili giây nên không làm IC quá nhiệt. Mỗi phía của U2 có tụ 22 µF giữ điện áp ổn định khi dòng của ESP32 tăng đột ngột lúc phát WiFi, và tụ 100 nF lọc nhiễu tần số cao. LED1 nối qua R1 1 kΩ sáng khi có nguồn 3,3 V, giúp kiểm tra nhanh lúc lắp đặt.
+Khối nguồn (Hình 2.7) nhận 5 V từ adapter qua jack DC. Đường 5 V cấp thẳng cho còi, còn IC ổn áp tuyến tính U2 (vỏ SOT-223) hạ xuống 3,3 V cho module ESP32, các LED, nút bấm và màn hình. Nhóm chọn ổn áp tuyến tính thay vì mạch nguồn xung vì mạch đơn giản, ít linh kiện và không gây nhiễu chuyển mạch. U2 là IC 1117-3.3 (họ AMS1117), dòng ra tối đa 1 A, điện áp rơi tối thiểu tối đa 1,3 V theo datasheet của AMS1117; chênh lệch vào ra 1,7 V nên U2 vẫn ổn áp khi nguồn vào sụt tới khoảng 4,6 V. Dòng tổng đo được của bo là 75 mA khi bình thường và 100 mA khi cảnh báo (mục 3.4); phần tăng thêm chủ yếu là dòng còi lấy trực tiếp từ đường 5 V, nên dòng qua U2 chỉ khoảng 75–80 mA. Lấy cận trên 0,1 A, tổn hao trên U2 khoảng 1,8 × 0,1 ≈ 0,18 W; với nhiệt trở vỏ SOT-223 là 150 °C/W theo datasheet, nhiệt độ mối nối chỉ tăng khoảng 27 °C, xa giới hạn 125 °C. Các đỉnh dòng khoảng 0,5 A khi ESP32 phát WiFi chỉ kéo dài cỡ mili giây nên không làm IC quá nhiệt. Mỗi phía của U2 có tụ 22 µF giữ điện áp ổn định khi dòng của ESP32 tăng đột ngột lúc phát WiFi, và tụ 100 nF lọc nhiễu tần số cao. LED1 nối qua R1 1 kΩ sáng khi có nguồn 3,3 V, giúp kiểm tra nhanh lúc lắp đặt.
 
 *Hình* 2.7: Khối *nguồn* 5 V / 3,3 V
 
@@ -1271,7 +1304,7 @@ Khối vi điều khiển (Hình 2.8). Chân EN có điện trở kéo lên R2 1
 
 Khối đèn trạng thái (Hình 2.9, bên trái). Mỗi LED nối theo chuỗi chân GPIO, điện trở 330 Ω, LED, xuống GND, và sáng khi chân ở mức cao. Với điện áp rơi điển hình khoảng 2,0 V của LED 5 mm loại thường, dòng qua mỗi LED là (3,3 − 2,0) / 330 ≈ 4 mA, thấp hơn nhiều so với mức khoảng 20 mA mà một chân GPIO cấp được an toàn nhưng vẫn đủ sáng để nhìn thấy trong phòng.
 
-Khối điều khiển còi (Hình 2.9, bên phải). Còi là loại chủ động 5 V, tự phát tiếng khi được cấp điện, nên firmware chỉ cần bật, tắt chân GPIO23 chứ không phải tạo xung. Còi cần 5 V và dòng lớn hơn khả năng cấp của chân GPIO, nên được nối giữa nguồn 5 V và cực góp của transistor NPN Q1 (S8050); chân GPIO chỉ cấp dòng gốc khoảng (3,3 − 0,7) / 1.000 ≈ 2,6 mA qua R12 1 kΩ. S8050 có hệ số khuếch đại dòng tối thiểu 120 [7], nên với dòng còi đo được khoảng 25 mA (mục 3.4), dòng gốc cần để Q1 dẫn chỉ khoảng 0,2 mA; dòng gốc 2,6 mA lớn gấp hơn 10 lần, bảo đảm Q1 dẫn bão hòa và tổn hao trên Q1 chỉ vài mW. Điện trở R11 10 kΩ kéo cực gốc xuống GND để còi không kêu khi ESP32 đang khởi động và chân chưa được cấu hình. Diode D1 (1N4148W, dòng thuận tối đa khoảng 150 mA [8]) mắc ngược song song với còi để dập xung điện áp ngược khi transistor tắt, bảo vệ Q1.
+Khối điều khiển còi (Hình 2.9, bên phải). Còi là loại chủ động 5 V, tự phát tiếng khi được cấp điện, nên firmware chỉ cần bật, tắt chân GPIO23 chứ không phải tạo xung. Còi cần 5 V và dòng lớn hơn khả năng cấp của chân GPIO, nên được nối giữa nguồn 5 V và cực góp của transistor NPN Q1 (S8050); chân GPIO chỉ cấp dòng gốc khoảng (3,3 − 0,7) / 1.000 ≈ 2,6 mA qua R12 1 kΩ. S8050 có hệ số khuếch đại dòng tối thiểu 120 theo datasheet của S8050, nên với dòng còi đo được khoảng 25 mA (mục 3.4), dòng gốc cần để Q1 dẫn chỉ khoảng 0,2 mA; dòng gốc 2,6 mA lớn gấp hơn 10 lần, bảo đảm Q1 dẫn bão hòa và tổn hao trên Q1 chỉ vài mW. Điện trở R11 10 kΩ kéo cực gốc xuống GND để còi không kêu khi ESP32 đang khởi động và chân chưa được cấu hình. Diode D1 (1N4148W, dòng thuận tối đa khoảng 150 mA theo datasheet) mắc ngược song song với còi để dập xung điện áp ngược khi transistor tắt, bảo vệ Q1.
 
 *Hình 2.9: Khối đèn trạng thái và khối điều khiển còi*
 
@@ -1299,9 +1332,9 @@ Sơ đồ nguyên lý và mạch in được vẽ bằng EasyEDA, phần mềm t
 
 ### 2.7.2 Bảng linh kiện và phân bố chân
 
-Hình 2.13 là sơ đồ chân của module ESP-32S, vẽ lại theo datasheet của hãng [9]. Bảng 2.14 ghi các chân của module nối với từng linh kiện trên bo.
+Hình 2.13 là sơ đồ chân của module ESP-32S, vẽ lại theo datasheet của hãng Ai-Thinker. Bảng 2.14 ghi các chân của module nối với từng linh kiện trên bo.
 
-*Hình 2.13: Sơ đồ chân module ESP-32S (vẽ lại theo [9])*
+*Hình 2.13: Sơ đồ chân module ESP-32S (vẽ lại theo datasheet của Ai-Thinker)*
 
 *Bảng 2.14: Phân bố chân ESP32 trên bo cảnh báo*
 
@@ -1329,7 +1362,7 @@ Bảng 2.15 liệt kê linh kiện trên bo.
 | **Ký hiệu** | **Linh kiện** | **Số lượng** | **Chức năng** |
 | --- | --- | --- | --- |
 | U1 | Module ESP-32S (Ai-Thinker) | 1 | Vi điều khiển, WiFi |
-| U2 | aIC ổn áp 1117-3.3 (AMS1117-3.3), vỏ SOT-223 | 1 | Hạ 5 V xuống 3,3 V |
+| U2 | IC ổn áp 1117-3.3 (AMS1117-3.3), vỏ SOT-223 | 1 | Hạ 5 V xuống 3,3 V |
 | Q1 | Transistor NPN S8050, vỏ SOT-23 | 1 | Đóng cắt còi |
 | D1 | Diode 1N4148W, vỏ SOD-123 | 1 | Dập xung ngược của còi |
 | BUZZER2 | Còi chủ động 5 V | 1 | Báo động bằng âm thanh |
@@ -1353,9 +1386,9 @@ Bảng 2.15 liệt kê linh kiện trên bo.
 
 *Nguồn: nhóm thực hiện*
 
-Hình 2.14 là sơ đồ chân của các linh kiện còn lại trên bo, vẽ lại theo datasheet [6], [7], [8]. Nhóm dùng hình này cùng với sơ đồ nguyên lý (Hình 2.11) để hàn đúng chiều U2, Q1, D1, còi và đầu cắm màn hình.
+Hình 2.14 là sơ đồ chân của các linh kiện còn lại trên bo, vẽ lại theo datasheet của từng linh kiện (AMS1117, S8050, 1N4148W). Nhóm dùng hình này cùng với sơ đồ nguyên lý (Hình 2.11) để hàn đúng chiều U2, Q1, D1, còi và đầu cắm màn hình.
 
-*Hình 2.14: Sơ đồ chân các linh kiện trên bo cảnh báo (vẽ lại theo [6], [7], [8])*
+*Hình 2.14: Sơ đồ chân các linh kiện trên bo cảnh báo (vẽ lại theo datasheet của từng linh kiện)*
 
 ### 2.7.3 Lưu đồ firmware
 
@@ -1419,7 +1452,7 @@ Màn hình chia thành ba phần. Dòng trên cùng luôn hiển thị tình tr�
 
 | **Ưu tiên** | **Tình huống** | **Tiêu đề** | **Thông tin chi tiết** |
 | --- | --- | --- | --- |
-| 1 | Đang cảnh báo xâm nhập | XAM NHAP! (nháy, đảo màu) | Mã sự kiện, các khu có người, nhắc bấm nút xác nhận; ghi "đã tắt còi tại chỗ" nếu người trực đã bấm nút khi mất mạng |
+| 1 | Đang cảnh báo xâm nhập | XAM NHAP! (nháy, đảo màu) | Mã sự kiện, các khu có người, nhắc bấm nút xác nhận; ghi “đã tắt còi tại chỗ” nếu người trực đã bấm nút khi mất mạng |
 | 2 | ESP32 mất tín hiệu từ Pi | MAT TIN HIEU (nháy, đảo màu) | Nguyên nhân (mất WiFi, mất kết nối broker hoặc Pi không gửi hb), thời gian từ nhịp hb cuối, số mã đang chờ gửi ACK |
 | 3 | Cảnh báo quan sát chưa xác nhận | MAT HINH (nháy, đảo màu) | Mã sự kiện quan sát, camera bị che hoặc mất ảnh, nhắc bấm nút xác nhận |
 | 4 | Xâm nhập đã xác nhận, chờ vắng người | DA XAC NHAN | Mã sự kiện, các khu có người, đang chờ khu cấm vắng |
@@ -1430,7 +1463,7 @@ Màn hình chia thành ba phần. Dòng trên cùng luôn hiển thị tình tr�
 
 Font chữ mặc định của thư viện Adafruit GFX không có dấu tiếng Việt, nên nội dung trên màn hình được viết không dấu. Để không ảnh hưởng tới việc đọc nút và nháy đèn, màn hình không được vẽ lại ở mỗi vòng `loop()` mà tối đa 2 lần mỗi giây, cũng theo cách so sánh với `millis()`. Mỗi lần vẽ, toàn bộ khung hình 1 KB được gửi qua I2C ở tốc độ 400 kHz, mất khoảng 25 ms.
 
-Khi ESP32 khởi động, màn hình hiển thị dòng "Dang khoi dong..." cho tới khi vòng lặp chính bắt đầu chạy. Nếu không tìm thấy màn hình trên bus I2C, firmware ghi log ra cổng Serial và bỏ qua phần hiển thị; đèn, còi và nút bấm vẫn hoạt động bình thường. Như vậy màn hình là phần bổ sung thông tin, hỏng màn hình không làm mất chức năng cảnh báo.
+Khi ESP32 khởi động, màn hình hiển thị dòng “Dang khoi dong...” cho tới khi vòng lặp chính bắt đầu chạy. Nếu không tìm thấy màn hình trên bus I2C, firmware ghi log ra cổng Serial và bỏ qua phần hiển thị; đèn, còi và nút bấm vẫn hoạt động bình thường. Như vậy màn hình là phần bổ sung thông tin, hỏng màn hình không làm mất chức năng cảnh báo.
 
 ## 2.8 Kết luận chương 2
 
@@ -1465,11 +1498,11 @@ Bảng 3.1 và Bảng 3.2 liệt kê phần cứng và phần mềm dùng trong 
 
 | **Thành phần** | **Phiên bản** |
 | --- | --- |
-| Hệ điều hành Pi | Raspberry Pi OS (Debian GNU/Linux 13 "trixie") |
+| Hệ điều hành Pi | Raspberry Pi OS (Debian GNU/Linux 13 “trixie”) |
 | Ultralytics | 8.4.194 |
 | NCNN | 1.0.20261020 |
 | PyTorch (CPU) | 2.15.0 |
-| OpenCV | 5.0.0.93 |
+| OpenCV | 5.0.0.93 khi đo ở mục 3.2.2; 4.14.0.94 từ mục 3.2.3 trở đi |
 | Broker MQTT | Mosquitto 2.0.21 |
 | Thư viện MQTT trên Pi | paho-mqtt 2.1.0 |
 | Firmware ESP32 | Arduino framework trên PlatformIO, PubSubClient 2.8, ArduinoJson 7 |
@@ -1535,7 +1568,7 @@ FPS trong Bảng 3.4 là số ảnh vòng lặp chính xử lý được mỗi g
 
 ## 3.3 Huấn luyện và đánh giá mô hình
 
-Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết quả so với mô hình gốc (PCN2). Vòng 1 làm theo thiết kế ở mục 2.4; mỗi vòng sau được thêm vào khi vòng trước không vượt được mô hình gốc trên tập test. Mọi chỉ số precision (P), recall (R), mAP50 và mAP50-95 được tính bằng hàm `model.val` của Ultralytics, chỉ lớp người, ảnh 320 px. P và R lấy ở ngưỡng tin cậy cho F1 cao nhất, không phải ngưỡng conf = 0,25 dùng trên Pi. Kết quả của nhiều seed ghi dạng trung bình ± độ lệch chuẩn, độ lệch chuẩn tính theo cách chia cho số seed (hàm `np.std`).
+Mục này trình bày dữ liệu, năm vòng tinh chỉnh YOLO11n và kết quả so với mô hình gốc (PCN2). Vòng 1 làm theo thiết kế ở mục 2.4; mỗi vòng sau được thêm vào khi vòng trước không vượt được mô hình gốc trên tập test. Mọi chỉ số precision (P), recall (R), mAP50 và mAP50-95 được tính bằng hàm `model.val` của Ultralytics, chỉ lớp người, ảnh 320 px. P và R lấy ở ngưỡng tin cậy cho F1 cao nhất, không phải ngưỡng conf = 0,25 dùng trên Pi. Kết quả của nhiều seed ghi dạng trung bình ± độ lệch chuẩn, độ lệch chuẩn là độ lệch chuẩn mẫu, chia cho số seed trừ 1 (n − 1), cùng cách tính với độ trễ ở mục 3.5.2.
 
 ### 3.3.1 Bộ dữ liệu
 
@@ -1549,14 +1582,14 @@ Nhóm chụp tổng cộng 16 phiên bằng chính camera C270 theo cách ở m�
 | s04–s06 | Góc cửa sổ | 656 | Vẽ nháp gán nhãn tự động, sửa tay |
 | s07 | Góc cửa sổ | 219 | Vẽ nháp gán nhãn tự động, sửa tay |
 | s08 | Phòng khác | 219 | Vẽ nháp gán nhãn tự động, sửa tay |
-| s09, s10 | Góc cửa sổ | 440 | Vẽ nháp gán nhãn tự động, sửa tay |
+| s09, s10 | Góc cửa sổ | 440 | s09: vẽ nháp tự động, sửa tay; s10: gán tay hoàn toàn |
 | s11–s14 | Góc cửa sổ | 880 | Vẽ nháp gán nhãn tự động, sửa tay |
 | s15 | Hành lang khác | 220 | Vẽ nháp gán nhãn tự động, sửa tay |
 | s16 | Góc cửa sổ | 220 | Vẽ nháp gán nhãn tự động, sửa tay |
 
 *Nguồn: nhóm thực hiện*
 
-Các phiên đều được vẽ khung nháp gán nhãn tự động trước rồi sau đó được soát lại và sửa tay từng ảnh sau cho nhãn không bị sai lệch.
+Trừ phiên s10 được gán tay hoàn toàn, các phiên đều được vẽ khung nháp tự động trước, rồi được soát lại và sửa tay từng ảnh sao cho nhãn không bị sai lệch.
 
 Ngoài dữ liệu tự chụp, nhóm dùng hai nguồn công khai. Từ vòng 2, tập train được trộn thêm ảnh COCO 2017: khoảng 800 ảnh ở vòng 2, 3 và khoảng 3.000 ảnh ở vòng 4, 5, chỉ lấy ảnh cảnh trong nhà có 2–6 người, bỏ ảnh đám đông, chỉ giữ nhãn người. COCO là dữ liệu mà mô hình gốc đã học; trộn lại giúp mô hình không quên cách tách từng người khi học dữ liệu mới, nên COCO chỉ vào train, không dùng làm val hay test. Vòng 2 dùng 477 khung hình của bộ dữ liệu WiseNET (giấy phép CC0, camera trong nhà, 1.146 người) làm tập test.
 
@@ -1584,25 +1617,25 @@ Các vòng được chạy sau đều được thiết kế sau khi nhóm đã x
 
 | **Vòng** | **Tập val** | **Mô hình** | **Recall** | **mAP50-95** |
 | --- | --- | --- | --- | --- |
-| 1 | s03 | Gốc | – | 0,831 |
-|  |  | Tinh chỉnh (3 seed) | 1,0 | 0,870 ± 0,006 |
+| 1 | s03 | Gốc | 0,980 | 0,831 |
+|  |  | Tinh chỉnh (3 seed) | 1,0 | 0,870 ± 0,007 |
 | 2 | s07 | Gốc | 0,940 | 0,858 |
 |  |  | `v2b_seed0` | 0,936 | 0,829 |
 |  | s08 | Gốc | 0,895 | 0,839 |
 |  |  | `v2b_seed0` | 0,914 | 0,796 |
 | 3 | s09 | Gốc | 0,734 | 0,574 |
 |  |  | `v3_seed1` | 0,837 | 0,561 |
-|  |  | Trung bình 3 seed | 0,753 ± 0,060 | 0,548 ± 0,012 |
+|  |  | Trung bình 3 seed | 0,753 ± 0,073 | 0,548 ± 0,014 |
 | 4 | s09, s10 | Gốc | 0,756 | 0,606 |
-|  |  | Trung bình 3 seed | 0,768 ± 0,014 | 0,633 ± 0,001 |
+|  |  | Trung bình 3 seed | 0,768 ± 0,017 | 0,633 ± 0,001 |
 | 5 | s09, s10 | Gốc | 0,756 | 0,606 |
-|  |  | Trung bình 3 seed | 0,785 ± 0,024 | 0,639 ± 0,007 |
+|  |  | Trung bình 3 seed | 0,785 ± 0,029 | 0,639 ± 0,009 |
 
 *Nguồn: nhóm thực hiện*
 
-Ở vòng 1, val s03 quá dễ: mỗi ảnh một người cao khoảng 85% khung hình, mô hình gốc đã đạt mAP50 0,995, nên val không phân biệt được hai mô hình. Từ vòng 2, val được thay bằng các phiên khó hơn. Ở vòng 2, trên val s07 và s08 gộp, v2a đạt mAP50-95 0,809 ± 0,006, recall 0,910; v2b đạt 0,804 ± 0,008, recall 0,930; chênh 0,005 nhỏ hơn một độ lệch chuẩn nên nhóm chọn v2b theo recall, lấy seed 0. Ở vòng 3, cổng đạt nhờ seed 1 có recall cao bất thường so với hai seed còn lại (0,720 và 0,703). Ở vòng 4, cổng đạt sát: chênh 0,012, nhỏ hơn mức dao động khoảng ±0,02 của tập val. Ở vòng 5, cả 3 seed đều có recall trên val cao hơn mô hình gốc.
+Ở vòng 1, val s03 quá dễ: mỗi ảnh một người cao khoảng 85% khung hình, mô hình gốc đã đạt mAP50 0,995, nên val không phân biệt được hai mô hình: mô hình gốc đạt recall 0,980 (số này được đo bổ sung khi hoàn thiện quyển, cùng cách chạy model.val), cả 3 seed tinh chỉnh đạt recall 1,0. Từ vòng 2, val được thay bằng các phiên khó hơn. Ở vòng 2, trên val s07 và s08 gộp, v2a đạt mAP50-95 0,809 ± 0,007, recall 0,910; v2b đạt 0,804 ± 0,010, recall 0,930; chênh 0,005 nhỏ hơn một độ lệch chuẩn nên nhóm chọn v2b theo recall, lấy seed 0. Ở vòng 3, cổng đạt nhờ seed 1 có recall cao bất thường so với hai seed còn lại (0,720 và 0,703). Ở vòng 4, cổng đạt sát: chênh 0,012, nhỏ hơn mức dao động khoảng ±0,02 của tập val. Ở vòng 5, cả 3 seed đều có recall trên val cao hơn mô hình gốc.
 
-Hình 3.3 vẽ quá trình huấn luyện của `v5`, mô hình được đưa lên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
+Hình 3.3 vẽ quá trình huấn luyện của `v5`, mô hình đã được chạy thử trên Pi, từ file `results.csv` mà Ultralytics ghi sau mỗi epoch. Hàm mất mát trên tập train giảm đều suốt 100 epoch. Trên tập val, hàm mất mát vị trí khung gần như không giảm thêm sau khoảng 30 epoch đầu, còn hàm mất mát phân loại thấp nhất ở epoch 47 (0,696) rồi tăng nhẹ (0,737 ở epoch 100). Các chỉ số trên val cũng cao nhất ở epoch 47 (recall 0,818, mAP50-95 0,648) rồi giảm nhẹ (mAP50-95 0,627 ở epoch 100). Như vậy từ khoảng epoch 50, mô hình bắt đầu học thuộc tập train thay vì học thêm được điều có ích cho tập val. Vì đặt `patience` = 100 nên quá trình huấn luyện vẫn chạy đủ 100 epoch, nhưng Ultralytics giữ lại trọng số của epoch có chỉ số trên val tốt nhất, tức epoch 47; các số của `v5` trong Bảng 3.9 là của trọng số này. Hàm mất mát trên train giảm đột ngột từ epoch 91 vì ở 10 epoch cuối Ultralytics tắt phép ghép 4 ảnh (mosaic) nên ảnh train dễ hơn; hàm mất mát trên val không giảm theo, nên đây không phải là dấu hiệu mô hình tốt lên. Với seed 1 và seed 2, epoch có chỉ số trên val tốt nhất lần lượt là 62 và 34.
 
 *Hình 3.3: Hàm mất mát và chỉ số trên tập val theo epoch khi huấn luyện v5*
 
@@ -1617,7 +1650,7 @@ Bảng 3.8 ghi kết quả trên tập test của cả năm vòng; Bảng 3.9 gh
 | **Vòng** | **Tập test** | **Mô hình** | **P** | **R** | **mAP50** | **mAP50-95** |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | s05, s07, s08 | Gốc | 0,982 | 0,929 | 0,973 | 0,820 |
-|  |  | Tinh chỉnh (3 seed) | 0,900 ± 0,025 | 0,838 ± 0,042 | 0,896 ± 0,016 | 0,623 ± 0,009 |
+|  |  | Tinh chỉnh (3 seed) | 0,900 ± 0,031 | 0,838 ± 0,051 | 0,896 ± 0,019 | 0,623 ± 0,011 |
 | 2 | WiseNET | Gốc | 0,720 | 0,587 | 0,619 | 0,236 |
 |  |  | Vòng 1 (`ft_seed2`) | 0,178 | 0,029 | 0,014 | 0,005 |
 |  |  | `v2b_seed0` | 0,757 | 0,514 | 0,573 | 0,205 |
@@ -1625,10 +1658,10 @@ Bảng 3.8 ghi kết quả trên tập test của cả năm vòng; Bảng 3.9 gh
 |  |  | `v2b_seed0` | 0,908 | 0,708 | 0,815 | 0,576 |
 |  |  | `v3_seed1` | 0,882 | 0,653 | 0,787 | 0,547 |
 | 4 | s15 | Gốc | 0,980 | 0,896 | 0,962 | 0,821 |
-|  |  | Trung bình 3 seed | 0,968 ± 0,005 | 0,889 ± 0,006 | 0,949 ± 0,009 | 0,770 ± 0,017 |
+|  |  | Trung bình 3 seed | 0,968 ± 0,006 | 0,889 ± 0,007 | 0,949 ± 0,011 | 0,770 ± 0,021 |
 | 5 | s16 | Gốc | 0,864 | 0,828 | 0,891 | 0,659 |
-|  |  | Trung bình 3 seed | 0,796 ± 0,112 | 0,842 ± 0,030 | 0,836 ± 0,101 | 0,505 ± 0,069 |
-|  |  | Trung bình seed 0, 1 | 0,874 ± 0,020 | 0,862 ± 0,012 | 0,907 ± 0,008 | 0,554 ± 0,010 |
+|  |  | Trung bình 3 seed | 0,796 ± 0,137 | 0,842 ± 0,037 | 0,836 ± 0,124 | 0,505 ± 0,085 |
+|  |  | Trung bình seed 0, 1 (tính sau khi xem test, chỉ để tham khảo) | 0,874 ± 0,028 | 0,862 ± 0,017 | 0,907 ± 0,011 | 0,554 ± 0,013 |
 
 *Nguồn: nhóm thực hiện*
 
@@ -1651,7 +1684,9 @@ Bảng 3.8 ghi kết quả trên tập test của cả năm vòng; Bảng 3.9 gh
 
 **Vòng 4.** Recall trung bình 0,889 so với 0,896 của mô hình gốc, chênh nhỏ hơn mức dao động nên coi như ngang nhau; mAP50 thấp hơn gốc 0,013, vượt ngưỡng 0,01, nên không đạt. Phiên s15 lệch luật chụp ở hai điểm, đều bất lợi cho mô hình tinh chỉnh: chụp ở một hành lang khác, và nhãn được vẽ nháp bằng chính mô hình gốc. Kết quả này cho thấy vòng 4 không vượt mô hình gốc trên s15, nhưng không chứng minh được tinh chỉnh kém hơn tại chỗ đặt camera.
 
-**Vòng 5.** Recall tăng (0,842 so với 0,828) nhưng mAP50 thấp hơn mô hình gốc 0,055. Nguyên nhân là seed 2: bình thường trên val nhưng báo nhầm nhiều trên s16 (P 0,639). Sau khi xem kết quả test, nhóm đổi luật thành trung bình của seed 0 và 1, bỏ seed 2. Theo cách tính này mô hình tinh chỉnh đạt cả hai điều kiện: recall 0,862 so với 0,828 và mAP50 0,907 so với 0,891. Bỏ một seed sau khi xem test chính là việc mà luật trung bình 3 seed được đặt ra để ngăn, nên kết luận ở vòng 5 chỉ là kết luận có điều kiện. Kết quả của seed 2 cũng cho thấy việc tinh chỉnh chưa ổn định giữa các seed khi gặp cảnh mới.
+**Vòng 5.** Recall tăng (0,842 so với 0,828) nhưng mAP50 thấp hơn mô hình gốc 0,055. Nguyên nhân là seed 2: bình thường trên val nhưng báo nhầm nhiều trên s16 (P 0,639). Theo luật viết trước (trung bình 3 seed), vòng 5 không đạt. Sau khi xem kết quả test, nhóm có thử tính trung bình của seed 0 và 1, bỏ seed 2; theo cách tính này mô hình tinh chỉnh đạt cả hai điều kiện (recall 0,862 so với 0,828, mAP50 0,907 so với 0,891). Tuy nhiên bỏ một seed sau khi xem test chính là việc mà luật trung bình 3 seed được đặt ra để ngăn, nên số của 2 seed chỉ để tham khảo; kết quả chính thức của vòng 5 là không đạt. Kết quả của seed 2 cũng cho thấy việc tinh chỉnh chưa ổn định giữa các seed khi gặp cảnh mới.
+
+Để biết các chênh lệch ở vòng 5 có ý nghĩa hay chỉ do dao động của một tập test 220 ảnh, nhóm ước lượng khoảng tin cậy 95% bằng phương pháp bootstrap theo ảnh: lấy mẫu có hoàn lại 220 ảnh từ s16, lặp 2.000 lần, mỗi lần tính lại recall và mAP50 của mọi mô hình trên cùng bộ ảnh đó, rồi lấy phân vị 2,5% và 97,5% của chênh lệch so với mô hình gốc. Khi chạy lại `model.val` trên laptop để lấy kết quả từng ảnh, các chỉ số lệch tối đa 0,004 so với Bảng 3.9. Với trung bình 3 seed, recall cao hơn mô hình gốc 0,015 (khoảng tin cậy từ −0,031 đến +0,052), còn mAP50 thấp hơn 0,056 (từ −0,089 đến −0,022). Như vậy mức tăng recall không có ý nghĩa thống kê, còn mức giảm mAP50 có ý nghĩa. Riêng `v5_seed0`, recall cao hơn 0,047 (từ +0,002 đến +0,083) và mAP50 cao hơn 0,024 (từ −0,011 đến +0,058); nhưng ở ngưỡng conf = 0,25 dùng trên Pi, recall của `v5_seed0` và mô hình gốc bằng nhau (0,920; chênh lệch từ −0,026 đến +0,026).
 
 Trên toàn tập test, mAP50-95 của mô hình tinh chỉnh thấp hơn mô hình gốc ở cả năm vòng; ở vòng 5, `v5` đạt 0,544 so với 0,659 của mô hình gốc, tức khung vẽ kém khít với người hơn. Một phần chênh lệch có thể do nhãn s15, s16 được vẽ nháp bằng mô hình gốc nên khung nhãn theo kiểu khung của mô hình gốc. Với hệ thống này, khu của người được xét theo tâm ngang của khung (mục 2.3.3), nên khung lệch vài điểm ảnh ít ảnh hưởng tới việc báo động; việc không bỏ sót người (recall) quan trọng hơn.
 
@@ -1661,9 +1696,9 @@ Trên toàn tập test, mAP50-95 của mô hình tinh chỉnh thấp hơn mô h�
 
 Mô hình `v5` được xuất sang NCNN ngay trên Pi (Ultralytics 8.4.194, NCNN 1.0.20261020), đầu ra chỉ có một lớp người. Đo bằng cùng phần mềm, 50 lần suy luận trên ảnh 640×480, mô hình gốc đạt 10,17 ảnh/giây (91,6 ms mỗi ảnh), `v5` đạt 10,72 ảnh/giây (86,9 ms). Hai mô hình cùng kiến trúc nên nhanh như nhau. Hai số này cao hơn số đo ở mục 3.2.2 vì phần mềm trên Pi đã được cập nhật và cách đo khác, nên không so trực tiếp với Bảng 3.3. Khi chạy trong chương trình chính dưới dạng dịch vụ, tốc độ khoảng 6,8–8,3 ảnh/giây, vẫn trên mức tối thiểu 4 ảnh/giây (PCN5).
 
-Nhóm chạy thử hệ thống với `v5`. Khi khung hình trống và khi người đi lại ở khu 0, 1, hệ thống không báo động, chỉ lên trạng thái nghi ngờ 2–4 giây rồi về bình thường. Người đi vào khu 2 làm hệ thống báo động (sự kiện I81), bấm nút thì xác nhận được. Người ngồi sau đồ vật, cúi người và đứng ở xa trong khu cấm đều được báo động (I82, I83, I84; I85 và I86 là các lần thử lại); ngồi ở khu 0, 1 thì không báo. Hai cảnh báo quan sát trong buổi thử, O24 lúc chương trình khởi động lại khi camera đang mở và O25 khi người đứng sát camera, đều được xác nhận đúng. Sau buổi thử, nhóm giữ `v5` làm mô hình của hệ thống.
+Nhóm chạy thử hệ thống với `v5`. Khi khung hình trống và khi người đi lại ở khu 0, 1, hệ thống không báo động, chỉ lên trạng thái nghi ngờ 2–4 giây rồi về bình thường. Người đi vào khu 2 làm hệ thống báo động (sự kiện I81), bấm nút thì xác nhận được. Người ngồi sau đồ vật, cúi người và đứng ở xa trong khu cấm đều được báo động (I82, I83, I84; I85 và I86 là các lần thử lại); ngồi ở khu 0, 1 thì không báo. Hai cảnh báo quan sát trong buổi thử, O24 lúc chương trình khởi động lại khi camera đang mở và O25 khi người đứng sát camera, đều được xác nhận đúng. Tuy chạy được trong hệ thống, v5 không đạt PCN2 theo luật viết trước, và mọi phép đo ở mục 3.5 đều làm với mô hình gốc. Vì vậy nhóm chọn mô hình gốc YOLO11n làm cấu hình chính thức của hệ thống; v5 được trình bày như một kết quả thử nghiệm.
 
-Buổi thử này chỉ cho thấy mô hình tinh chỉnh chạy được trong hệ thống: mỗi bước chỉ thử 1–2 lần, hiện vẫn chưa có số liệu thống kê. Các phép đo ở mục 3.5 (độ trễ, chạy liên tục, kịch bản sự cố) đều làm với mô hình gốc trước khi có `v5`, nên chưa có số báo động giả mỗi giờ của mô hình tinh chỉnh.
+Buổi thử này chỉ cho thấy mô hình tinh chỉnh chạy được trong hệ thống: mỗi bước chỉ thử 1–2 lần, hiện vẫn chưa có số liệu thống kê. Các phép đo ở mục 3.5 (độ trễ, chạy liên tục, kịch bản sự cố) đều làm với mô hình gốc, tức đúng cấu hình chính thức; mô hình tinh chỉnh chưa có số báo động giả mỗi giờ.
 
 ## 3.4 Triển khai broker và trạm cảnh báo ESP32
 
@@ -1687,7 +1722,7 @@ Thử phân quyền broker. Nhóm kiểm tra phân quyền bằng chính tài kh
 
 Nhóm chạy lõi hệ thống đầu cuối trên phần cứng thật với mô hình gốc. Người đi vào khu 2 hoặc 3 làm ESP32 nháy đỏ và còi kêu; bấm nút thì ESP32 gửi ACK một lần, Pi xác nhận, ESP32 ngừng gửi; người rời khu thì đèn về xanh. Nhóm lặp lại chu trình này nhiều lần trước khi thử các kịch bản sự cố. Người chỉ thoáng qua khu cấm thì trạng thái lên nghi ngờ rồi về bình thường, không báo động. Che camera làm ESP32 nháy vàng, bấm nút thì đèn vàng sáng, bỏ che thì về xanh. Dừng `main.py` làm ESP32 chuyển sang đỏ vàng xen kẽ, chạy lại thì về xanh.
 
-Chạy khi không có Internet. Nhóm rút dây WAN của router; router vẫn bật và phát WiFi, nhưng lệnh `ping` từ Pi tới 8.8.8.8 không còn nhận được phản hồi. Người đi vào khu 3 vẫn làm hệ thống báo động: còi kêu, đèn đỏ nháy; bấm nút thì sự kiện được xác nhận, người rời khu thì sự kiện kết thúc. Trạm ESP32 không lần nào báo mất tín hiệu từ Pi. Phép thử dùng mô hình `v5`, chương trình chạy dưới dạng dịch vụ.
+Chạy khi không có Internet. Nhóm rút dây WAN của router; router vẫn bật và phát WiFi, nhưng lệnh `ping` từ Pi tới 8.8.8.8 không còn nhận được phản hồi. Người đi vào khu 3 vẫn làm hệ thống báo động: còi kêu, đèn đỏ nháy; bấm nút thì sự kiện được xác nhận, người rời khu thì sự kiện kết thúc. Trạm ESP32 không lần nào báo mất tín hiệu từ Pi. Phép thử dùng mô hình v5, chương trình chạy dưới dạng dịch vụ; kết quả không phụ thuộc mô hình vì phép thử chỉ kiểm tra đường đi của bản tin giữa Pi, broker và ESP32.
 
 ## 3.5 Đánh giá hoạt động hệ thống
 
@@ -1713,16 +1748,16 @@ Cách làm. Nhóm dán một băng dính dọc trên tường, đúng cột x = 
 
 *Bảng 3.10: Độ trễ cảnh báo của 8 lượt đo*
 
-| **Lượt** | **tA (phút:giây)** | **tB (phút:giây)** | **Độ trễ (s)** |
+| **Lượt** | **tA (giây)** | **tB (giây)** | **Độ trễ (s)** |
 | --- | --- | --- | --- |
-| 1 | 0:15,335 | 0:16,301 | 0,97 |
-| 2 | 0:29,003 | 0:30,470 | 1,47 |
-| 3 | 0:41,470 | 0:42,969 | 1,50 |
-| 4 | 0:52,904 | 0:53,805 | 0,90 |
-| 5 | 1:06,873 | 1:07,540 | 0,67 |
-| 6 | 1:21,908 | 1:24,208 | 2,30 |
-| 7 | 1:33,008 | 1:34,234 | 1,23 |
-| 8 | 1:48,909 | 1:50,376 | 1,47 |
+| 1 | 15,335 | 16,301 | 0,97 |
+| 2 | 29,003 | 30,470 | 1,47 |
+| 3 | 41,470 | 42,969 | 1,50 |
+| 4 | 52,904 | 53,805 | 0,90 |
+| 5 | 66,873 | 67,540 | 0,67 |
+| 6 | 81,908 | 84,208 | 2,30 |
+| 7 | 93,008 | 94,234 | 1,23 |
+| 8 | 108,909 | 110,376 | 1,47 |
 
 *Nguồn: nhóm thực hiện*
 
@@ -1761,13 +1796,13 @@ Hai lượt lệch xa trung bình:
 
 - **Lượt 5 (0,67 s)**, nhanh hơn mức khoảng 1 giây của luật cửa sổ: có thể tâm khung người đã sang khu 2 trước khi giữa thân qua băng dính (tay chân vung ra, hoặc người đứng sát vạch), nên cửa sổ đã có sẵn vài ảnh thấy người.
 
-So với chỉ tiêu PCN1. Độ trễ trung bình 1,31 giây và 7/8 lượt dưới 2 giây. Chỉ tiêu PCN1 yêu cầu 95% số lần thử dưới 2 giây. Với 8 lượt, muốn kết luận như vậy thì cả 8 lượt đều phải dưới 2 giây, nên kết quả hiện tại chưa chứng minh được PCN1. Mặt khác, số đo tính tới lúc đèn đỏ sáng là cận trên của độ trễ tới lúc còi kêu, thời điểm mà PCN1 dùng.
+So với chỉ tiêu PCN1. Độ trễ trung bình 1,31 giây và 7/8 lượt dưới 2 giây. Chỉ tiêu PCN1 yêu cầu 95% số lần thử dưới 2 giây. Kết quả hiện tại chưa chứng minh được PCN1: để khẳng định ít nhất 95% số lần dưới 2 giây với độ tin cậy 95%, cần ít nhất 59 lượt liên tiếp đều dưới 2 giây (vì 0,95^59 ≈ 0,05), trong khi phép đo mới có 8 lượt và có một lượt 2,30 giây. Mặt khác, số đo tính tới lúc đèn đỏ sáng là cận trên của độ trễ tới lúc còi kêu, thời điểm mà PCN1 dùng.
 
 Giới hạn của phép đo:
 
 - Chỉ có 8 lượt, vì chỉ 8 lượt có video quay đủ cả hai thời điểm tA và tB. Các lượt đều do một người thực hiện, trong một buổi, một phòng, đi cùng một hướng từ khu 1 sang khu 2.
 
-- Video không ghi được thời điểm còi kêu nên phải đo tới đèn; nhịp nháy của đèn làm số đo dài thêm tới 0,5 giây.
+- Số đo tính tới lúc đèn đỏ sáng chứ chưa tới lúc còi kêu; nhịp nháy của đèn làm số đo dài thêm tới 0,5 giây. Thời điểm còi kêu có thể đọc từ dạng sóng âm thanh của video, nhóm chưa làm bước này.
 
 - tA được chọn bằng mắt theo giữa thân người, có thể lệch với tâm khung người mà YOLO tính.
 
@@ -1799,7 +1834,7 @@ Cách làm. Nhóm chạy main.py với mô hình gốc trong `tmux`, mỗi dòng
 
 Sự kiện I22 xảy ra 3 giây sau khi chương trình khởi động, vì lúc đó có người đang ở trong khu 3. Sự kiện I23 xảy ra khi một thành viên nhóm đi vào khu 3. Cả hai được người trực xác nhận trong vòng 10 giây. Ba lần nghi ngờ cho thấy cửa sổ 2 giây đã làm đúng việc của nó: có những lần YOLO thấy người trong vài ảnh nhưng không đủ K_min ảnh, nên không gây báo động.
 
-Kết quả 0 báo động giả trong 6,4 giờ không có nghĩa là tỷ lệ báo giả bằng 0. Theo quy tắc "ba chia n" dùng cho trường hợp không quan sát thấy sự kiện nào, với độ tin cậy 95%, tỷ lệ báo giả thật không quá khoảng 3 / 6,4 ≈ 0,47 lần mỗi giờ. Phép thử cũng được thực hiện vào ở trong một phòng, ít người qua lại, và nguyên nhân từng sự kiện dựa vào lời người trực vì hệ thống chưa lưu ảnh bằng chứng.
+Kết quả 0 báo động giả trong 6,4 giờ không có nghĩa là tỷ lệ báo giả bằng 0. Theo quy tắc “ba chia n” dùng cho trường hợp không quan sát thấy sự kiện nào, với độ tin cậy 95%, tỷ lệ báo giả thật không quá khoảng 3 / 6,4 ≈ 0,47 lần mỗi giờ. Phép thử cũng chỉ được thực hiện trong một phòng, ít người qua lại, và nguyên nhân từng sự kiện dựa vào lời người trực vì hệ thống chưa lưu ảnh bằng chứng.
 
 ### 3.5.4 Kịch bản sự cố
 
@@ -1820,7 +1855,7 @@ Nhóm thử 7 kịch bản sự cố trên phần cứng thật với mô hình 
 
 *Nguồn: nhóm thực hiện*
 
-Kết quả: 8/8 lần thử đạt. Một số quan sát rút ra từ các lần thử:
+Kết quả: cả 8 lần thử trên 7 kịch bản đều đạt. Một số quan sát rút ra từ các lần thử:
 
 - K1 xác nhận quy tắc chỉ tin kết luận là vắng khi camera nhìn tốt liên tục T giây: trong suốt thời gian camera bị che, kể cả khi người đã rời khu, sự kiện không bị đóng.
 
@@ -1881,9 +1916,9 @@ Bảng 3.16 tóm tắt kết quả của từng yêu cầu phi chức năng.
 | **Mã** | **Chỉ tiêu** | **Kết quả** | **Đạt** |
 | --- | --- | --- | --- |
 | PCN1 | Độ trễ, 95% số lần dưới 2 s | Trung bình 1,31 s, 7/8 lượt dưới 2 s | Chưa kết luận (số lần thử là 8 chưa đủ nhiều để kết luận) |
-| PCN2 | Recall tăng trên điều kiện khó | Vòng 1–4 không vượt mô hình gốc. Vòng 5: recall 0,862 so với 0,828, mAP50 0,907 so với 0,891. | Đạt |
+| PCN2 | Recall tăng trên điều kiện khó | Vòng 1–4 không vượt mô hình gốc. Vòng 5, trung bình 3 seed: recall 0,842 so với 0,828 (chênh lệch không có ý nghĩa thống kê), mAP50 0,836 so với 0,891 | Chưa đạt |
 | PCN3 | Đo báo động giả mỗi giờ | 0 lần trong 6,4 giờ (≤ khoảng 0,47 lần/giờ, độ tin cậy 95%) | Đã đo |
-| PCN4 | 7 kịch bản sự cố | 8/8 lần thử đạt | Đạt |
+| PCN4 | 7 kịch bản sự cố | 8 lần thử trên 7 kịch bản, đều đạt | Đạt |
 | PCN5 | ≥ 4 ảnh/giây, không hạ xung | 7,47 ảnh/giây khi chỉ chạy YOLO; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình với mô hình gốc; không hạ xung trong 45 phút đo và 6,4 giờ chạy | Đạt |
 | PCN6 | Hoạt động khi không có Internet | Rút dây WAN: vẫn báo động, còi kêu, xác nhận được; ESP32 không mất tín hiệu từ Pi | Đạt |
 | PCN7 | Tài khoản và phân quyền broker | Không tài khoản: bị từ chối; ESP32 ghi lên topic trạng thái của Pi và Pi ghi lên topic ACK của ESP32: đều bị chặn | Đạt |
@@ -1893,7 +1928,7 @@ Bảng 3.16 tóm tắt kết quả của từng yêu cầu phi chức năng.
 
 Các yêu cầu về độ tin cậy khi có sự cố (PCN4, PCN8) và về tài nguyên của Raspberry Pi (PCN5) đã đạt. Với PCN5, tốc độ 7,47 ảnh/giây gần gấp đôi mức tối thiểu 4 ảnh/giây; chương trình chính chạy đủ thành phần đạt 8,2–8,3 ảnh/giây với mô hình gốc, kể cả khi bật luồng hình, và khoảng 6,8–8,3 ảnh/giây với `v5` khi chạy dịch vụ; nhiệt độ không vượt 51,1 °C khi có tản nhiệt và quạt. Yêu cầu PCN3 chỉ đòi hỏi đo được số báo động giả mỗi giờ; phép đo cho kết quả 0 lần trong 6,4 giờ, nhưng chỉ đủ kết luận tỷ lệ không quá khoảng 0,47 lần/giờ. Với PCN1, độ trễ trung bình 1,31 giây thấp hơn mức 2 giây, nhưng 8 lượt đo chưa đủ để khẳng định 95% số lần dưới 2 giây, và có một lượt 2,30 giây. Độ trễ này chủ yếu do luật cửa sổ T giây quyết định, nên có thể điều chỉnh qua T và p, đổi lại hệ thống dễ báo giả hơn.
 
-Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: vòng 1–4 đều không vượt mô hình gốc trên tập test. Vòng 5 đạt khi tính trung bình trên các seed: recall tăng từ 0,828 lên 0,862 và mAP50 từ 0,891 lên 0,907. Recall tăng khi đo ở ngưỡng cho F1 cao nhất; còn ở ngưỡng conf = 0,25 dùng trên Pi, hai mô hình bỏ sót gần như nhau (gốc 18, `v5` 21 trên 261 người) và `v5` có ít khung thừa hơn (69 so với 94, mục 3.3.3). Kết quả cũng dựa trên một phiên test, một cách tính được đổi sau khi xem test, và chưa ổn định giữa các seed. Vế cảnh bình thường không giảm chưa được đo riêng ở vòng 5; khi chạy thử trên Pi, mô hình tinh chỉnh vẫn báo động đúng khi người vào khu cấm và không báo khi người ở khu 0, 1.
+Với PCN2, năm vòng tinh chỉnh cho thấy vượt được mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ. Theo luật viết trước, cả năm vòng đều không đạt: ở vòng 5, trung bình 3 seed có recall 0,842 so với 0,828 của mô hình gốc nhưng mAP50 thấp hơn 0,055. Bootstrap theo ảnh cho thấy mức tăng recall này không có ý nghĩa thống kê, còn mức giảm mAP50 có ý nghĩa (mục 3.3.3). Cách tính trên 2 seed cho kết quả đạt nhưng được đổi sau khi xem test nên chỉ để tham khảo. Ở ngưỡng conf = 0,25 dùng trên Pi, mô hình gốc và `v5_seed0` bỏ sót gần như nhau; vế cảnh bình thường không giảm chưa được đo riêng. Vì vậy PCN2 được đánh giá là chưa đạt, và hệ thống dùng mô hình gốc làm cấu hình chính thức (mục 3.3.4).
 
 Hai yêu cầu PCN6 và PCN7 cũng đạt (mục 3.4). Hệ thống vẫn báo động và nhận xác nhận khi router mất Internet, vì broker chạy ngay trên Pi và bản tin chỉ đi qua router. Broker chỉ nhận thiết bị có tài khoản; ESP32 không giả được trạng thái do Pi gửi, và Pi cũng không giả được ACK của ESP32. Mỗi phép thử chỉ làm một lần.
 
@@ -1903,11 +1938,11 @@ Các hạn chế của hệ thống:
 
 - Khu cấm theo hướng nhìn. Mỗi khu là một dải dọc của khung hình, ứng với một hướng nhìn từ camera chứ không phải một vùng trên sàn. Hệ thống chỉ phù hợp khi khu cấm nằm về một phía của căn phòng theo hướng nhìn của camera. Người đứng sát ranh giới hai khu có thể bị xếp sang khu bên cạnh, vì tay chân vung ra làm lệch tâm khung người.
 
-- Mô hình và dữ liệu. Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh đang dùng `v5` chỉ hơn mô hình gốc về recall và mAP50 khi đo ở ngưỡng cho F1 cao nhất; ở ngưỡng conf = 0,25 trên Pi, hai mô hình bỏ sót gần như nhau. Khung của `v5_seed0` kém khít hơn, và kết quả chưa ổn định giữa các seed. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
+- Mô hình và dữ liệu. Dữ liệu tinh chỉnh gồm 16 phiên, chụp trong hai phòng và một hành lang; mỗi vòng chỉ có một phiên test khoảng 220 ảnh. Mô hình tinh chỉnh chưa vượt mô hình gốc theo luật viết trước và chưa ổn định giữa các seed, nên hệ thống dùng mô hình gốc YOLO11n; khả năng nhận người ở xa, bị che hay ngồi sau đồ vật vì vậy chỉ ở mức của mô hình gốc. Hệ thống không được thiết kế cho điều kiện thiếu sáng.
 
 - Tham số cửa sổ. Các thử nghiệm dùng tham số tạm T = 2 s, K_min = 5, p = 0,5, n_min = 8, conf = 0,25, chọn theo kinh nghiệm và chưa được tối ưu (mục 3.5.1). Bộ tham số này quyết định cả số báo động giả lẫn độ trễ cảnh báo, nên cần chọn lại theo từng nơi lắp đặt.
 
-- Giám sát camera. Phương pháp dựa trên độ chi tiết ảnh không phát hiện được vật che mỏng hoặc che một phần, và có thể coi người đứng sát camera là camera bị che. Hệ thống chưa phát hiện được camera bị che ngắn nhưng lặp lại nhiều lần, camera bị mờ hay bị xoay hướng. Người đã ở trong khu cấm từ lúc chương trình khởi động được báo kèm nhãn "xâm nhập sau mất quan sát".
+- Giám sát camera. Phương pháp dựa trên độ chi tiết ảnh không phát hiện được vật che mỏng hoặc che một phần, và có thể coi người đứng sát camera là camera bị che. Hệ thống chưa phát hiện được camera bị che ngắn nhưng lặp lại nhiều lần, camera bị mờ hay bị xoay hướng. Người đã ở trong khu cấm từ lúc chương trình khởi động được báo kèm nhãn “xâm nhập sau mất quan sát”.
 
 - Vận hành. Chương trình đã chạy dưới dạng dịch vụ systemd có watchdog, nhưng mỗi phép thử dịch vụ chỉ làm một lần và chưa thử rút điện. Sau khi bật Pi, chương trình cần 65–90 giây mới sẵn sàng, trong thời gian đó hệ thống chưa canh gác. Một lần vòng lặp chính bị treo đã được watchdog chạy lại nhưng chưa rõ nguyên nhân, và Pi chưa lưu log qua các lần khởi động nên khó tìm lại lỗi cũ. Raspberry Pi 4 không có đồng hồ thời gian thực, nên nếu khởi động lúc router không có Internet thì giờ trong log và bản tin có thể sai cho tới khi đồng bộ được. Hệ thống chưa lưu ảnh bằng chứng khi có cảnh báo, và log của chương trình mới chỉ in ra màn hình, chưa được ghi ra file theo kiểu ghi vòng để giới hạn dung lượng trên thẻ nhớ. Khi Pi tắt hẳn mà WiFi vẫn còn, đèn của trạm ESP32 ngừng nháy vài giây mỗi lần thử kết nối lại broker.
 
@@ -1923,9 +1958,9 @@ Các hạn chế của phép đánh giá:
 
 - Các chỉ số CPU, RAM và thời gian suy luận chỉ đo khi chạy riêng YOLO, với OpenCV 5.0; khi chạy đủ thành phần mới đo FPS của vòng lặp chính, mỗi trường hợp một lần trong khoảng 5 phút.
 
-- Đánh giá mô hình: vòng 3, 4, 5 được thiết kế sau khi đã xem kết quả test của vòng trước; quyết định sau khi xem test.
+- Đánh giá mô hình: vòng 3, 4, 5 được thiết kế sau khi đã xem kết quả test của vòng trước; tập test vòng 1 (s07, s08) được dùng lại làm val ở vòng 2, tập val s09, s10 được dùng qua ba vòng; trừ s10, nhãn các phiên test được vẽ nháp bằng mô hình YOLO rồi sửa tay nên có thể nghiêng về mô hình gốc; độ lệch chuẩn tính từ 3 seed chỉ là ước lượng thô.
 
-- Độ trễ, chạy liên tục và kịch bản sự cố đều đo với mô hình gốc, khi chương trình còn chạy tay, trước khi cài dịch vụ systemd. Mô hình tinh chỉnh mới được chạy thử 1–2 lần mỗi bước, chưa có số báo động giả mỗi giờ.
+- Độ trễ, chạy liên tục và kịch bản sự cố đều đo với mô hình gốc, đúng cấu hình chính thức, nhưng khi chương trình còn chạy tay, trước khi cài dịch vụ systemd; chưa đo lại khi chạy dưới dạng dịch vụ.
 
 ### 3.6.3 Hướng phát triển
 
@@ -1939,9 +1974,9 @@ Các hạn chế của phép đánh giá:
 
 ## 3.7 Kết luận chương 3
 
-Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng thật và đo các chỉ tiêu đặt ra. Raspberry Pi 4 chạy YOLO11n NCNN ở ảnh 320 điểm ảnh đạt trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 6,8–8,3 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo ESP32: cả 8 lần thử 7 kịch bản sự cố đều đúng, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây; chương trình chạy dưới dạng dịch vụ tự khởi động cùng Pi và tự chạy lại khi bị dừng hoặc bị treo; hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được kết nối không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Năm vòng tinh chỉnh YOLO11n cho thấy vượt mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: mô hình vòng 5 tăng recall ở điều kiện khó tại phòng đặt camera khi đo ở ngưỡng cho F1 cao nhất, nhưng chỉ đạt khi đổi cách tính sau khi đã xem kết quả test; ở ngưỡng dùng trên Pi, nó bỏ sót gần như mô hình gốc, ít khung thừa hơn nhưng khung vẽ kém khít hơn.
+Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng thật và đo các chỉ tiêu đặt ra. Raspberry Pi 4 chạy YOLO11n NCNN ở ảnh 320 điểm ảnh đạt trung bình 7,47 ảnh/giây khi chỉ chạy mô hình và khoảng 6,8–8,3 ảnh/giây khi chạy đủ chương trình, không bị hạ xung. Hệ thống chạy đầu cuối từ camera tới trạm cảnh báo ESP32: cả 8 lần thử 7 kịch bản sự cố đều đúng, chạy liên tục 6,4 giờ không có báo động giả, độ trễ cảnh báo trung bình 1,31 giây; chương trình chạy dưới dạng dịch vụ tự khởi động cùng Pi và tự chạy lại khi bị dừng hoặc bị treo; hệ thống vẫn cảnh báo khi router mất Internet, và broker chặn được kết nối không có tài khoản cũng như việc Pi và ESP32 ghi lên topic của nhau. Năm vòng tinh chỉnh YOLO11n cho thấy vượt mô hình gốc bằng một bộ dữ liệu nhỏ tự thu là không dễ: theo luật viết trước, cả năm vòng đều không vượt mô hình gốc; ở vòng 5, recall trung bình 3 seed chỉ cao hơn mô hình gốc trong phạm vi dao động, còn mAP50 thấp hơn rõ, nên hệ thống dùng mô hình gốc làm cấu hình chính thức.
 
-Đối chiếu với Bảng 2.2, các yêu cầu PCN3 đến PCN8 đã đạt (PCN3 chỉ yêu cầu đo được số báo động giả), PCN2 đạt có điều kiện, còn PCN1 chưa chứng minh được vì số lượt đo ít. Phần lớn phép thử chỉ làm một lần, và các phép đo dài (độ trễ, chạy liên tục, kịch bản sự cố) làm với mô hình gốc trước khi hệ thống chuyển sang mô hình tinh chỉnh; các giới hạn này đã nêu ở mục 3.6.2. Phần Kết luận tiếp theo tổng kết những gì đồ án đã làm được so với đề cương và hướng phát triển của hệ thống.
+Đối chiếu với Bảng 2.2, các yêu cầu PCN4 đến PCN8 đạt, PCN3 đã đo được (0 báo động giả trong 6,4 giờ), PCN2 chưa đạt, còn PCN1 chưa chứng minh được vì số lượt đo ít. Phần lớn phép thử chỉ làm một lần, và các phép đo dài (độ trễ, chạy liên tục, kịch bản sự cố) làm khi chương trình còn chạy tay, trước khi cài dịch vụ; các giới hạn này đã nêu ở mục 3.6.2. Phần Kết luận tiếp theo tổng kết những gì đồ án đã làm được so với đề cương và hướng phát triển của hệ thống.
 
 # KẾT LUẬN, KIẾN NGHỊ
 
@@ -1949,13 +1984,29 @@ Chương 3 đã triển khai thiết kế ở chương 2 lên phần cứng th�
 
 Các kết quả đo trên phần cứng với mô hình gốc cho thấy hệ thống đáp ứng phần lớn các yêu cầu đặt ra. Raspberry Pi xử lý trung bình 7,47 ảnh mỗi giây khi chỉ chạy YOLO và khoảng 8,2 ảnh mỗi giây khi chạy đủ chương trình, kể cả khi bật luồng hình, tức gấp đôi mức tối thiểu 4 ảnh/giây, và không bị hạ xung khi có tản nhiệt và quạt. Cả 8 lần thử 7 kịch bản sự cố đều cho kết quả đúng, gồm che camera khi đang cảnh báo, mất mạng, khởi động lại Pi, rút cáp camera và mất điện. Sau khi cài thành dịch vụ systemd, chương trình tự chạy khi Pi khởi động; bị dừng đột ngột thì tự chạy lại sau khoảng 14 giây, bị treo thì watchdog phát hiện và khôi phục sau khoảng 29 giây. Chạy liên tục 6,4 giờ không có báo động giả nào, tức tỷ lệ báo giả không quá khoảng 0,47 lần mỗi giờ ở độ tin cậy 95%. Độ trễ cảnh báo trung bình 1,31 giây, 7/8 lượt đo dưới 2 giây; số lượt đo còn ít nên chưa khẳng định được chỉ tiêu 95% số lần dưới 2 giây. Phép đo cũng cho thấy độ trễ chủ yếu do luật cửa sổ quyết định, không do tốc độ mô hình.
 
-Hệ thống còn một số hạn chế. Khu cấm được xác định theo hướng nhìn của camera chứ không theo vùng trên sàn; kết quả tinh chỉnh dựa trên mỗi vòng một phiên test và chưa ổn định giữa các seed; các tham số cửa sổ được chọn theo kinh nghiệm, chưa được tối ưu trên tập val; các phép đo dài trên phần cứng (chạy liên tục, độ trễ, kịch bản sự cố) dùng mô hình gốc, chưa đo lại với mô hình tinh chỉnh; kết nối MQTT chưa mã hóa. Hướng phát triển tiếp theo là thử nghiệm thêm các kịch bản sự cố còn lại và chạy liên tục dài hơn, chọn tham số cửa sổ trên dữ liệu ghi đúng tốc độ của Pi, mở rộng dữ liệu và đánh giá mô hình tinh chỉnh trên nhiều phiên test hơn, bổ sung chế độ canh gác theo lịch và lưu ảnh bằng chứng.
+Đối chiếu với các mục tiêu đặt ra: (1) phát hiện người vào khu cấm và cảnh báo qua MQTT tới trạm ESP32 trong mạng nội bộ: đã hoàn thành, chạy trên phần cứng thật và vẫn hoạt động khi mất Internet; (2) giám sát camera khi mất hình, chương trình treo hoặc camera bị che: đã hoàn thành, kiểm bằng các kịch bản sự cố và dịch vụ có watchdog; (3) đo hiệu năng YOLO11n NCNN trên Raspberry Pi 4: đã đo, đạt mức tối thiểu 4 ảnh/giây; (4) độ trễ dưới 2 giây ở 95% số lần thử: chưa chứng minh được vì mới có 8 lượt đo, trung bình 1,31 giây; (5) tinh chỉnh YOLO11n để tăng recall ở điều kiện khó: chưa đạt, sau năm vòng mô hình tinh chỉnh chưa vượt mô hình gốc theo luật chọn viết trước, nên hệ thống dùng mô hình gốc.
+
+Hệ thống còn một số hạn chế. Khu cấm được xác định theo hướng nhìn của camera chứ không theo vùng trên sàn; kết quả tinh chỉnh dựa trên mỗi vòng một phiên test và chưa ổn định giữa các seed; các tham số cửa sổ được chọn theo kinh nghiệm, chưa được tối ưu trên tập val; các phép đo dài trên phần cứng (chạy liên tục, độ trễ, kịch bản sự cố) làm khi chương trình còn chạy tay, chưa đo lại khi chạy dưới dạng dịch vụ; kết nối MQTT chưa mã hóa. Hướng phát triển tiếp theo là thử nghiệm thêm các kịch bản sự cố còn lại và chạy liên tục dài hơn, chọn tham số cửa sổ trên dữ liệu ghi đúng tốc độ của Pi, mở rộng dữ liệu và đánh giá mô hình tinh chỉnh trên nhiều phiên test hơn, bổ sung chế độ canh gác theo lịch và lưu ảnh bằng chứng.
 
 **Kiến nghị.** Trước khi dùng hệ thống ở một nơi thật, nhóm kiến nghị: (1) nếu được, lắp camera nhìn chéo xuống sàn để khu cấm được xác định theo vùng trên sàn thay vì theo hướng nhìn; (2) cho hệ thống chạy thử nhiều ngày tại đúng nơi lắp đặt và chọn lại các tham số cửa sổ trên dữ liệu ghi tại đó; (3) chỉ thay mô hình gốc bằng mô hình tinh chỉnh khi mô hình mới vượt mô hình gốc trên nhiều phiên test chụp vào nhiều ngày, với người lạ; (4) mã hóa kết nối MQTT bằng TLS, đặt mật khẩu cho luồng hình và thông báo cho người trong khu vực biết có camera giám sát.
 
 # TRÁCH NHIỆM ĐẠO ĐỨC NGHỀ NGHIỆP
 
 Trách nhiệm đạo đức nghề nghiệp của người làm kỹ thuật là trách nhiệm với những người chịu ảnh hưởng từ sản phẩm mình làm ra, không chỉ với người đặt hàng. Với đồ án này, điều đó có ý nghĩa cụ thể: hệ thống dùng camera quan sát con người, hình ảnh người là dữ liệu cá nhân, và hệ thống đưa ra cảnh báo an ninh mà người trực dựa vào để hành động. Một hệ thống như vậy có thể gây hại theo nhiều cách: lộ hình ảnh, bị dùng để theo dõi người khác, báo nhầm làm mất lòng tin, hoặc bỏ sót khiến người dùng yên tâm sai. Phần này trình bày cách nhóm nhìn nhận các trách nhiệm đó, những biện pháp đã áp dụng trong đồ án và những điểm còn chưa làm được.
+
+**Quyền riêng tư và sự đồng ý của người trong ảnh.** Hình ảnh người là dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Toàn bộ ảnh dùng để huấn luyện và đánh giá mô hình do nhóm tự chụp; người xuất hiện trong ảnh là thành viên nhóm và người quen đã được giải thích mục đích và đồng ý cho chụp, dùng ảnh trong đồ án. Quyển đồ án không đưa ảnh có người vào các hình minh họa kết quả.
+
+**Lưu trữ và hủy dữ liệu ảnh.** Ảnh và nhãn được lưu trên máy của nhóm, không đưa lên kho mã nguồn hay dịch vụ công khai. Để gán nhãn và huấn luyện, ảnh được tải lên tài khoản CVAT riêng, Google Drive của nhóm và một máy thuê có GPU; dữ liệu trên máy thuê được xóa ngay sau khi huấn luyện. Sau khi đồ án được chấm, nhóm xóa ảnh gốc và nhãn trên CVAT, Google Drive và máy cá nhân, chỉ giữ số liệu tổng hợp và mã nguồn. Khi chạy, hệ thống không lưu ảnh hay video: ảnh chỉ nằm trong bộ nhớ của Raspberry Pi đủ lâu để xử lý, bản tin gửi tới ESP32 chỉ có mã sự kiện, khu và thời gian, luồng hình chỉ phát khi có người mở xem và không được ghi lại. Hệ thống không nhận diện khuôn mặt hay danh tính.
+
+**Điều khoản sử dụng dữ liệu và phần mềm.** Chú thích của bộ dữ liệu COCO được phát hành theo giấy phép CC BY 4.0, còn ảnh COCO thuộc người chụp và được dùng theo điều khoản sử dụng của COCO; nhóm chỉ dùng ảnh COCO để huấn luyện, không phân phối lại. Bộ dữ liệu WiseNET được phát hành theo CC0, cho phép dùng tự do. Thư viện Ultralytics dùng giấy phép AGPL-3.0: chương trình của nhóm gọi thư viện này, nên nếu phân phối hệ thống hoặc cho người khác dùng qua mạng thì phải công bố toàn bộ mã nguồn theo cùng giấy phép, hoặc mua giấy phép thương mại của Ultralytics. Các thành phần khác dùng giấy phép mở cho phép dùng lại: NCNN (BSD-3-Clause), Mosquitto (EPL-2.0), PubSubClient và ArduinoJson (MIT).
+
+**Rủi ro bỏ sót và báo nhầm.** Hệ thống có thể bỏ sót người: trên phiên test s16, ở ngưỡng conf = 0,25, mô hình gốc bỏ sót 18 trong 261 người, chủ yếu là người ở xa, bị che hoặc ở mép khung. Hệ thống cũng có thể báo nhầm; số 0 lần trong 6,4 giờ chỉ cho biết tỷ lệ báo giả không quá khoảng 0,47 lần/giờ tại nơi thử. Vì vậy hệ thống chỉ hỗ trợ người trực, không thay thế người trực hay các biện pháp an ninh khác, và người dùng cần được thông báo rõ các giới hạn này: khu cấm xác định theo hướng nhìn của camera, không dùng được khi thiếu sáng, chưa canh gác trong 65–90 giây sau khi bật Pi. Thiết kế đã giảm hậu quả của lỗi: cảnh báo không tự tắt mà phải có người xác nhận, camera không nhìn được thì báo mất quan sát chứ không coi là không có người, và trạm ESP32 tự báo khi mất tín hiệu từ Pi.
+
+**Giới hạn bảo mật.** Broker yêu cầu tài khoản riêng cho từng thiết bị, tắt kết nối ẩn danh và phân quyền theo topic; mật khẩu nằm trong file cấu hình riêng, không đưa vào mã nguồn. Tuy vậy, kết nối MQTT chưa mã hóa bằng TLS nên mật khẩu và bản tin đi dạng rõ trong mạng WiFi, và luồng hình xem trên laptop không yêu cầu mật khẩu: ai vào được mạng WiFi đều có thể xem hình và đọc trộm bản tin. Trước khi dùng thật, cần đặt hệ thống trong mạng WiFi riêng có mật khẩu mạnh, đổi các mật khẩu đã dùng khi thử nghiệm, bật TLS cho MQTT và đặt mật khẩu cho luồng hình.
+
+**Nguy cơ lạm dụng.** Camera kèm phát hiện người có thể bị dùng để theo dõi người khác khi họ không biết hoặc không đồng ý, như theo dõi nhân viên, người thuê nhà hay nhà bên cạnh. Hệ thống của nhóm chỉ trả lời có người trong khu cấm hay không, không nhận dạng người và không lưu hình. Nhóm đề nghị chỉ lắp hệ thống ở khu vực mà người lắp có quyền quản lý, có biển thông báo đang có camera giám sát, không hướng camera vào nơi riêng tư như phòng ngủ, nhà vệ sinh hay nhà người khác, và tuân thủ quy định về bảo vệ dữ liệu cá nhân.
+
+**Những điểm còn chưa làm được.** Hệ thống chưa mã hóa kết nối MQTT, chưa có mật khẩu cho luồng hình, chưa có quy trình viết thành văn bản để thông báo cho người trong khu vực và để xóa dữ liệu theo định kỳ. Đây là các việc cần làm trước khi hệ thống được dùng ngoài phạm vi đồ án.
 
 # TÀI LIỆU THAM KHẢO
 
@@ -1968,11 +2019,3 @@ Trách nhiệm đạo đức nghề nghiệp của người làm kỹ thuật l�
 [4] Agus Kurniawan, *Internet of Things Projects with ESP32*, Packt Publishing, 2019.
 
 [5] Ian Goodfellow, Yoshua Bengio, Aaron Courville, *Deep Learning*, MIT Press, 2016.
-
-[6] Advanced Monolithic Systems, AMS1117: 1A Low Dropout Voltage Regulator, Datasheet.
-
-[7] KUU, S8050 NPN Transistor, SOT-23, Datasheet (mã LCSC C7603172).
-
-[8] HXY MOSFET, 1N4148W Switching Diode, SOD-123, Datasheet (mã LCSC C5345962).
-
-[9] Shenzhen Ai-Thinker Technology, ESP-32S Datasheet, 2016.
