@@ -370,7 +370,7 @@ Nhóm kết hợp nghiên cứu lý thuyết với xây dựng và thực nghi�
 
 # CHƯƠNG 1: TỔNG QUAN VỀ KIẾN TRÚC IoT, HỌC MÁY VÀ NỀN TẢNG RASPBERRY PI VÀ ESP32
 
-Chương này trình bày các kiến thức nền mà hệ thống của nhóm dựa vào. Phần đầu nêu bài toán giám sát phát hiện người xâm nhập và các giải pháp đang được dùng. Tiếp theo là kiến trúc IoT, xử lý tại biên và giao thức MQTT, phục vụ việc truyền cảnh báo. Phần sau trình bày học máy, học sâu, bài toán phát hiện đối tượng và mô hình YOLO, phục vụ việc phát hiện người. Cuối chương giới thiệu ba thiết bị phần cứng chính: Raspberry Pi, ESP32 và camera.
+*Chương này trình bày các kiến thức nền của hệ thống: bài toán phát hiện người xâm nhập và các giải pháp hiện có, kiến trúc IoT và giao thức MQTT để truyền cảnh báo, học sâu và mô hình YOLO để phát hiện người, cùng ba thiết bị phần cứng chính là Raspberry Pi, ESP32 và camera.*
 
 ## 1.1 Bài toán giám sát phát hiện người xâm nhập
 
@@ -413,13 +413,13 @@ Với cách phát hiện bằng học sâu tại biên, mô hình học sâu ch�
 
 Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết bị vật lý có gắn cảm biến, bộ chấp hành và khả năng kết nối, có thể thu thập dữ liệu, trao đổi dữ liệu với nhau và với các hệ thống xử lý để thực hiện một chức năng chung [1]. Một hệ thống IoT thường được mô tả theo các lớp, mỗi lớp đảm nhận một nhóm chức năng (Hình 1.1):
 
-- **Lớp thiết bị (lớp cảm nhận):** gồm cảm biến thu thập dữ liệu từ môi trường và bộ chấp hành tác động trở lại môi trường, như đèn, còi, động cơ.
+- Lớp thiết bị (lớp cảm nhận): gồm cảm biến thu thập dữ liệu từ môi trường và bộ chấp hành tác động trở lại môi trường, như đèn, còi, động cơ.
 
-- **Lớp mạng (lớp truyền thông):** chuyển dữ liệu giữa các thiết bị và tới nơi xử lý, qua các công nghệ như WiFi, Ethernet, Bluetooth, mạng di động, cùng các giao thức ứng dụng như MQTT, HTTP, CoAP.
+- Lớp mạng (lớp truyền thông): chuyển dữ liệu giữa các thiết bị và tới nơi xử lý, qua các công nghệ như WiFi, Ethernet, Bluetooth, mạng di động, cùng các giao thức ứng dụng như MQTT, HTTP, CoAP.
 
-- **Lớp xử lý và lưu trữ (lớp trung gian):** tiếp nhận, lưu trữ và xử lý dữ liệu, ra quyết định. Lớp này có thể đặt trên máy chủ đám mây, hoặc trên một thiết bị ở gần nguồn dữ liệu.
+- Lớp xử lý và lưu trữ (lớp trung gian): tiếp nhận, lưu trữ và xử lý dữ liệu, ra quyết định. Lớp này có thể đặt trên máy chủ đám mây, hoặc trên một thiết bị ở gần nguồn dữ liệu.
 
-- **Lớp ứng dụng:** cung cấp dịch vụ tới người dùng, như hiển thị, cảnh báo, điều khiển.
+- Lớp ứng dụng: cung cấp dịch vụ tới người dùng, như hiển thị, cảnh báo, điều khiển.
 
 *Hình 1.1: Kiến trúc IoT nhiều lớp và vị trí các thiết bị của hệ thống*
 
@@ -429,7 +429,7 @@ Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết b
 
 Trong mô hình điện toán đám mây, dữ liệu từ thiết bị được gửi về trung tâm dữ liệu ở xa để lưu trữ và xử lý. Mô hình này có năng lực tính toán gần như không giới hạn và dễ quản lý tập trung. Đổi lại, mọi dữ liệu phải đi qua Internet, nên độ trễ phụ thuộc vào đường truyền, chi phí băng thông tăng theo lượng dữ liệu, và hệ thống ngừng hoạt động khi mất kết nối [1].
 
-Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả, ví dụ một bản tin vài trăm byte cho biết có người ở khu vực x, thay vì gửi cả luồng video.
+Xử lý tại biên (edge computing) đưa một phần việc xử lý về gần nơi dữ liệu được tạo ra, ngay trên thiết bị hoặc trên một máy tính đặt tại hiện trường. Với dữ liệu hình ảnh, khác biệt này rất rõ. Một camera 640×480 điểm ảnh, 30 khung hình mỗi giây tạo ra lượng dữ liệu lớn; nếu xử lý tại biên, thiết bị chỉ cần gửi đi kết quả.
 
 *Bảng 1.2: So sánh xử lý trên đám mây và xử lý tại biên cho bài toán của đồ án*
 
@@ -467,7 +467,7 @@ Phần mào đầu cố định của một gói tin MQTT chỉ dài 2 byte, nê
 
 MQTT cung cấp một số cơ chế giúp hệ thống hoạt động tin cậy trên mạng không ổn định.
 
-Mỗi bản tin được gửi với một trong ba mức chất lượng dịch vụ (QoS) ở Bảng 1.3, quy định mức đảm bảo giao bản tin giữa một client và broker [2]:
+Mỗi bản tin được gửi với một trong ba mức chất lượng dịch vụ (QoS).
 
 *Bảng 1.3: Ba mức chất lượng dịch vụ của MQTT*
 
@@ -491,7 +491,7 @@ Client còn có thể yêu cầu broker giữ phiên (persistent session) để 
 
 HTTP là giao thức của web, dùng mô hình hỏi đáp trên TCP. Mỗi yêu cầu HTTP mang phần mào đầu dạng văn bản dài hàng trăm byte, và máy chủ không chủ động gửi dữ liệu xuống thiết bị được nếu thiết bị không hỏi trước. Để nhận cảnh báo tức thời qua HTTP, thiết bị phải hỏi liên tục (polling) hoặc giữ kết nối dài, gây tốn tài nguyên [1].
 
-CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau. Bảng 1.4 so sánh ba giao thức theo các tiêu chí liên quan tới đồ án.
+CoAP (Constrained Application Protocol) cũng dùng mô hình hỏi đáp kiểu REST như HTTP, nhưng chạy trên UDP, mào đầu nhị phân chỉ 4 byte, được thiết kế cho thiết bị rất hạn chế. CoAP có cơ chế quan sát (observe) để nhận thông báo khi tài nguyên thay đổi, nhưng không có broker trung gian, nên mỗi bên phải biết địa chỉ của nhau.
 
 *Bảng 1.4: So sánh MQTT, HTTP và CoAP*
 
@@ -511,17 +511,17 @@ Với bài toán cảnh báo xâm nhập, Raspberry Pi cần đẩy trạng thá
 
 ### 1.4.1 Học máy và học sâu
 
-Học máy (machine learning) là lĩnh vực nghiên cứu cách để máy tính tự cải thiện hiệu quả thực hiện một nhiệm vụ nhờ kinh nghiệm, tức nhờ dữ liệu, thay vì được lập trình tường minh từng quy tắc [3]. Thay vì viết tay các luật như “nếu có hình dạng đầu, thân, hai chân thì là người”, người làm học máy cung cấp cho thuật toán nhiều ví dụ có sẵn đáp án, và thuật toán tự tìm ra quy luật [4].
+Học máy (machine learning) là lĩnh vực nghiên cứu cách để máy tính tự cải thiện hiệu quả thực hiện một nhiệm vụ nhờ kinh nghiệm, tức nhờ dữ liệu, thay vì được lập trình tường minh từng quy tắc [3]. Thay vì viết tay các luật như nếu có hình dạng đầu, thân, hai chân thì là người, người làm học máy cung cấp cho thuật toán nhiều ví dụ có sẵn đáp án, và thuật toán tự tìm ra quy luật [4].
 
 Theo cách học từ dữ liệu, các thuật toán học máy thường được chia thành bốn nhóm:
 
-- **Học có giám sát (supervised learning):** dữ liệu huấn luyện gồm các cặp đầu vào và nhãn đúng. Mô hình học cách ánh xạ từ đầu vào tới nhãn. Bài toán phát hiện người thuộc nhóm này: đầu vào là ảnh, nhãn là vị trí các người trong ảnh.
+- Học có giám sát (supervised learning): dữ liệu huấn luyện gồm các cặp đầu vào và nhãn đúng. Mô hình học cách ánh xạ từ đầu vào tới nhãn. Bài toán phát hiện người thuộc nhóm này: đầu vào là ảnh, nhãn là vị trí các người trong ảnh.
 
-- **Học không giám sát (unsupervised learning):** dữ liệu không có nhãn, thuật toán tự tìm cấu trúc trong dữ liệu, ví dụ phân cụm.
+- Học không giám sát (unsupervised learning): dữ liệu không có nhãn, thuật toán tự tìm cấu trúc trong dữ liệu, ví dụ phân cụm.
 
-- **Học bán giám sát (semi-supervised learning):** chỉ một phần dữ liệu có nhãn.
+- Học bán giám sát (semi-supervised learning): chỉ một phần dữ liệu có nhãn.
 
-- **Học củng cố (reinforcement learning):** tác tử học cách hành động dựa trên phần thưởng nhận được từ môi trường.
+- Học củng cố (reinforcement learning): tác tử học cách hành động dựa trên phần thưởng nhận được từ môi trường.
 
 Một mô hình học có giám sát được huấn luyện bằng cách tối thiểu hóa một hàm mất mát, đo mức sai khác giữa dự đoán của mô hình và nhãn đúng, thường bằng các biến thể của thuật toán hạ gradient. Mục tiêu cuối cùng không phải là dự đoán đúng trên dữ liệu đã học, mà là dự đoán đúng trên dữ liệu mới chưa từng thấy, gọi là khả năng tổng quát hóa.
 
@@ -535,7 +535,7 @@ Khi mô hình quá phức tạp so với lượng dữ liệu, nó có thể ghi
 
 Các tập phải độc lập với nhau. Nếu hai mẫu gần giống hệt nhau, ví dụ hai khung hình liên tiếp của cùng một đoạn video, nằm ở hai tập khác nhau, kết quả trên tập kiểm tra sẽ cao giả. Đây là cơ sở cho cách chia dữ liệu theo phiên chụp mà nhóm áp dụng.
 
-Một số thuật ngữ huấn luyện được dùng xuyên suốt đồ án: một **epoch** là một lượt mô hình học hết toàn bộ tập train; một **batch** là nhóm ảnh được đưa vào mô hình cùng lúc trong một bước cập nhật tham số (đồ án dùng batch 16); **seed** là giá trị khởi tạo bộ sinh số ngẫu nhiên, quyết định trọng số khởi tạo, thứ tự ảnh và các phép biến đổi ngẫu nhiên khi huấn luyện, nên cùng một cấu hình huấn luyện với seed khác nhau cho ra các mô hình hơi khác nhau. Trong các bảng của báo cáo, train, val và test là tên ngắn của tập huấn luyện, tập kiểm định và tập kiểm tra ở trên.
+Một số thuật ngữ huấn luyện được dùng xuyên suốt đồ án: một epoch là một lượt mô hình học hết toàn bộ tập train; một batch là nhóm ảnh được đưa vào mô hình cùng lúc trong một bước cập nhật tham số; seed là giá trị khởi tạo bộ sinh số ngẫu nhiên, quyết định trọng số khởi tạo, thứ tự ảnh và các phép biến đổi ngẫu nhiên khi huấn luyện, nên cùng một cấu hình huấn luyện với seed khác nhau cho ra các mô hình hơi khác nhau. Trong các bảng của báo cáo, train, val và test là tên ngắn của tập huấn luyện, tập kiểm định và tập kiểm tra ở trên.
 
 Học sâu (deep learning) là một nhánh của học máy, dùng mạng nơ-ron nhiều lớp để tự học cách biểu diễn dữ liệu qua nhiều cấp độ trừu tượng. Mỗi nơ-ron nhân tạo tính tổng có trọng số của các đầu vào, cộng thêm hệ số điều chỉnh (bias), rồi đưa qua một hàm kích hoạt phi tuyến như ReLU hoặc sigmoid. Nhiều nơ-ron xếp thành lớp, nhiều lớp nối tiếp nhau tạo thành mạng nơ-ron nhiều lớp (multilayer perceptron, MLP). Mạng được huấn luyện bằng thuật toán lan truyền ngược (backpropagation): tính gradient của hàm mất mát theo từng trọng số, đi ngược từ lớp ra về lớp vào, rồi cập nhật trọng số theo hướng làm giảm mất mát.
 
@@ -545,27 +545,27 @@ Với ảnh, điểm khác biệt quan trọng của học sâu so với học m
 
 Nếu dùng mạng MLP thông thường cho ảnh, mỗi nơ-ron của lớp đầu tiên phải nối với tất cả điểm ảnh. Với ảnh màu 640×480, mỗi nơ-ron có gần một triệu trọng số, quá lớn để huấn luyện. Mạng nơ-ron tích chập (convolutional neural network, CNN) giải quyết vấn đề này nhờ ba ý tưởng [3]:
 
-- **Kết nối cục bộ (sparse interactions):** mỗi nơ-ron chỉ nhìn một vùng nhỏ của ảnh, ví dụ 3×3 điểm ảnh, gọi là trường tiếp nhận.
+- Kết nối cục bộ (sparse interactions): mỗi nơ-ron chỉ nhìn một vùng nhỏ của ảnh, ví dụ 3×3 điểm ảnh, gọi là trường tiếp nhận.
 
-- **Chia sẻ trọng số (parameter sharing):** cùng một bộ lọc nhỏ (kernel) được trượt qua toàn bộ ảnh. Một bộ lọc phát hiện cạnh dọc dùng được ở mọi vị trí, nên số tham số không phụ thuộc kích thước ảnh.
+- Chia sẻ trọng số (parameter sharing): cùng một bộ lọc nhỏ (kernel) được trượt qua toàn bộ ảnh. Một bộ lọc phát hiện cạnh dọc dùng được ở mọi vị trí, nên số tham số không phụ thuộc kích thước ảnh.
 
-- **Tính đồng biến với phép dịch (equivariance to translation):** khi đối tượng dịch chuyển trong ảnh, đặc trưng tương ứng cũng dịch chuyển theo, nên cùng một bộ lọc nhận ra đặc trưng của người ở mọi vị trí trong khung hình, và vị trí của đặc trưng trên bản đồ đặc trưng cho biết người đang ở đâu.
+- Tính đồng biến với phép dịch (equivariance to translation): khi đối tượng dịch chuyển trong ảnh, đặc trưng tương ứng cũng dịch chuyển theo, nên cùng một bộ lọc nhận ra đặc trưng của người ở mọi vị trí trong khung hình, và vị trí của đặc trưng trên bản đồ đặc trưng cho biết người đang ở đâu.
 
-Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích giữa bộ lọc và vùng ảnh tương ứng. Một lớp tích chập có nhiều bộ lọc, mỗi bộ lọc cho ra một bản đồ đặc trưng (feature map). Sau lớp tích chập thường có hàm kích hoạt phi tuyến và lớp gộp (pooling), ví dụ lấy giá trị lớn nhất trong mỗi ô 2×2. Lớp gộp làm giảm kích thước bản đồ đặc trưng và giúp mạng ít nhạy với những dịch chuyển nhỏ. Trong các mạng hiện đại, việc giảm kích thước thường được thực hiện bằng tích chập với bước nhảy (stride) bằng 2. Hình 1.3 minh họa cấu trúc cơ bản này.
+Phép tích chập hai chiều tính tại mỗi vị trí tổng các tích giữa bộ lọc và vùng ảnh tương ứng. Một lớp tích chập có nhiều bộ lọc, mỗi bộ lọc cho ra một bản đồ đặc trưng (feature map). Sau lớp tích chập thường có hàm kích hoạt phi tuyến và lớp gộp (pooling), ví dụ lấy giá trị lớn nhất trong mỗi ô 2×2. Lớp gộp làm giảm kích thước bản đồ đặc trưng và giúp mạng ít nhạy với những dịch chuyển nhỏ. Trong các mạng hiện đại, việc giảm kích thước thường được thực hiện bằng tích chập với bước nhảy (stride) bằng 2.
 
 *Hình 1.3: Cấu trúc cơ bản của mạng nơ-ron tích chập*
 
-Xếp chồng nhiều lớp tích chập, kích thước không gian của bản đồ đặc trưng giảm dần trong khi số kênh tăng dần. Lớp càng sâu thì trường tiếp nhận càng rộng và đặc trưng càng mang tính ngữ nghĩa. Phần mạng làm nhiệm vụ trích đặc trưng này gọi là **xương sống** (backbone), và là thành phần chung của hầu hết các mô hình thị giác máy tính hiện nay, kể cả YOLO.
+Xếp chồng nhiều lớp tích chập, kích thước không gian của bản đồ đặc trưng giảm dần trong khi số kênh tăng dần. Lớp càng sâu thì trường tiếp nhận càng rộng và đặc trưng càng mang tính ngữ nghĩa. Phần mạng làm nhiệm vụ trích đặc trưng này gọi là xương sống (backbone), và là thành phần chung của hầu hết các mô hình thị giác máy tính hiện nay, kể cả YOLO.
 
 ### 1.4.3 Bài toán phát hiện đối tượng và chỉ số đánh giá
 
-Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết tăng dần (Hình 1.4):
+Thị giác máy tính có ba bài toán cơ bản với mức độ chi tiết tăng dần:
 
-- **Phân loại ảnh (image classification):** trả lời ảnh chứa gì, cho một nhãn cho cả ảnh.
+- Phân loại ảnh (image classification): trả lời ảnh chứa gì, cho một nhãn cho cả ảnh.
 
-- **Phát hiện đối tượng (object detection):** trả lời có những đối tượng nào và ở đâu. Mỗi đối tượng được khoanh bằng một hộp bao (bounding box) chữ nhật, kèm nhãn lớp và độ tin cậy.
+- Phát hiện đối tượng (object detection): trả lời có những đối tượng nào và ở đâu. Mỗi đối tượng được khoanh bằng một hộp bao (bounding box) chữ nhật, kèm nhãn lớp và độ tin cậy.
 
-- **Phân đoạn (segmentation):** xác định từng điểm ảnh thuộc đối tượng nào.
+- Phân đoạn (segmentation): xác định từng điểm ảnh thuộc đối tượng nào.
 
 *Hình 1.4: Phân loại ảnh, phát hiện đối tượng và phân đoạn*
 
@@ -619,23 +619,23 @@ Các phương pháp phát hiện đối tượng bằng học sâu chia thành h
 
 Phát hiện hai giai đoạn (two-stage), tiêu biểu là họ R-CNN và Faster R-CNN. Giai đoạn một đề xuất các vùng có khả năng chứa đối tượng; giai đoạn hai phân loại và tinh chỉnh hộp bao cho từng vùng. Cách này cho độ chính xác cao nhưng chậm, vì mỗi ảnh phải xử lý hàng trăm vùng đề xuất.
 
-Phát hiện một giai đoạn (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của “You Only Look Once”, nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016 [6]. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực. Hình 1.6 so sánh hai cách tiếp cận.
+Phát hiện một giai đoạn (one-stage), tiêu biểu là YOLO và SSD. Mạng nhìn toàn bộ ảnh một lần và dự đoán trực tiếp tất cả hộp bao cùng lớp của chúng trong một lượt lan truyền thuận. Tên YOLO, viết tắt của “You Only Look Once”, nói lên đúng ý tưởng này. Phiên bản YOLO đầu tiên do Joseph Redmon và cộng sự công bố năm 2016 [6]. Ảnh được chia thành lưới S×S ô; ô nào chứa tâm của đối tượng thì ô đó chịu trách nhiệm dự đoán đối tượng, gồm tọa độ hộp bao, độ tin cậy và xác suất các lớp. Vì cả mạng chỉ chạy một lần, YOLO nhanh hơn nhiều so với các phương pháp hai giai đoạn và có thể chạy theo thời gian thực.
 
 *Hình 1.6: So sánh phát hiện hai giai đoạn và một giai đoạn*
 
 Các phiên bản YOLO sau này giữ nguyên ý tưởng một giai đoạn nhưng cải tiến dần kiến trúc. Một mô hình YOLO hiện đại gồm ba phần:
 
-- **Xương sống (backbone):** mạng tích chập trích đặc trưng từ ảnh, cho ra bản đồ đặc trưng ở nhiều độ phân giải.
+- Xương sống (backbone): mạng tích chập trích đặc trưng từ ảnh, cho ra bản đồ đặc trưng ở nhiều độ phân giải.
 
-- **Cổ (neck):** kết hợp đặc trưng từ nhiều tầng khác nhau, theo hướng từ trên xuống và từ dưới lên (cấu trúc kiểu FPN, PAN). Đặc trưng độ phân giải cao giữ chi tiết vị trí, đặc trưng độ phân giải thấp mang ngữ nghĩa; kết hợp hai loại giúp phát hiện được cả đối tượng lớn và đối tượng nhỏ.
+- Cổ (neck): kết hợp đặc trưng từ nhiều tầng khác nhau, theo hướng từ trên xuống và từ dưới lên (cấu trúc kiểu FPN, PAN). Đặc trưng độ phân giải cao giữ chi tiết vị trí, đặc trưng độ phân giải thấp mang ngữ nghĩa; kết hợp hai loại giúp phát hiện được cả đối tượng lớn và đối tượng nhỏ.
 
-- **Đầu (head):** dự đoán hộp bao và lớp ở nhiều tỷ lệ. Với ảnh đầu vào 640 điểm ảnh, đầu dự đoán thường làm việc trên ba lưới có bước 8, 16 và 32 điểm ảnh, tương ứng 80×80, 40×40 và 20×20 ô, lần lượt phụ trách đối tượng nhỏ, vừa và lớn.
+- Đầu (head): dự đoán hộp bao và lớp ở nhiều tỷ lệ. Với ảnh đầu vào 640 điểm ảnh, đầu dự đoán thường làm việc trên ba lưới có bước 8, 16 và 32 điểm ảnh, tương ứng 80×80, 40×40 và 20×20 ô, lần lượt phụ trách đối tượng nhỏ, vừa và lớn.
 
-Các phiên bản đầu dùng **hộp neo** (anchor box), tức một số hình dạng hộp định sẵn mà mạng chỉ dự đoán độ lệch so với chúng (Hình 1.7). Từ YOLOv8, Ultralytics chuyển sang cách **không dùng hộp neo** (anchor-free): mỗi ô dự đoán trực tiếp khoảng cách từ tâm ô tới bốn cạnh của hộp bao. Đầu dự đoán cũng được tách đôi (decoupled head), một nhánh cho vị trí hộp, một nhánh cho lớp, giúp mỗi nhánh học tốt hơn nhiệm vụ của mình.
+Các phiên bản đầu dùng hộp neo (anchor box), tức một số hình dạng hộp định sẵn mà mạng chỉ dự đoán độ lệch so với chúng. Từ YOLOv8, Ultralytics chuyển sang cách không dùng hộp neo (anchor-free): mỗi ô dự đoán trực tiếp khoảng cách từ tâm ô tới bốn cạnh của hộp bao. Đầu dự đoán cũng được tách đôi (decoupled head), một nhánh cho vị trí hộp, một nhánh cho lớp, giúp mỗi nhánh học tốt hơn nhiệm vụ của mình.
 
 *Hình 1.7: Minh họa ô lưới, hộp neo và hộp dự đoán*
 
-Vì mỗi đối tượng có thể được nhiều ô dự đoán cùng lúc, đầu ra thô của YOLO chứa nhiều hộp chồng lấn lên một đối tượng. Bước triệt tiêu không cực đại (non-maximum suppression, NMS) sắp xếp các hộp theo độ tin cậy giảm dần, giữ hộp cao nhất, loại bỏ các hộp còn lại có IoU với nó vượt một ngưỡng, rồi lặp lại với các hộp chưa xét. Kết quả là mỗi đối tượng còn lại một hộp (Hình 1.8).
+Vì mỗi đối tượng có thể được nhiều ô dự đoán cùng lúc, đầu ra thô của YOLO chứa nhiều hộp chồng lấn lên một đối tượng. Bước triệt tiêu không cực đại (non-maximum suppression, NMS) sắp xếp các hộp theo độ tin cậy giảm dần, giữ hộp cao nhất, loại bỏ các hộp còn lại có IoU với nó vượt một ngưỡng, rồi lặp lại với các hộp chưa xét. Kết quả là mỗi đối tượng còn lại một hộp.
 
 *Hình 1.8: Kết quả phát hiện người trước và sau bước NMS*
 
@@ -654,8 +654,6 @@ YOLO11 có năm kích cỡ: n (nano), s (small), m (medium), l (large) và x (ex
 | YOLO11m | 51,5 | 20,1 | 68,1 |
 | YOLO11l | 53,4 | 25,3 | 87,2 |
 | YOLO11x | 54,7 | 56,9 | 195,3 |
-
-Hình 1.9 là biểu đồ do Ultralytics công bố, so sánh độ chính xác mAP50-95 trên tập kiểm định COCO và thời gian xử lý một ảnh trên GPU T4 của YOLO11 với các họ mô hình trước đó. Ở cùng thời gian xử lý, YOLO11 cho độ chính xác cao hơn; bản n nằm ở đầu trái của đường cong, là bản nhanh nhất.
 
 *Hình 1.9: So sánh độ chính xác và tốc độ của YOLO11 với các mô hình khác [7]*
 
@@ -683,7 +681,7 @@ Một mô hình NCNN gồm hai tệp: một tệp mô tả cấu trúc mạng d�
 
 Raspberry Pi 4 là một máy tính một bo mạch nhỏ gọn, có khả năng chạy các hệ điều hành dựa trên Linux và được sử dụng rộng rãi trong học tập, nghiên cứu cũng như phát triển các hệ thống nhúng. Raspberry Pi chạy hệ điều hành Linux đầy đủ, thường là Raspberry Pi OS dựa trên Debian, và lập trình được bằng Python [8]. Nhờ vậy, trên Raspberry Pi dùng được các thư viện như trên máy tính để bàn, gồm OpenCV và PyTorch.
 
-Về phần cứng, Raspberry Pi 4 được trang bị bộ xử lý đa nhân, bộ nhớ RAM, cổng Gigabit Ethernet, kết nối Wi-Fi và nhiều giao diện mở rộng. Phiên bản Raspberry Pi 4 Model B, ra mắt năm 2019, có các thông số chính như Bảng 1.6.
+Về phần cứng, Raspberry Pi 4 được trang bị bộ xử lý đa nhân, bộ nhớ RAM, cổng Gigabit Ethernet, kết nối Wi-Fi và nhiều giao diện mở rộng. Phiên bản Raspberry Pi 4 Model B, ra mắt năm 2019, có các thông số chính như sau:
 
 *Bảng 1.6: Thông số chính của Raspberry Pi 4 Model B*
 
@@ -703,7 +701,7 @@ Với đồ án, Raspberry Pi 4 có ba ưu điểm. CPU 4 nhân 64 bit đủ m�
 
 ### 1.6.2 ESP32
 
-ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Espressif Systems, tích hợp sẵn WiFi và Bluetooth, được dùng phổ biến cho các dự án IoT nhờ giá thành thấp và cộng đồng hỗ trợ lớn [9]. Bảng 1.7 ghi thông số chính theo tài liệu kỹ thuật của Espressif [10] và Hình 1.10 là ảnh của module ESP-32S (hãng Ai-Thinker, chip ESP32-D0WDQ6) mà đồ án dùng.
+ESP32 là dòng vi điều khiển hệ thống trên chip (SoC) của hãng Espressif Systems, tích hợp sẵn WiFi và Bluetooth, được dùng phổ biến cho các dự án IoT nhờ giá thành thấp và cộng đồng hỗ trợ lớn [9].
 
 *Bảng 1.7: Thông số chính của ESP32 (module ESP-32S, chip ESP32-D0WDQ6)*
 
@@ -731,8 +729,6 @@ Camera USB (webcam) là loại camera phổ thông, nối với máy tính qua c
 
 ### 1.6.4 Vai trò từng thiết bị trong hệ thống
 
-Bảng 1.8 tóm tắt vai trò của từng thiết bị theo các lớp IoT ở Hình 1.1.
-
 *Bảng 1.8: Vai trò của từng thiết bị trong hệ thống*
 
 | **Thiết bị** | **Lớp IoT** | **Vai trò** |
@@ -750,7 +746,7 @@ Chương 1 đã trình bày nền tảng lý thuyết và công nghệ của đ�
 
 # CHƯƠNG 2: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32
 
-Chương này đi vào thiết kế cụ thể của hệ thống, dựa trên các kiến thức nền về giao thức MQTT, mô hình YOLO và hai nền tảng phần cứng Raspberry Pi, ESP32. Nhóm bắt đầu từ yêu cầu, sau đó dựng kiến trúc tổng thể, rồi lần lượt mô tả từng khối: thu ảnh và phát hiện người trên Raspberry Pi, dữ liệu và quy trình tinh chỉnh mô hình, quản lý trạng thái sự kiện, giao tiếp MQTT và trạm cảnh báo.
+*Chương này trình bày thiết kế hệ thống, đi từ yêu cầu và kiến trúc tổng thể tới từng khối: thu ảnh và phát hiện người trên Raspberry Pi, dữ liệu và quy trình tinh chỉnh mô hình, quản lý trạng thái sự kiện, giao tiếp MQTT và trạm cảnh báo.*
 
 ## 2.1 Phân tích yêu cầu
 
@@ -781,7 +777,7 @@ Toàn bộ hệ thống chạy trong mạng WiFi nội bộ. Hình ảnh không 
 
 ### 2.1.3 Yêu cầu phi chức năng
 
-Các yêu cầu phi chức năng được viết thành chỉ tiêu có thể đo. Cột cuối của Bảng 2.2 cho biết nhóm kiểm chứng từng chỉ tiêu bằng cách nào.
+Các yêu cầu phi chức năng được viết thành chỉ tiêu có thể đo.
 
 *Bảng 2.2: Yêu cầu phi chức năng và cách kiểm chứng*
 
@@ -798,7 +794,7 @@ Mức 4 ảnh/giây trong yêu cầu về hiệu năng không được chọn t�
 
 ### 2.2.1 Sơ đồ khối và các thành phần
 
-Hệ thống gồm bốn thiết bị: camera Logitech C270, Raspberry Pi 4, router WiFi và trạm cảnh báo dùng ESP32. Hình 2.1 cho thấy cách chúng nối với nhau.
+Hệ thống gồm bốn thiết bị: camera Logitech C270, Raspberry Pi 4, router WiFi và trạm cảnh báo dùng ESP32.
 
 *Hình 2.1: Sơ đồ khối tổng thể hệ thống*
 
@@ -865,13 +861,13 @@ Cấu hình camera được ghi trong file cấu hình camera và áp lại mỗ
 
 - Định dạng MJPEG, độ phân giải 640×480, 30 ảnh/giây.
 
-- Tần số điện lưới 50 Hz, để giảm hiện tượng sọc nhấp nháy dưới đèn huỳnh quang. OpenCV không đặt được thông số này nên chương trình gọi một công cụ dòng lệnh của Linux để đặt.
+- Tần số điện lưới 50 Hz.
 
 - Phơi sáng để tự động. Đề tài không xét điều kiện thiếu sáng nên nhóm không khóa phơi sáng.
 
-- Mở camera theo đường dẫn cố định gắn với mã nhận dạng của chính chiếc camera, thay vì theo số thứ tự thiết bị video. Số thứ tự thiết bị có thể đổi sau mỗi lần cắm lại, còn đường dẫn theo mã nhận dạng luôn trỏ đúng chiếc camera đó.
+- Mở camera theo đường dẫn cố định gắn với mã nhận dạng của chính chiếc camera,
 
-Khi việc lấy ảnh thất bại 30 lần liên tiếp, luồng đọc camera đóng camera và mở lại sau 2 giây; nếu không mở được thì thử lại mỗi 2 giây. Chương 3 kiểm tra cơ chế này bằng cách rút cáp camera rồi cắm lại.
+Khi việc lấy ảnh thất bại 30 lần liên tiếp, luồng đọc camera đóng camera và mở lại sau 2 giây; nếu không mở được thì thử lại mỗi 2 giây. Chương sau kiểm tra cơ chế này bằng cách rút cáp camera rồi cắm lại.
 
 Cùng một mô-đun camera được dùng cho cả chương trình chính lẫn công cụ thu dữ liệu, nên ảnh dùng để huấn luyện có đúng cấu hình như ảnh lúc chạy thật.
 
@@ -891,7 +887,7 @@ Kết quả trả về là danh sách người, mỗi người gồm tọa độ
 
 Cách phổ biến để xét người có ở trong khu cấm hay không là vẽ một đa giác trên mặt sàn và kiểm tra điểm chân của người (cạnh dưới của khung) có nằm trong đa giác không. Cách này chỉ đúng khi camera nhìn thấy sàn ở chỗ người đứng. Trong bố trí của nhóm, camera đặt nằm ngang ở độ cao vừa đủ. Ước tính theo góc nhìn của camera, camera đặt ngang chỉ thấy sàn từ khoảng 5 m trở ra. Người đứng gần camera bị cắt mất phần chân, cạnh dưới của khung lúc đó chỉ là mép ảnh, nên cách dùng điểm chân đôi khi sẽ cho ra kết quả sai.
 
-Vì vậy nhóm chia khung hình thành 4 dải dọc, đánh số khu 0 đến 3 từ trái sang phải. Ba mốc chia nằm ở hoành độ 160, 320 và 480 điểm ảnh trên ảnh rộng 640. Người thuộc khu nào được xét theo tâm ngang cx của khung: chương trình tìm vị trí của cx giữa các mốc bằng tìm kiếm nhị phân. Tâm ngang vẫn đúng khi người bị cắt chân hay bị đồ vật che đi phần dưới, miễn là YOLO còn thấy được người. File cấu hình khu chọn khu nào là khu cấm; cấu hình mặc định là khu 2 và 3 (Hình 2.4).
+Vì vậy nhóm chia khung hình thành 4 dải dọc, đánh số khu 0 đến 3 từ trái sang phải. Ba mốc chia nằm ở hoành độ 160, 320 và 480 điểm ảnh trên ảnh rộng 640. Người thuộc khu nào được xét theo tâm ngang cx của khung: chương trình tìm vị trí của cx giữa các mốc bằng tìm kiếm nhị phân. Tâm ngang vẫn đúng khi người bị cắt chân hay bị đồ vật che đi phần dưới, miễn là YOLO còn thấy được người. File cấu hình khu chọn khu nào là khu cấm; cấu hình mặc định là khu 2 và 3.
 
 *Hình 2.4: Khung hình chia 4 khu dọc, khu 2 và 3 là khu cấm*
 
@@ -913,7 +909,7 @@ Mỗi khu cấm có một cửa sổ trượt dài T giây. Mỗi ảnh đã qua
 
 4. Vắng (EMPTY) khi đủ ảnh và không ảnh nào thấy người.
 
-Điều kiện báo động được xét trước điều kiện “quá ít ảnh”. Như vậy, dù Pi đang chạy chậm, nếu đã đủ bằng chứng có người thì vẫn báo. Ngược lại, kết luận “vắng” chỉ được đưa ra khi có đủ ảnh. Đây là nguyên tắc xuyên suốt của hệ thống: khung hình không quan sát được thì không bao giờ được coi là không có người.
+Điều kiện báo động được xét trước điều kiện quá ít ảnh. Như vậy, dù Pi đang chạy chậm, nếu đã đủ bằng chứng có người thì vẫn báo. Ngược lại, kết luận vắng chỉ được đưa ra khi có đủ ảnh. Đây là nguyên tắc xuyên suốt của hệ thống: khung hình không quan sát được thì không bao giờ được coi là không có người.
 
 *Bảng 2.5: Tham số cửa sổ thời gian đang dùng*
 
@@ -957,9 +953,9 @@ Dữ liệu được chụp bằng camera. Nhóm viết một công cụ thu ả
 
 Công cụ hiện hình trực tiếp trên màn hình, người chụp bấm phím để lấy ảnh, tối đa 220 ảnh mỗi phiên. Nhóm chụp từng ảnh thay vì quay video rồi tách ảnh vì hai lý do: không cần thêm bước tách ảnh, và tránh được rất nhiều ảnh gần trùng nhau của video 30 ảnh/giây, giảm công gán nhãn. Người chụp thấy cảnh nên bảo đảm được mỗi phiên có đủ các cảnh khó; quy định là bấm đều tay suốt trình tự, kể cả lúc người đang đi, cúi hoặc bị che, không chỉ lúc người đứng yên. Đổi lại, người chụp có thể vô tình bấm nhiều hơn ở cảnh dễ.
 
-Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau đồ vật, cúi hoặc ngồi; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng trong phòng (bật, tắt bớt đèn, mở, đóng rèm, không làm tối hẳn) và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được ghi lại khi đánh giá mô hình. Dữ liệu dùng trong đồ án gồm 13 phiên, phần lớn ở phòng đặt camera khi chạy thật.
+Trình tự đặt ra cho mỗi phiên là: vài giây đầu không có người (làm mẫu nền), sau đó đi lại bình thường giữa khung, đứng ở xa, đi chéo hoặc quay lưng sát mép khung, ngồi hoặc đứng sau đồ vật, cúi hoặc ngồi; các phiên sau có thêm cảnh 2–3 người che nhau. Giữa các phiên, nhóm đổi ánh sáng trong phòng và đổi trang phục. Không phải phiên nào cũng theo đủ trình tự này; các chỗ lệch có ảnh hưởng tới kết quả được ghi lại khi đánh giá mô hình. Dữ liệu dùng trong đồ án gồm 13 phiên, phần lớn ở phòng đặt camera khi chạy thật.
 
-Ngoài ảnh tự chụp, nhóm dùng thêm bộ dữ liệu công khai COCO [5]. Ảnh tự chụp phần lớn có vài người ở trong một căn phòng. Nếu chỉ học dữ liệu này, mô hình dễ quên cách tách từng người trong ảnh nhiều người mà nó đã học từ COCO. Trộn lại một phần ảnh COCO vào tập train (phát lại dữ liệu cũ) giúp mô hình giữ kiến thức đó. Vì COCO là dữ liệu mô hình gốc đã học, COCO chỉ được đưa vào train, không dùng làm val hay test.
+Ngoài ảnh tự chụp, nhóm dùng thêm bộ dữ liệu công khai COCO [5]. Ảnh tự chụp phần lớn có vài người ở trong một căn phòng. Nếu chỉ học dữ liệu này, mô hình dễ quên cách tách từng người trong ảnh nhiều người mà nó đã học từ COCO. Trộn lại một phần ảnh COCO vào tập train giúp mô hình giữ kiến thức đó. Vì COCO là dữ liệu mô hình gốc đã học, COCO chỉ được đưa vào train, không dùng làm val hay test.
 
 *Bảng 2.6: Các nguồn dữ liệu*
 
@@ -972,8 +968,6 @@ Ngoài ảnh tự chụp, nhóm dùng thêm bộ dữ liệu công khai COCO [5]
 
 Nhóm gán nhãn trên CVAT với một nhãn duy nhất là person, xuất ra định dạng YOLO 1.1. Mọi người nhìn thấy trong ảnh đều có khung, kể cả người chỉ lộ một phần, và khung ôm phần nhìn thấy. Quy trình gồm hai bước: mô hình YOLO vẽ khung nháp tự động và nạp vào CVAT, sau đó người gán nhãn soát, sửa tay và kiểm tra lại từng ảnh để không có nhãn nào bị gán nhầm. Bước soát tay là bắt buộc vì khung nháp bỏ sót đúng những ca khó mà đề tài cần: người quay lưng, người ở mép khung, ảnh bị nhòe.
 
-Hai phiên test s12, s13 cũng được vẽ khung nháp tự động, nhưng khung nháp chỉ là điểm xuất phát. Nhóm soát lại từng ảnh một cách chi tiết: bổ sung những người mà khung nháp bỏ sót, nhất là người ở xa, người bị đồ vật che một phần, người chỉ ló ra ở mép khung, người cúi hoặc ngồi sau ghế; vẽ lại cho khít những khung bị lệch; xóa những khung nhận nhầm đồ vật thành người và những khung trùng nhau.
-
 Điểm quan trọng nhất của bước này là chia tập theo phiên chứ không chia theo từng ảnh. Hai ảnh liên tiếp trong một phiên chụp cách nhau khoảng một giây hoặc ít hơn, gần như giống hệt nhau. Nếu chia ngẫu nhiên từng ảnh, ảnh gần trùng sẽ rơi vào cả tập train lẫn tập test, mô hình gần như đã thấy đáp án, và điểm số trên test sẽ cao giả. Mỗi phiên vì vậy chỉ thuộc một tập, với vai trò như sau.
 
 *Bảng 2.7: Vai trò của ba tập dữ liệu*
@@ -984,7 +978,7 @@ Hai phiên test s12, s13 cũng được vẽ khung nháp tự động, nhưng kh
 | val | Chọn seed, xét cổng trước khi chạy test | Chỉ phiên tự chụp, cùng camera với lúc chạy thật |
 | test | Đánh giá cuối cùng | Chụp sau khi mô hình đã khóa; không dùng cho việc điều chỉnh nào; chỉ chạy một lần |
 
-Cách chia cụ thể ở Bảng 3.4. Train gồm s01, s02, s03, s06–s10 cùng 2.000 ảnh COCO; các phiên train được chụp ở nhiều chỗ để mô hình không học thuộc một căn phòng. Val gồm s04, s05, s11, là các phiên có nhiều người, người ở xa và bị che, chụp tại phòng đặt camera. Test gồm s12 và s13, chụp sau khi mô hình đã khóa, ở hai cảnh khác nhau của phòng đặt camera. Nhóm không đưa vào train các phiên gần như chỉ có một người to giữa khung, vì kiểu ảnh này không giúp mô hình học thêm các điều kiện khó, cũng không dùng các phiên thiếu sáng.
+Train gồm s01, s02, s03, s06–s10 cùng 2.000 ảnh COCO; các phiên train được chụp ở nhiều chỗ để mô hình không học thuộc một căn phòng. Val gồm s04, s05, s11, là các phiên có nhiều người, người ở xa và bị che, chụp tại phòng đặt camera. Test gồm s12 và s13, chụp sau khi mô hình đã khóa, ở hai cảnh khác nhau của phòng đặt camera. Nhóm không đưa vào train các phiên gần như chỉ có một người to giữa khung, vì kiểu ảnh này không giúp mô hình học thêm các điều kiện khó, cũng không dùng các phiên thiếu sáng.
 
 Nhóm viết một công cụ gộp ảnh gốc và nhãn xuất từ CVAT thành cấu trúc thư mục ảnh và thư mục nhãn theo cách chia ở trên, tạo file mô tả tập dữ liệu và nén thành một file zip để tải lên máy huấn luyện.
 
@@ -1006,9 +1000,9 @@ Kết quả huấn luyện có tính ngẫu nhiên, nên mô hình được hu�
 
 ### 2.5.1 Hai trạng thái độc lập: xâm nhập và quan sát camera
 
-Hệ thống phải theo dõi cùng lúc hai câu hỏi khác nhau: “có người trong khu cấm không” và “camera có đang nhìn được không”. Nếu gộp hai câu hỏi vào một máy trạng thái, một sự cố có thể xóa mất sự cố kia. Ví dụ, đang báo động xâm nhập mà camera bị che, một máy trạng thái chung dễ chuyển sang “mất quan sát” và quên mất rằng vẫn còn một cảnh báo xâm nhập chưa xác nhận.
+Hệ thống phải theo dõi cùng lúc hai câu hỏi khác nhau: có người trong khu cấm không và camera có đang nhìn được không. Nếu gộp hai câu hỏi vào một máy trạng thái, một sự cố có thể xóa mất sự cố kia. Ví dụ, đang báo động xâm nhập mà camera bị che, một máy trạng thái chung dễ chuyển sang mất quan sát và quên mất rằng vẫn còn một cảnh báo xâm nhập chưa xác nhận.
 
-Vì vậy nhóm tách thành hai máy trạng thái độc lập: máy trạng thái xâm nhập và máy trạng thái quan sát. Mỗi máy có bộ đếm mã sự kiện riêng: sự kiện xâm nhập mang mã I1, I2..., sự kiện quan sát mang mã O1, O2... Chỉ vòng lặp chính nhìn thấy cả hai, và nó dùng trạng thái quan sát để quyết định khi nào được tin kết luận “vắng” của các cửa sổ khu.
+Vì vậy nhóm tách thành hai máy trạng thái độc lập: máy trạng thái xâm nhập và máy trạng thái quan sát. Mỗi máy có bộ đếm mã sự kiện riêng: sự kiện xâm nhập mang mã I1, I2..., sự kiện quan sát mang mã O1, O2... Chỉ vòng lặp chính nhìn thấy cả hai, và nó dùng trạng thái quan sát để quyết định khi nào được tin kết luận là vắng của các cửa sổ khu.
 
 Raspberry Pi là nơi duy nhất giữ trạng thái. Trạm cảnh báo không tự suy luận gì về xâm nhập hay quan sát, chỉ làm theo đèn và còi mà Pi yêu cầu. Thiết kế này nhằm tránh việc hai thiết bị giữ hai phiên bản trạng thái khác nhau sau khi mất kết nối.
 
@@ -1016,13 +1010,13 @@ Raspberry Pi là nơi duy nhất giữ trạng thái. Trạm cảnh báo không 
 
 Máy trạng thái xâm nhập có bốn trạng thái:
 
-- **Không có (none):** không có sự kiện xâm nhập nào đang mở. Trạm cảnh báo sáng đèn xanh.
+- Không có (none): không có sự kiện xâm nhập nào đang mở. Trạm cảnh báo sáng đèn xanh.
 
-- **Nghi ngờ (suspected):** cửa sổ của ít nhất một khu cấm đã thấy người nhưng chưa đủ điều kiện báo động. Trạng thái này chưa làm đổi đèn, còi; nếu mọi khu cấm trở lại vắng người thì máy trạng thái về Không có.
+- Nghi ngờ (suspected): cửa sổ của ít nhất một khu cấm đã thấy người nhưng chưa đủ điều kiện báo động. Trạng thái này chưa làm đổi đèn, còi; nếu mọi khu cấm trở lại vắng người thì máy trạng thái về Không có.
 
-- **Cảnh báo (alarm):** cửa sổ của một khu cấm đã đủ bằng chứng, hệ thống mở một sự kiện mới với mã riêng. Trạm cảnh báo nháy đèn đỏ và còi kêu cho tới khi người trực bấm nút.
+- Cảnh báo (alarm): cửa sổ của một khu cấm đã đủ bằng chứng, hệ thống mở một sự kiện mới với mã riêng. Trạm cảnh báo nháy đèn đỏ và còi kêu cho tới khi người trực bấm nút.
 
-- **Đã xác nhận (acked):** người trực đã xác nhận đúng mã sự kiện. Đèn đỏ sáng, còi tắt. Khi mọi khu cấm vắng người, sự kiện kết thúc và máy trạng thái về Không có.
+- Đã xác nhận (acked): người trực đã xác nhận đúng mã sự kiện. Đèn đỏ sáng, còi tắt. Khi mọi khu cấm vắng người, sự kiện kết thúc và máy trạng thái về Không có.
 
 Các bước chuyển giữa bốn trạng thái được biểu diễn như sau:
 
@@ -1038,7 +1032,7 @@ Các bước chuyển giữa bốn trạng thái được biểu diễn như sau
 | Cảnh báo | Người trực xác nhận đúng mã sự kiện | Đã xác nhận (acked) |
 | Đã xác nhận | Mọi khu cấm EMPTY | Không có, đóng sự kiện |
 
-Có hai quy tắc đáng chú ý. Thứ nhất, cảnh báo không tự tắt khi người đã rời đi. Chỉ người trực bấm nút mới đưa sự kiện sang “đã xác nhận”. Một người lẻn vào rồi ra nhanh vẫn để lại cảnh báo cho người trực biết. Thứ hai, sự kiện chỉ kết thúc khi mọi khu cấm có kết luận EMPTY, tức camera nhìn đủ ảnh và không thấy ai. Kết luận UNKNOWN (camera bị che, Pi chạy chậm) giữ nguyên sự kiện. Trong lúc sự kiện còn mở, khu nào báo động thêm thì được bổ sung vào danh sách khu của sự kiện.
+Có hai quy tắc đáng chú ý. Thứ nhất, cảnh báo không tự tắt khi người đã rời đi. Chỉ người trực bấm nút mới đưa sự kiện sang đã xác nhận. Một người lẻn vào rồi ra nhanh vẫn để lại cảnh báo cho người trực biết. Thứ hai, sự kiện chỉ kết thúc khi mọi khu cấm có kết luận EMPTY, tức camera nhìn đủ ảnh và không thấy ai. Kết luận UNKNOWN (camera bị che, Pi chạy chậm) giữ nguyên sự kiện. Trong lúc sự kiện còn mở, khu nào báo động thêm thì được bổ sung vào danh sách khu của sự kiện.
 
 Sau khi sự kiện kết thúc, nếu người quay lại khu cấm thì máy trạng thái mở một sự kiện mới với mã mới, còi kêu lại dù trước đó đã bấm nút.
 
@@ -1057,25 +1051,25 @@ Máy trạng thái quan sát cần trả lời mỗi vòng lặp một câu hỏ
 | Tắt bớt đèn | từ 47 trở lên |
 | Phòng bình thường | Khoảng 74 |
 
-Ảnh có độ chi tiết dưới ngưỡng không được đưa vào cửa sổ khu, giống hệt trường hợp mất hình. Như vậy cửa sổ của các khu cấm không nhận thêm mẫu “không thấy người” từ những ảnh bị che, và không thể đi tới kết luận “vắng”.
+Ảnh có độ chi tiết dưới ngưỡng không được đưa vào cửa sổ khu, giống hệt trường hợp mất hình. Như vậy cửa sổ của các khu cấm không nhận thêm mẫu không thấy người từ những ảnh bị che, và không thể đi tới kết luận vắng.
 
 Máy trạng thái quan sát có bốn trạng thái:
 
-- **Tốt (ok):** camera nhìn được. Gặp một lượt không nhìn được thì chuyển sang Nghi lỗi.
+- Tốt (ok): camera nhìn được. Gặp một lượt không nhìn được thì chuyển sang Nghi lỗi.
 
-- **Nghi lỗi (suspect):** vừa có lỗi, chờ xem có kéo dài không. Nhìn lại được thì về Tốt. Lỗi kéo dài liên tục 5 giây thì chuyển sang Mất quan sát.
+- Nghi lỗi (suspect): vừa có lỗi, chờ xem có kéo dài không. Nhìn lại được thì về Tốt. Lỗi kéo dài liên tục 5 giây thì chuyển sang Mất quan sát.
 
-- **Mất quan sát (lost):** mở sự kiện quan sát mới, trạm cảnh báo nháy vàng và còi kêu bíp chậm. Trạng thái này không tự tắt khi camera nhìn lại được; người trực phải bấm nút.
+- Mất quan sát (lost): mở sự kiện quan sát mới, trạm cảnh báo nháy vàng và còi kêu bíp chậm. Trạng thái này không tự tắt khi camera nhìn lại được; người trực phải bấm nút.
 
-- **Mất quan sát đã xác nhận (lost_acked):** đèn vàng sáng, còi lúc này tắt. Khi camera nhìn lại được thì về Tốt.
+- Mất quan sát đã xác nhận (lost_acked): đèn vàng sáng, còi lúc này tắt. Khi camera nhìn lại được thì về Tốt.
 
 *Hình 2.6: Máy trạng thái quan sát camera*
 
 Ngưỡng 5 giây được chọn từ thực tế: mỗi lần mở camera mất khoảng 3,5 giây không có ảnh dùng được. Ngưỡng ngắn hơn sẽ làm hệ thống báo mất quan sát ngay mỗi lần khởi động.
 
-Riêng ngưỡng độ chi tiết chưa đủ để bảo vệ kết luận “vắng”. Trong lúc camera đang bị che dần hoặc vừa được bỏ che, có những ảnh chỉ bị che một nửa: độ chi tiết vẫn trên 25 nên ảnh vẫn vào cửa sổ, trong khi YOLO không thấy người vì người đã bị che khuất. Nếu chỉ dựa vào ngưỡng, cửa sổ có thể kết luận “vắng” và đóng sai một sự kiện đang mở. Vì vậy hệ thống có thêm quy tắc: chỉ tin kết luận “vắng” khi camera đã nhìn tốt liên tục ít nhất T giây. Máy trạng thái quan sát ghi lại thời điểm cuối cùng không nhìn được; nếu chưa qua đủ T giây kể từ thời điểm đó, vòng lặp chính đổi mọi kết luận EMPTY thành UNKNOWN trước khi đưa sang máy trạng thái xâm nhập.
+Riêng ngưỡng độ chi tiết chưa đủ để bảo vệ kết luận vắng. Trong lúc camera đang bị che dần hoặc vừa được bỏ che, có những ảnh chỉ bị che một nửa: độ chi tiết vẫn trên 25 nên ảnh vẫn vào cửa sổ, trong khi YOLO không thấy người vì người đã bị che khuất. Nếu chỉ dựa vào ngưỡng, cửa sổ có thể kết luận vắng và đóng sai một sự kiện đang mở. Vì vậy hệ thống có thêm quy tắc: chỉ tin kết luận vắng khi camera đã nhìn tốt liên tục ít nhất T giây. Máy trạng thái quan sát ghi lại thời điểm cuối cùng không nhìn được; nếu chưa qua đủ T giây kể từ thời điểm đó, vòng lặp chính đổi mọi kết luận EMPTY thành UNKNOWN trước khi đưa sang máy trạng thái xâm nhập.
 
-Hai máy trạng thái còn liên hệ với nhau ở một điểm nữa. Khi một sự kiện xâm nhập được mở lúc trạng thái quan sát không phải Tốt, bản tin sự kiện mang cờ after_blind, nghĩa là “xâm nhập sau mất quan sát”. Cờ này cho người trực biết người đó có thể đã vào khu cấm trong lúc camera bị che.
+Hai máy trạng thái còn liên hệ với nhau ở một điểm nữa. Khi một sự kiện xâm nhập được mở lúc trạng thái quan sát không phải Tốt, bản tin sự kiện mang cờ after_blind, nghĩa là xâm nhập sau mất quan sát. Cờ này cho người trực biết người đó có thể đã vào khu cấm trong lúc camera bị che.
 
 Phương pháp độ chi tiết cũng có giới hạn: vật che mỏng hoặc che một phần có thể không bị phát hiện, và người đứng sát camera có thể làm độ chi tiết xuống dưới ngưỡng.
 
@@ -1150,7 +1144,7 @@ Mật khẩu không nằm trong mã nguồn: trên Pi và trên trạm cảnh b�
 
 ### 2.6.2 Danh sách topic
 
-Tên topic theo dạng safecam/<thiết bị>/<loại>: cam01 là camera và Pi, alarm01 là trạm cảnh báo. Cách đặt tên này cho phép thêm camera hoặc trạm cảnh báo khác về sau mà không phải đổi các topic cũ. Bảng 2.12 liệt kê các topic của hệ thống.
+Tên topic theo dạng safecam/<thiết bị>/<loại>: cam01 là camera và Pi, alarm01 là trạm cảnh báo. Cách đặt tên này cho phép thêm camera hoặc trạm cảnh báo khác về sau mà không phải đổi các topic cũ.
 
 *Bảng 2.12: Danh sách topic MQTT*
 
@@ -1353,7 +1347,7 @@ Chương 2 đã trình bày thiết kế của hệ thống, đi từ phân tíc
 
 # CHƯƠNG 3: TRIỂN KHAI VÀ ĐÁNH GIÁ HOẠT ĐỘNG HỆ THỐNG
 
-Một hệ thống cảnh báo chỉ có giá trị khi nó hoạt động đúng trong điều kiện thật: camera có thể bị che hoặc rút cáp, router có thể mất điện, Raspberry Pi có thể khởi động lại giữa lúc đang báo động. Các thuật toán chạy đúng trên máy tính chưa đủ để khẳng định điều đó. Vì vậy chương này lắp đặt toàn bộ hệ thống trên phần cứng thật tại một phòng ở, rồi kiểm chứng bốn yêu cầu chức năng và bốn yêu cầu phi chức năng đặt ra ở Chương 2 bằng phép đo hoặc phép thử cụ thể. Kết quả cho biết hệ thống đã sẵn sàng tới đâu để dùng ở một nơi thật, và những chỉ tiêu nào còn cần đo thêm.
+*Chương này lắp đặt toàn bộ hệ thống trên phần cứng thật tại một phòng ở, rồi dùng phép đo và phép thử cụ thể để kiểm chứng bốn yêu cầu chức năng và bốn yêu cầu phi chức năng đặt ra ở Chương 2, gồm cả các tình huống sự cố như che camera, rút cáp, mất mạng và khởi động lại thiết bị.*
 
 ## 3.1 Thiết lập hệ thống
 
@@ -1500,7 +1494,7 @@ Kết nối không có tài khoản bị broker từ chối. Tài khoản của 
 
 ### 3.5.1 Độ trễ cảnh báo
 
-Phép đo này kiểm chứng chỉ tiêu độ trễ của yêu cầu cảnh báo nhanh và ít báo nhầm. Nhóm dán băng dính dọc trên tường đúng ranh giới khu 1 và khu 2, đặt điện thoại sát camera quay video 30 khung hình/giây thấy cả băng dính và đèn đỏ của trạm cảnh báo. Mỗi lượt, một người đi bình thường từ khu 1 sang khu 2. Đọc video từng khung, độ trễ là khoảng thời gian từ lúc giữa thân người qua băng dính tới lúc đèn đỏ sáng, sai số khoảng ±0,07 giây. Kết quả 8 lượt ở Bảng 3.7.
+Phép đo này kiểm chứng chỉ tiêu độ trễ của yêu cầu cảnh báo nhanh và ít báo nhầm. Nhóm dán băng dính dọc trên tường đúng ranh giới khu 1 và khu 2, đặt điện thoại sát camera quay video 30 khung hình/giây thấy cả băng dính và đèn đỏ của trạm cảnh báo. Mỗi lượt, một người đi bình thường từ khu 1 sang khu 2. Đọc video từng khung, độ trễ là khoảng thời gian từ lúc giữa thân người qua băng dính tới lúc đèn đỏ sáng, sai số khoảng ±0,07 giây.
 
 *Bảng 3.7: Tổng hợp độ trễ cảnh báo*
 
@@ -1516,7 +1510,7 @@ Phép đo này kiểm chứng chỉ tiêu độ trễ của yêu cầu cảnh b�
 
 ### 3.5.2 Chạy liên tục và báo động giả
 
-Phép thử này kiểm chứng chỉ tiêu báo động giả của yêu cầu cảnh báo nhanh và ít báo nhầm, đồng thời cho thấy luật cửa sổ thời gian loại được những lần mô hình chỉ thấy người trong chốc lát. Nhóm cho hệ thống chạy liên tục từ buổi tối tới sau nửa đêm trong phòng bật đèn, sinh hoạt bình thường; mỗi sự kiện được đối chiếu với người trực (Bảng 3.8).
+Phép thử này kiểm chứng chỉ tiêu báo động giả của yêu cầu cảnh báo nhanh và ít báo nhầm, đồng thời cho thấy luật cửa sổ thời gian loại được những lần mô hình chỉ thấy người trong chốc lát. Nhóm cho hệ thống chạy liên tục từ buổi tối tới sau nửa đêm trong phòng bật đèn, sinh hoạt bình thường; mỗi sự kiện được đối chiếu với người trực.
 
 *Bảng 3.8: Kết quả chạy liên tục 6,4 giờ*
 
@@ -1556,7 +1550,7 @@ Cả 8 lần thử đều đạt. Ở K1, khi camera bị che, sự kiện xâm 
 
 ### 3.5.4 Dịch vụ tự chạy và tự khôi phục
 
-Phép thử này kiểm chứng khả năng tự khôi phục khi chương trình bị dừng hoặc bị treo, một chỉ tiêu thuộc yêu cầu hoạt động ổn định khi có sự cố. Chương trình chính được cài thành dịch vụ của hệ điều hành: tự chạy khi Pi khởi động, tự chạy lại sau 5 giây nếu bị dừng; vòng lặp chính gửi tín hiệu watchdog mỗi 2 giây cùng lúc với heartbeat, quá 15 giây không có tín hiệu thì chương trình bị coi là treo và được chạy lại. Kết quả ở Bảng 3.10.
+Phép thử này kiểm chứng khả năng tự khôi phục khi chương trình bị dừng hoặc bị treo, một chỉ tiêu thuộc yêu cầu hoạt động ổn định khi có sự cố. Chương trình chính được cài thành dịch vụ của hệ điều hành: tự chạy khi Pi khởi động, tự chạy lại sau 5 giây nếu bị dừng; vòng lặp chính gửi tín hiệu watchdog mỗi 2 giây cùng lúc với heartbeat, quá 15 giây không có tín hiệu thì chương trình bị coi là treo và được chạy lại.
 
 *Bảng 3.10: Kết quả thử dịch vụ tự khôi phục*
 
