@@ -15,8 +15,9 @@ Hình mới nằm trong `docs/bao_cao/hinh/` (`h1_4_phan_doan.png`, `h1_anchor.p
 
 ## Biểu đồ train vòng 6 (mục 3.3.2, đã xong)
 
-- Vẽ lại: `python tools/ve_hinh_train_v6.py <thư mục chứa v6_seed0..2> docs/bao_cao/hinh`. Số liệu `results.csv` ở `data/runs_v6/` (máy Trung Anh) hoặc `data/runs_v6_tai/runs_v6/` (máy Thăng), không lên git.
-- Quyển dùng bản vẽ nền trắng, không dùng ảnh TensorBoard: TensorBoard dựng lại từ cùng `results.csv` (lúc train chưa bật) nên không có thêm thông tin, lại thiếu đường mô hình gốc.
+- **Quyển dùng ảnh chụp TensorBoard** (Thăng chốt): `hinh/h3_tb_loss_v6.png`, `hinh/h3_tb_val_v6.png`. Lúc train chưa bật TensorBoard nên log được chuyển từ `results.csv` của 3 seed (giá trị giữ nguyên), mở với smoothing 0 và tắt "Ignore outliers". Nếu hội đồng hỏi thì trả lời đúng như vậy.
+- Bản vẽ nền trắng có đường mô hình gốc để dự phòng hoặc làm slide: `hinh/h3_train_loss_v6.png`, `hinh/h3_train_val_v6.png`, vẽ lại bằng `python tools/ve_hinh_train_v6.py <thư mục chứa v6_seed0..2> docs/bao_cao/hinh`.
+- `results.csv` ở `data/runs_v6/` (máy Trung Anh) hoặc `data/runs_v6_tai/runs_v6/` (máy Thăng), không lên git.
 - Box loss của train rơi từ 0,83 xuống 0,71 ở epoch 91 do `close_mosaic=10`, không phải giảm đều như ghi chép trước. Số epoch có mAP50-95 trên val cao hơn mô hình gốc: 30, 18, 20 trong 100 (seed 0, 1, 2).
 
 ## Còn chờ nhóm

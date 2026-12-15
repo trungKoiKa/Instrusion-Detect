@@ -302,7 +302,7 @@ Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo
 
 Hình 3.4: Box loss trên tập train và tập val khi huấn luyện
 
-Hình 3.5: Recall và mAP50-95 trên tập val khi huấn luyện
+Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện
 
 Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2
 
@@ -1492,13 +1492,13 @@ Bảng 3.6 là kết quả trên tập val.
 
 Cả ba seed cao hơn mô hình gốc ở cả bốn chỉ số, recall trung bình 0,791 so với 0,768, nên cổng val đạt; seed 2 được chốt để đưa lên Pi nếu yêu cầu về tinh chỉnh mô hình đạt.
 
-Hình 3.4 và Hình 3.5 là diễn biến của ba lần huấn luyện. Box loss trên tập train tăng nhẹ ở vài epoch đầu rồi giảm dần, còn khoảng 0,83 ở epoch 90 và 0,68 ở epoch 100; bước giảm đột ngột ở epoch 91 là do thư viện tắt phép ghép ảnh (mosaic) trong 10 epoch cuối, làm ảnh huấn luyện dễ hơn. Trong khi đó, box loss trên tập val dao động mạnh, thấp nhất khoảng 1,02–1,04 ở epoch 31, 62 và 46 (lần lượt seed 0, 1, 2), rồi tăng lại, trung bình 1,14–1,16 trong 10 epoch cuối. Train tiếp tục giảm mà val tăng lại là dấu hiệu mô hình bắt đầu quá khớp với tập train.
+Hình 3.4 và Hình 3.5 là diễn biến của ba lần huấn luyện, hiển thị bằng TensorBoard; trục ngang là epoch, bảng dưới mỗi đồ thị ghi giá trị của từng seed ở epoch 100. Box loss trên tập train tăng nhẹ ở vài epoch đầu rồi giảm dần, còn khoảng 0,83 ở epoch 90 và 0,68 ở epoch 100; bước giảm đột ngột ở epoch 91 là do thư viện tắt phép ghép ảnh (mosaic) trong 10 epoch cuối, làm ảnh huấn luyện dễ hơn. Trong khi đó, box loss trên tập val dao động mạnh, thấp nhất khoảng 1,02–1,04 ở epoch 31, 62 và 46 (lần lượt seed 0, 1, 2), rồi tăng lại, trung bình 1,14–1,16 trong 10 epoch cuối. Train tiếp tục giảm mà val tăng lại là dấu hiệu mô hình bắt đầu quá khớp với tập train.
 
 *Hình 3.4: Box loss trên tập train và tập val khi huấn luyện*
 
 mAP50-95 trên tập val cũng cao nhất đúng ở ba epoch đó, và trọng số ở các epoch này được giữ lại để lập Bảng 3.6. Các đỉnh này chỉ kéo dài vài epoch: trong 100 epoch, số epoch có mAP50-95 cao hơn mô hình gốc của seed 0, 1 và 2 lần lượt là 30, 18 và 20; tới epoch 100, mAP50-95 còn 0,613, 0,615 và 0,602, ngang hoặc thấp hơn mức 0,613 của mô hình gốc. Recall ở epoch 100 vẫn cao hơn mô hình gốc (0,781–0,812 so với 0,768) nhưng dao động nhiều giữa các epoch. Vì vậy, mức hơn mô hình gốc trên tập val một phần đến từ việc chọn epoch tốt nhất trên chính tập này, và phải kiểm tra lại trên tập test.
 
-*Hình 3.5: Recall và mAP50-95 trên tập val khi huấn luyện*
+*Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện*
 
 Bảng 3.7 là kết quả chạy một lần trên tập test.
 
