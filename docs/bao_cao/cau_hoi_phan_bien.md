@@ -1,6 +1,6 @@
 # Câu hỏi phản biện hội đồng có thể hỏi
 
-Soạn ngày 09/12/2026 từ quyển báo cáo (`word/quyen_bao_cao.docx`). Mỗi câu có gợi ý trả lời, mục trong quyển để mở ra khi cần, và người nên trả lời. Gợi ý chỉ là ý chính, nhóm nói bằng lời của mình; số liệu phải nói đúng như quyển.
+Soạn ngày 09/12/2026 từ quyển báo cáo (`word/quyen_bao_cao.docx`, nay là `word/do_an_tot_nghiep (1).docx`). Mỗi câu có gợi ý trả lời, mục trong quyển để mở ra khi cần, và người nên trả lời. Gợi ý chỉ là ý chính, nhóm nói bằng lời của mình; số liệu phải nói đúng như quyển.
 
 Nguyên tắc chung khi trả lời:
 
