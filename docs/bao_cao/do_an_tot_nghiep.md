@@ -168,7 +168,7 @@ On real hardware, the Pi processes 7.47 frames per second on average, without th
 | JPEG | *Joint Photographic Experts Group* | Chuẩn nén ảnh có tổn hao |
 | JSON | *JavaScript Object Notation* | Định dạng văn bản biểu diễn dữ liệu có cấu trúc |
 | LED | *Light-Emitting Diode* | Đi-ốt phát quang |
-| LWT | *Last Will and Testament* | Di chúc (bản tin báo thiết bị mất kết nối) |
+| LWT | *Last Will and Testament* | Bản tin báo thiết bị mất kết nối |
 | mAP | *Mean Average Precision* | Trung bình AP của các lớp |
 | MJPEG | *Motion JPEG* | Định dạng video nén từng khung hình thành ảnh JPEG; luồng hình gửi liên tiếp các ảnh JPEG |
 | MLP | *Multilayer Perceptron* | Mạng nơ-ron nhiều lớp |
@@ -492,9 +492,9 @@ Mức QoS càng cao càng tin cậy nhưng càng tốn thêm gói tin và độ 
 
 Bản tin giữ lại (retain). Khi một bản tin được gửi với cờ retain, broker lưu bản tin cuối cùng của topic đó. Client nào đăng ký topic về sau sẽ nhận ngay bản tin đã lưu, không phải chờ lần xuất bản tiếp theo. Cơ chế này phù hợp với các topic mang trạng thái hiện tại: một thiết bị vừa khởi động hoặc vừa kết nối lại biết ngay trạng thái mới nhất [1].
 
-Di chúc (Last Will and Testament, LWT). Khi kết nối, client có thể đăng ký trước với broker một bản tin di chúc gồm topic, nội dung, QoS và cờ retain. Nếu client mất kết nối đột ngột, không gửi gói DISCONNECT, broker sẽ tự xuất bản bản tin di chúc đó thay cho client. Các thiết bị khác nhờ vậy biết một thiết bị đã rớt mạng. Cách dùng thông dụng là cho mỗi thiết bị một topic trạng thái: thiết bị tự gửi online khi kết nối, và đăng ký di chúc offline cho cùng topic.
+Bản tin LWT (Last Will and Testament). Khi kết nối, client có thể đăng ký trước với broker một bản tin LWT gồm topic, nội dung, QoS và cờ retain. Nếu client mất kết nối đột ngột, không gửi gói DISCONNECT, broker sẽ tự xuất bản bản tin LWT đó thay cho client. Các thiết bị khác nhờ vậy biết một thiết bị đã rớt mạng. Cách dùng thông dụng là cho mỗi thiết bị một topic trạng thái: thiết bị tự gửi online khi kết nối, và đăng ký bản tin LWT offline cho cùng topic.
 
-Keep-alive. Khi kết nối, client khai báo khoảng thời gian keep-alive tính bằng giây. Nếu trong khoảng đó client không gửi gói tin nào, nó phải gửi gói PINGREQ để báo còn sống. Nếu broker không nhận được gói tin nào từ client trong 1,5 lần khoảng keep-alive, broker coi client đã mất kết nối, đóng kết nối và phát bản tin di chúc [2].
+Keep-alive. Khi kết nối, client khai báo khoảng thời gian keep-alive tính bằng giây. Nếu trong khoảng đó client không gửi gói tin nào, nó phải gửi gói PINGREQ để báo còn sống. Nếu broker không nhận được gói tin nào từ client trong 1,5 lần khoảng keep-alive, broker coi client đã mất kết nối, đóng kết nối và phát bản tin LWT [2].
 
 Phiên làm việc và xác thực. Client có thể yêu cầu broker giữ phiên (persistent session) để nhận lại các bản tin QoS 1, QoS 2 bị lỡ trong lúc mất kết nối. Về bảo mật, MQTT cho phép gửi tên đăng nhập và mật khẩu trong gói CONNECT; broker như Mosquitto còn hỗ trợ danh sách phân quyền (ACL) quy định mỗi tài khoản được đọc, ghi những topic nào.
 
@@ -757,7 +757,7 @@ Sự phân chia này đặt toàn bộ phần tính toán nặng và toàn bộ 
 
 ## 1.7 Kết luận chương 1
 
-Chương 1 đã trình bày nền tảng lý thuyết và công nghệ của đồ án. Camera giám sát truyền thống phụ thuộc vào người theo dõi, còn giải pháp xử lý trên đám mây phụ thuộc vào Internet và đưa hình ảnh ra ngoài; xử lý học sâu tại biên khắc phục được cả hai, với điều kiện chọn được mô hình đủ nhẹ. Về truyền thông, MQTT với mô hình xuất bản/đăng ký, các mức QoS, bản tin giữ lại, di chúc và keep-alive đáp ứng nhu cầu đẩy cảnh báo tức thời, nhận xác nhận và phát hiện thiết bị mất kết nối. Về phát hiện, mạng nơ-ron tích chập và mô hình một giai đoạn YOLO cho phép phát hiện người theo thời gian thực; YOLO, chạy bằng NCNN, là lựa chọn phù hợp với CPU của Raspberry Pi, và có thể tinh chỉnh bằng học chuyển giao cho điều kiện hiện trường. Raspberry Pi, ESP32 và camera lần lượt đảm nhận vai trò xử lý tại biên, trạm cảnh báo và thiết bị thu hình.
+Chương 1 đã trình bày nền tảng lý thuyết và công nghệ của đồ án. Camera giám sát truyền thống phụ thuộc vào người theo dõi, còn giải pháp xử lý trên đám mây phụ thuộc vào Internet và đưa hình ảnh ra ngoài; xử lý học sâu tại biên khắc phục được cả hai, với điều kiện chọn được mô hình đủ nhẹ. Về truyền thông, MQTT với mô hình xuất bản/đăng ký, các mức QoS, bản tin giữ lại, bản tin LWT và keep-alive đáp ứng nhu cầu đẩy cảnh báo tức thời, nhận xác nhận và phát hiện thiết bị mất kết nối. Về phát hiện, mạng nơ-ron tích chập và mô hình một giai đoạn YOLO cho phép phát hiện người theo thời gian thực; YOLO, chạy bằng NCNN, là lựa chọn phù hợp với CPU của Raspberry Pi, và có thể tinh chỉnh bằng học chuyển giao cho điều kiện hiện trường. Raspberry Pi, ESP32 và camera lần lượt đảm nhận vai trò xử lý tại biên, trạm cảnh báo và thiết bị thu hình.
 
 # CHƯƠNG 2: XÂY DỰNG HỆ THỐNG HỌC SÂU GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32
 
@@ -1215,7 +1215,7 @@ Thư viện PubSubClient trên ESP32 chỉ gửi được bản tin QoS 0, tức
 
 Heartbeat được gửi mỗi 2 giây từ vòng lặp chính. Trạm cảnh báo chỉ dùng heartbeat để biết Pi còn sống, không dùng bản tin trạng thái, vì bản tin này có retain: broker có thể gửi lại bản tin trạng thái cũ dù Pi đã dừng từ lâu. Trạm cảnh báo chưa nhận được nhịp heartbeat nào kể từ khi khởi động cũng coi là mất tín hiệu từ Pi.
 
-Cả Pi và trạm cảnh báo đều đăng ký “di chúc” (Last Will and Testament, LWT) khi kết nối: nếu thiết bị rớt mạng đột ngột, broker tự gửi offline lên topic status của thiết bị đó. Thời gian keep-alive đặt là 10 giây, nên broker phát hiện thiết bị mất kết nối sau khoảng 15 giây (1,5 lần keep-alive) [2]. Khi Pi dừng chương trình một cách bình thường, broker không gửi di chúc, nên Pi tự gửi offline trước khi ngắt kết nối.
+Cả Pi và trạm cảnh báo đều đăng ký bản tin LWT (Last Will and Testament) khi kết nối: nếu thiết bị rớt mạng đột ngột, broker tự gửi offline lên topic status của thiết bị đó. Thời gian keep-alive đặt là 10 giây, nên broker phát hiện thiết bị mất kết nối sau khoảng 15 giây (1,5 lần keep-alive) [2]. Khi Pi dừng chương trình một cách bình thường, broker không gửi bản tin LWT, nên Pi tự gửi offline trước khi ngắt kết nối.
 
 ### 2.6.5 Xử lý mất kết nối và kết nối lại
 
