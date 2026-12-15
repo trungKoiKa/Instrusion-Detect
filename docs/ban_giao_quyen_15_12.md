@@ -1,6 +1,6 @@
 # Bàn giao sửa quyển (15/12/2026)
 
-File bản nộp: `docs/bao_cao/word/do_an_tot_nghiep (1).docx` (thư mục chính). Mở Word, **Ctrl+A rồi F9** trước khi in/xuất PDF để cập nhật mục lục và số trang.
+File bản nộp: `docs/bao_cao/word/do_an_tot_nghiep_nhom_17_(2).docx` (thư mục chính). Mở Word, **Ctrl+A rồi F9** trước khi in/xuất PDF để cập nhật mục lục và số trang.
 
 ## Đã xong
 

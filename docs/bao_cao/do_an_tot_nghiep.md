@@ -1,4 +1,4 @@
-<!-- Xuất tự động từ word/do_an_tot_nghiep (1).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
+<!-- Xuất tự động từ word/do_an_tot_nghiep_nhom_17_(2).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
 **HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG**
 
@@ -163,149 +163,149 @@ Nhóm xin chân thành cảm ơn!
 
 # DANH MỤC CÁC BẢNG
 
-Bảng 1.1: So sánh các giải pháp phát hiện người xâm nhập
+Bảng 1.1: So sánh các giải pháp phát hiện người xâm nhập 1
 
-Bảng 1.2: So sánh xử lý trên đám mây và xử lý tại biên cho bài toán của đồ án
+Bảng 1.2: So sánh xử lý trên đám mây và xử lý tại biên cho bài toán của đồ án 1
 
-Bảng 1.3: Ba mức chất lượng dịch vụ của MQTT
+Bảng 1.3: Ba mức chất lượng dịch vụ của MQTT 1
 
-Bảng 1.4: So sánh MQTT, HTTP và CoAP
+Bảng 1.4: So sánh MQTT, HTTP và CoAP 1
 
-Bảng 1.5: Các kích cỡ mô hình YOLO11 phát hiện đối tượng (theo số liệu Ultralytics công bố, ảnh 640 điểm ảnh, tập kiểm định COCO)
+Bảng 1.5: Các kích cỡ mô hình YOLO11 phát hiện đối tượng (theo số liệu Ultralytics công bố, ảnh 640 điểm ảnh, tập kiểm định COCO) 1
 
-Bảng 1.6: Thông số chính của Raspberry Pi 4 Model B
+Bảng 1.6: Thông số chính của Raspberry Pi 4 Model B 1
 
-Bảng 1.7: Thông số chính của ESP32 (module ESP-32S, chip ESP32-D0WDQ6)
+Bảng 1.7: Thông số chính của ESP32 (module ESP-32S, chip ESP32-D0WDQ6) 1
 
-Bảng 1.8: Vai trò của từng thiết bị trong hệ thống
+Bảng 1.8: Vai trò của từng thiết bị trong hệ thống 1
 
-Bảng 2.1: Yêu cầu chức năng của hệ thống
+Bảng 2.1: Yêu cầu chức năng của hệ thống 1
 
-Bảng 2.2: Yêu cầu phi chức năng và cách kiểm chứng
+Bảng 2.2: Yêu cầu phi chức năng và cách kiểm chứng 1
 
-Bảng 2.3: Các mô-đun chương trình trên Raspberry Pi
+Bảng 2.3: Các mô-đun chương trình trên Raspberry Pi 1
 
-Bảng 2.4: Lựa chọn công nghệ và phương án thay thế
+Bảng 2.4: Lựa chọn công nghệ và phương án thay thế 1
 
-Bảng 2.5: Tham số cửa sổ thời gian đang dùng
+Bảng 2.5: Tham số cửa sổ thời gian đang dùng 1
 
-Bảng 2.6: Các nguồn dữ liệu
+Bảng 2.6: Các nguồn dữ liệu 1
 
-Bảng 2.7: Vai trò của ba tập dữ liệu
+Bảng 2.7: Vai trò của ba tập dữ liệu 1
 
-Bảng 2.8: Chuyển trạng thái xâm nhập
+Bảng 2.8: Chuyển trạng thái xâm nhập 1
 
-Bảng 2.9: Độ chi tiết ảnh đo ở các cảnh khác nhau (đo trên laptop)
+Bảng 2.9: Độ chi tiết ảnh đo ở các cảnh khác nhau (đo trên laptop) 1
 
-Bảng 2.10: Bảng ưu tiên đèn và còi
+Bảng 2.10: Bảng ưu tiên đèn và còi 1
 
-Bảng 2.11: Tài khoản và quyền trên broker
+Bảng 2.11: Tài khoản và quyền trên broker 1
 
-Bảng 2.12: Danh sách topic MQTT
+Bảng 2.12: Danh sách topic MQTT 1
 
-Bảng 2.13: Các trường của bản tin state
+Bảng 2.13: Các trường của bản tin state 1
 
-Bảng 2.14: Phân bố chân ESP32 trên mạch trạm cảnh báo
+Bảng 2.14: Phân bố chân ESP32 trên mạch trạm cảnh báo 1
 
-Bảng 2.15: Bảng linh kiện của mạch trạm cảnh báo
+Bảng 2.15: Bảng linh kiện của mạch trạm cảnh báo 1
 
-Bảng 2.16: Các mốc thời gian trong firmware
+Bảng 2.16: Các mốc thời gian trong firmware 1
 
-Bảng 2.17: Nội dung màn hình OLED theo từng tình huống
+Bảng 2.17: Nội dung màn hình OLED theo từng tình huống 1
 
-Bảng 3.1: Phần cứng dùng trong thử nghiệm
+Bảng 3.1: Phần cứng dùng trong thử nghiệm 1
 
-Bảng 3.2: Phần mềm và phiên bản
+Bảng 3.2: Phần mềm và phiên bản 1
 
-Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4
+Bảng 3.3: Hiệu năng YOLO11n NCNN 320 px trên Raspberry Pi 4 1
 
-Bảng 3.4: FPS của vòng lặp chính khi bật và tắt luồng hình
+Bảng 3.4: FPS của vòng lặp chính khi bật và tắt luồng hình 1
 
-Bảng 3.5: Các phiên dữ liệu
+Bảng 3.5: Các phiên dữ liệu 1
 
-Bảng 3.6: Kết quả trên tập val
+Bảng 3.6: Kết quả trên tập val 1
 
-Bảng 3.7: Kết quả trên tập test
+Bảng 3.7: Kết quả trên tập test 1
 
-Bảng 3.8: Tổng hợp độ trễ cảnh báo
+Bảng 3.8: Tổng hợp độ trễ cảnh báo 1
 
-Bảng 3.9: Kết quả chạy liên tục 6,4 giờ
+Bảng 3.9: Kết quả chạy liên tục 6,4 giờ 1
 
-Bảng 3.10: Kết quả thử 7 kịch bản sự cố
+Bảng 3.10: Kết quả thử 7 kịch bản sự cố 1
 
-Bảng 3.11: Kết quả thử dịch vụ tự khôi phục
+Bảng 3.11: Kết quả thử dịch vụ tự khôi phục 1
 
-Bảng 3.12: Đối chiếu yêu cầu và kết quả
+Bảng 3.12: Đối chiếu yêu cầu và kết quả 1
 
 # DANH MỤC CÁC HÌNH VẼ
 
-Hình 1.1: Kiến trúc IoT nhiều lớp và vị trí các thiết bị của hệ thống
+Hình 1.1: Kiến trúc IoT nhiều lớp và vị trí các thiết bị của hệ thống 1
 
-Hình 1.2: Mô hình publish/subscribe của MQTT
+Hình 1.2: Mô hình publish/subscribe của MQTT 1
 
-Hình 1.3: Cấu trúc cơ bản của mạng nơ-ron tích chập
+Hình 1.3: Cấu trúc cơ bản của mạng nơ-ron tích chập 1
 
-Hình 1.4: Phân loại ảnh, phát hiện đối tượng và phân đoạn
+Hình 1.4: Phân loại ảnh, phát hiện đối tượng và phân đoạn 1
 
-Hình 1.5: Minh họa IoU giữa hộp dự đoán và hộp nhãn
+Hình 1.5: Minh họa IoU giữa hộp dự đoán và hộp nhãn 1
 
-Hình 1.6: So sánh phát hiện hai giai đoạn và một giai đoạn
+Hình 1.6: So sánh phát hiện hai giai đoạn và một giai đoạn 1
 
-Hình 1.7: Minh họa ô lưới, hộp neo và hộp dự đoán
+Hình 1.7: Minh họa ô lưới, hộp neo và hộp dự đoán 1
 
-Hình 1.8: Kết quả phát hiện người trước và sau bước NMS
+Hình 1.8: Kết quả phát hiện người trước và sau bước NMS 1
 
-Hình 1.9: So sánh độ chính xác và tốc độ của YOLO11 với các mô hình khác
+Hình 1.9: So sánh độ chính xác và tốc độ của YOLO11 với các mô hình khác 1
 
-Hình 1.10: Module ESP-32S dùng trong trạm cảnh báo
+Hình 1.10: Module ESP-32S dùng trong trạm cảnh báo 1
 
-Hình 2.1: Sơ đồ khối tổng thể hệ thống
+Hình 2.1: Sơ đồ khối tổng thể hệ thống 1
 
-Hình 2.2: Ba luồng dữ liệu: phát hiện và cảnh báo, xác nhận, heartbeat
+Hình 2.2: Ba luồng dữ liệu: phát hiện và cảnh báo, xác nhận, heartbeat 1
 
-Hình 2.3: Luồng đọc camera và vòng lặp chính trao đổi ảnh qua số thứ tự
+Hình 2.3: Luồng đọc camera và vòng lặp chính trao đổi ảnh qua số thứ tự 1
 
-Hình 2.4: Khung hình chia 4 khu dọc, khu 2 và 3 là khu cấm
+Hình 2.4: Khung hình chia 4 khu dọc, khu 2 và 3 là khu cấm 1
 
-Hình 2.5: Máy trạng thái xâm nhập
+Hình 2.5: Máy trạng thái xâm nhập 1
 
-Hình 2.6: Máy trạng thái quan sát camera
+Hình 2.6: Máy trạng thái quan sát camera 1
 
-Hình 2.7: Broker Mosquitto trên Raspberry Pi và quyền của từng tài khoản
+Hình 2.7: Broker Mosquitto trên Raspberry Pi và quyền của từng tài khoản 1
 
-Hình 2.8: Khối nguồn 5 V / 3,3 V
+Hình 2.8: Khối nguồn 5 V / 3,3 V 1
 
-Hình 2.9: Khối vi điều khiển ESP32
+Hình 2.9: Khối vi điều khiển ESP32 1
 
-Hình 2.10: Khối đèn trạng thái và khối điều khiển còi
+Hình 2.10: Khối đèn trạng thái và khối điều khiển còi 1
 
-Hình 2.11: Mạch nút bấm SW1, SW2 và khối màn hình OLED
+Hình 2.11: Mạch nút bấm SW1, SW2 và khối màn hình OLED 1
 
-Hình 2.12: Sơ đồ nguyên lý mạch trạm cảnh báo
+Hình 2.12: Sơ đồ nguyên lý mạch trạm cảnh báo 1
 
-Hình 2.13: Mạch in trạm cảnh báo dạng 3D trên EasyEDA
+Hình 2.13: Mạch in trạm cảnh báo dạng 3D trên EasyEDA 1
 
-Hình 2.14: Sơ đồ chân module ESP-32S (vẽ lại theo datasheet của Ai-Thinker)
+Hình 2.14: Sơ đồ chân module ESP-32S (vẽ lại theo datasheet của Ai-Thinker) 1
 
-Hình 2.15: Sơ đồ chân các linh kiện trên mạch trạm cảnh báo (vẽ lại theo datasheet của từng linh kiện)
+Hình 2.15: Sơ đồ chân các linh kiện trên mạch trạm cảnh báo (vẽ lại theo datasheet của từng linh kiện) 1
 
-Hình 2.16: Lưu đồ vòng lặp firmware ESP32
+Hình 2.16: Lưu đồ vòng lặp firmware ESP32 1
 
-Hình 2.17: Một số ví dụ hiển thị trên màn hình OLED
+Hình 2.17: Một số ví dụ hiển thị trên màn hình OLED 1
 
-Hình 3.1: Sơ đồ thiết lập hệ thống
+Hình 3.1: Sơ đồ thiết lập hệ thống 1
 
-Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện
+Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện 1
 
-Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo
+Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo 1
 
-Hình 3.4: Box loss trên tập train và tập val khi huấn luyện
+Hình 3.4: Box loss trên tập train và tập val khi huấn luyện 1
 
-Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện
+Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện 1
 
-Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2
+Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2 1
 
-Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6
+Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6 1
 
 # LỜI MỞ ĐẦU
 
@@ -1341,7 +1341,7 @@ Bộ đệm bản tin của PubSubClient mặc định chỉ 256 byte. Bản tin
 
 Đèn và còi cho người trực biết đang có cảnh báo hay không, nhưng không cho biết chi tiết: xâm nhập ở khu nào, mã sự kiện nào, hay vì sao trạm cảnh báo mất tín hiệu từ Pi. Trạm cảnh báo dùng một màn hình OLED 1,3 inch, độ phân giải 128×64 điểm ảnh, điều khiển bằng IC SH1106 qua giao tiếp I2C (SDA chân 21, SCL chân 22, địa chỉ 0x3C) để hiển thị các thông tin này. Màn hình cắm vào đầu cắm 4 chân có sẵn trên bo.
 
-Màn hình chỉ hiển thị, không thay đổi cách hệ thống ra quyết định. Nội dung màn hình được chọn theo đúng kiểu đèn đã chọn ở bước chọn đầu ra, nên chữ trên màn hình luôn khớp với đèn, kể cả khi trạm cảnh báo mất tín hiệu từ Pi và tự chuyển sang đỏ vàng xen kẽ. Thông tin hiển thị lấy từ hai nguồn: các trường intr, obs, pending và seq của bản tin trạng thái, và trạng thái do chính trạm cảnh báo theo dõi như kết nối WiFi, kết nối broker, thời điểm nhận nhịp heartbeat cuối và số mã đang chờ gửi bản tin ACK. Việc đọc thêm các trường này không làm bản tin trạng thái dài thêm, nên bộ đệm 512 byte vẫn đủ.
+Màn hình chỉ hiển thị, không thay đổi cách hệ thống ra quyết định. Nội dung màn hình được chọn the co đúng kiểu đèn đã chọn ở bước chọn đầu ra, nên chữ trên màn hình luôn khớp với đèn, kể cả khi trạm cảnh báo mất tín hiệu từ Pi và tự chuyển sang đỏ vàng xen kẽ. Thông tin hiển thị lấy từ hai nguồn: các trường intr, obs, pending và seq của bản tin trạng thái, và trạng thái do chính trạm cảnh báo theo dõi như kết nối WiFi, kết nối broker, thời điểm nhận nhịp heartbeat cuối và số mã đang chờ gửi bản tin ACK. Việc đọc thêm các trường này không làm bản tin trạng thái dài thêm, nên bộ đệm 512 byte vẫn đủ.
 
 Màn hình có hai trang, số trang đang xem được ghi ở góc trên bên phải. Trang thứ nhất là trang trạng thái và chia thành ba phần. Dòng trên cùng hiển thị tình trạng kết nối dưới dạng W:OK M:OK Pi:OK (WiFi, broker MQTT, tín hiệu từ Pi), giúp người trực phân biệt nhanh lỗi nằm ở mạng hay ở Pi. Phần giữa là tiêu đề chữ cỡ lớn cho biết tình huống; ở ba tình huống cần người trực chú ý, tiêu đề được đảo màu và nhấp nháy cùng nhịp với đèn. Phần dưới gồm tối đa bốn dòng chữ nhỏ ghi chi tiết.
 
@@ -1380,15 +1380,13 @@ Một hệ thống cảnh báo chỉ có giá trị khi nó hoạt động đún
 
 ### 3.1.1 Sơ đồ thiết lập
 
-Hình 3.1 là sơ đồ bố trí hệ thống nhìn từ trên xuống.
+Sơ đồ bố trí hệ thống nhìn từ trên xuống.
 
 *Hình 3.1: Sơ đồ thiết lập hệ thống*
 
 Camera Logitech C270 đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m, quan sát cả phòng. Khung hình 640×480 được chia thành 4 khu dọc theo các mốc 160, 320 và 480 điểm ảnh; khu 2 và 3 là khu cấm. Raspberry Pi 4 đặt cạnh camera, nối với camera qua cáp USB. Pi đọc hình, chạy mô hình phát hiện người, xét người thuộc khu nào, giữ trạng thái của hệ thống và chạy luôn broker MQTT. Router WiFi đặt gần Pi, tạo mạng nội bộ cho Pi và trạm cảnh báo; bản tin chỉ đi qua router, không cần Internet. Trạm cảnh báo ESP32 đặt trên bàn người trực: bật đèn và còi theo trạng thái Pi gửi, gửi xác nhận khi người trực bấm nút. Laptop trong cùng mạng dùng để xem luồng hình có vẽ khu cấm và khung người, đồng thời theo dõi bản tin MQTT khi thử nghiệm.
 
 ### 3.1.2 Thiết bị và phần mềm
-
-Bảng 3.1 liệt kê thiết bị, Bảng 3.2 liệt kê phần mềm dùng trong các thử nghiệm.
 
 | **Thiết bị** | **Thông số** |
 | --- | --- |
@@ -1412,7 +1410,7 @@ Bảng 3.1 liệt kê thiết bị, Bảng 3.2 liệt kê phần mềm dùng tro
 
 *Bảng 3.2: Phần mềm và phiên bản*
 
-Hình 3.2 là trạm cảnh báo sau khi hàn linh kiện, gồm module ESP-32S, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm và jack nguồn DC.
+Trạm cảnh báo sau khi hàn linh kiện, gồm module ESP-32S, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm và jack nguồn DC.
 
 *Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện*
 
@@ -1623,7 +1621,7 @@ Khi Pi đang chạy, chương trình sẵn sàng sau khoảng 9 giây kể từ 
 | Chức năng | Báo động xâm nhập theo khu cấm | Người vào khu 2, 3 thì báo động; 3 lần nghi ngờ trong 6,4 giờ không gây báo động; người chỉ đi ngang qua không gây báo động | Đạt |
 | Chức năng | Giám sát camera | Che camera và rút cáp đều tạo cảnh báo quan sát (K1, K2, K6) | Đạt |
 | Chức năng | Cảnh báo và xác nhận tại trạm cảnh báo | Hệ thống chạy đầu cuối (Hình 3.7); một lần bấm xác nhận cả xâm nhập và quan sát (K2); dừng chương trình chính thì trạm chuyển đỏ vàng xen kẽ | Đạt |
-| Phi chức năng | Cảnh báo nhanh và ít báo nhầm | Độ trễ trung bình 1,31 s, 7/8 lượt dưới 2 s, cần ít nhất 59 lượt để kết luận; 0 báo động giả trong 6,4 giờ (không quá khoảng 0,47 lần/giờ, độ tin cậy 95%) | Độ trễ: chưa kết luận; báo nhầm: đã đo |
+| Phi chức năng | Cảnh báo nhanh và ít báo nhầm | Độ trễ trung bình 1,31 s, 7/8 lượt dưới 2 s; 0 báo động giả trong 6,4 giờ (không quá khoảng 0,47 lần/giờ, độ tin cậy 95%) | Độ trễ: chưa kết luận; báo nhầm: đã đo |
 | Phi chức năng | Tinh chỉnh mô hình | Đạt cổng val, nhưng trên tập test độc lập trung bình 3 seed có recall 0,701 so với 0,791, mAP50 0,691 so với 0,847 | Chưa đạt |
 | Phi chức năng | Hiệu năng trên Raspberry Pi | 7,47 ảnh/giây riêng mô hình; thấp nhất 8,17 ảnh/giây khi chạy đủ chương trình; không hạ xung | Đạt |
 | Phi chức năng | Hoạt động ổn định khi có sự cố | 8 lần thử 7 kịch bản đều đạt, kể cả mất điện; rút dây WAN vẫn báo động và xác nhận được; dịch vụ tự chạy lại sau 14,2 s khi bị dừng, 28,9 s khi bị treo | Đạt |
@@ -1654,19 +1652,7 @@ Hệ thống còn một số hạn chế. Khu cấm xác định theo hướng n
 
 # TRÁCH NHIỆM ĐẠO ĐỨC NGHỀ NGHIỆP
 
-Trách nhiệm đạo đức nghề nghiệp của người làm kỹ thuật là trách nhiệm với những người chịu ảnh hưởng từ sản phẩm mình làm ra, không chỉ với người đặt hàng. Với đồ án này, điều đó có ý nghĩa cụ thể: hệ thống dùng camera quan sát con người, hình ảnh người là dữ liệu cá nhân, và hệ thống đưa ra cảnh báo an ninh mà người trực dựa vào để hành động. Một hệ thống như vậy có thể gây hại theo nhiều cách: lộ hình ảnh, bị dùng để theo dõi người khác, báo nhầm làm mất lòng tin, hoặc bỏ sót khiến người dùng yên tâm sai. Phần này trình bày cách nhóm nhìn nhận các trách nhiệm đó, những biện pháp đã áp dụng trong đồ án và những điểm còn chưa làm được.
-
-**Quyền riêng tư và sự đồng ý của người trong ảnh.** Hình ảnh người là dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Toàn bộ ảnh dùng để huấn luyện và đánh giá mô hình do nhóm tự chụp; người xuất hiện trong ảnh là thành viên nhóm và người quen đã được giải thích mục đích và đồng ý cho chụp, dùng ảnh trong đồ án. Quyển đồ án không đưa ảnh có người vào các hình minh họa kết quả.
-
-**Lưu trữ và hủy dữ liệu ảnh.** Ảnh và nhãn được lưu trên máy của nhóm, không đưa lên kho mã nguồn hay dịch vụ công khai. Để gán nhãn và huấn luyện, ảnh được tải lên tài khoản CVAT riêng, dữ liệu trên máy thuê được xóa ngay sau khi huấn luyện. Sau khi đồ án được chấm, nhóm xóa ảnh gốc và nhãn trên CVAT và máy cá nhân, chỉ giữ số liệu tổng hợp và mã nguồn. Khi chạy, hệ thống không lưu ảnh hay video: ảnh chỉ nằm trong bộ nhớ của Raspberry Pi đủ lâu để xử lý, bản tin gửi tới ESP32 chỉ có loại sự kiện, mã sự kiện và khu, luồng hình chỉ phát khi có người mở xem và không được ghi lại. Hệ thống không nhận diện khuôn mặt hay danh tính.
-
-**Điều khoản sử dụng dữ liệu và phần mềm.** Chú thích của bộ dữ liệu COCO được phát hành theo giấy phép CC BY 4.0, còn ảnh COCO thuộc người chụp và được dùng theo điều khoản sử dụng của COCO; nhóm chỉ dùng ảnh COCO để huấn luyện, không phân phối lại. Thư viện Ultralytics dùng giấy phép AGPL-3.0: chương trình của nhóm gọi thư viện này, nên nếu phân phối hệ thống hoặc cho người khác dùng qua mạng thì phải công bố toàn bộ mã nguồn theo cùng giấy phép, hoặc mua giấy phép thương mại của Ultralytics. Các thành phần khác dùng giấy phép mở cho phép dùng lại: NCNN (BSD-3-Clause), Mosquitto (EPL-2.0), PubSubClient và ArduinoJson (MIT).
-
-**Rủi ro bỏ sót và báo nhầm.** Hệ thống có thể bỏ sót người, Hệ thống cũng có thể báo nhầm. Vì vậy hệ thống chỉ hỗ trợ người trực, không thay thế người trực hay các biện pháp an ninh khác, và người dùng cần được thông báo rõ các giới hạn này: khu cấm xác định theo hướng nhìn của camera, không dùng được khi thiếu sáng, chưa canh gác trong 65–90 giây sau khi bật Pi. Thiết kế đã giảm hậu quả của lỗi: cảnh báo không tự tắt mà phải có người xác nhận, camera không nhìn được thì báo mất quan sát chứ không coi là không có người, và trạm cảnh báo tự báo khi mất tín hiệu từ Pi.
-
-**Giới hạn bảo mật.** Broker yêu cầu tài khoản riêng cho từng thiết bị, tắt kết nối ẩn danh và phân quyền theo topic; mật khẩu nằm trong file cấu hình riêng, không đưa vào mã nguồn. Tuy vậy, kết nối MQTT chưa mã hóa bằng TLS nên mật khẩu và bản tin đi dạng rõ trong mạng WiFi, và luồng hình xem trên laptop không yêu cầu mật khẩu: ai vào được mạng WiFi đều có thể xem hình và đọc trộm bản tin. Trước khi dùng thật, cần đặt hệ thống trong mạng WiFi riêng có mật khẩu mạnh, đổi các mật khẩu đã dùng khi thử nghiệm, bật TLS cho MQTT và đặt mật khẩu cho luồng hình.
-
-**Nguy cơ lạm dụng.** Camera kèm phát hiện người có thể bị dùng để theo dõi người khác khi họ không biết hoặc không đồng ý, như theo dõi nhân viên, người thuê nhà hay nhà bên cạnh. Hệ thống của nhóm chỉ trả lời có người trong khu cấm hay không, không nhận dạng người và không lưu hình. Nhóm đề nghị chỉ lắp hệ thống ở khu vực mà người lắp có quyền quản lý, có biển thông báo đang có camera giám sát, không hướng camera vào nơi riêng tư, và tuân thủ quy định về bảo vệ dữ liệu cá nhân.
+Hệ thống dùng camera quan sát con người và đưa ra cảnh báo an ninh mà người trực dựa vào để hành động, nên trách nhiệm của nhóm không chỉ là làm cho hệ thống chạy đúng mà còn là xử lý hình ảnh người một cách thận trọng và nói rõ những gì hệ thống chưa làm được. Hình ảnh người là dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP, vì vậy toàn bộ ảnh dùng để huấn luyện và đánh giá đều do nhóm tự chụp, người xuất hiện trong ảnh là thành viên nhóm và người quen đã được giải thích mục đích và đồng ý cho sử dụng ảnh trong đồ án, và quyển báo cáo không đưa ảnh có người vào phần kết quả. Ảnh và nhãn chỉ được lưu trên máy của nhóm và trên tài khoản CVAT riêng, không đưa lên kho mã nguồn hay dịch vụ công khai; dữ liệu trên máy thuê để huấn luyện được xóa ngay sau khi huấn luyện xong, và sau khi đồ án được chấm, nhóm sẽ xóa ảnh gốc cùng nhãn, chỉ giữ lại số liệu tổng hợp và mã nguồn. Khi vận hành, hệ thống không lưu ảnh hay video và không nhận diện khuôn mặt: ảnh chỉ nằm trong bộ nhớ của Raspberry Pi trong lúc xử lý, bản tin gửi tới ESP32 chỉ gồm loại sự kiện, mã sự kiện và khu, còn luồng hình chỉ được phát khi có người mở xem và không được ghi lại. Về giấy phép, ảnh COCO chỉ được dùng để huấn luyện theo điều khoản sử dụng của bộ dữ liệu và không được phân phối lại; thư viện Ultralytics dùng giấy phép AGPL-3.0, nên nếu phân phối hệ thống hoặc cung cấp cho người khác dùng qua mạng thì phải công bố mã nguồn theo cùng giấy phép hoặc mua giấy phép thương mại. Hệ thống vẫn có thể bỏ sót người hoặc báo nhầm, nên nó chỉ hỗ trợ chứ không thay thế người trực và các biện pháp an ninh khác; người dùng cần được biết rõ rằng khu cấm được xác định theo hướng nhìn của camera, hệ thống không dùng được khi thiếu sáng và chưa canh gác trong 65–90 giây đầu sau khi bật Raspberry Pi. Thiết kế đã hạn chế hậu quả của các lỗi này: cảnh báo chỉ tắt khi có người xác nhận, camera không nhìn được thì hệ thống báo mất quan sát thay vì coi là không có người, và trạm cảnh báo tự báo khi mất tín hiệu từ Raspberry Pi. Broker đã yêu cầu tài khoản riêng cho từng thiết bị, tắt kết nối ẩn danh và phân quyền theo topic, nhưng kết nối MQTT chưa được mã hóa và luồng hình chưa có mật khẩu, nên trước khi đưa vào sử dụng thật cần đặt hệ thống trong mạng WiFi riêng có mật khẩu mạnh, đổi các mật khẩu đã dùng khi thử nghiệm, bật TLS cho MQTT và đặt mật khẩu cho luồng hình.
 
 # TÀI LIỆU THAM KHẢO
 

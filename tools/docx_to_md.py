@@ -1,7 +1,7 @@
 """Xuất quyển báo cáo Word sang Markdown để đọc, tìm kiếm và so sánh giữa các lần sửa.
 
 File Markdown chỉ để tham chiếu, không sửa tay; bản chính là file Word.
-Chạy: python tools/docx_to_md.py "docs/bao_cao/word/do_an_tot_nghiep (1).docx" docs/bao_cao/do_an_tot_nghiep.md
+Chạy: python tools/docx_to_md.py "docs/bao_cao/word/do_an_tot_nghiep_nhom_17_(2).docx" docs/bao_cao/do_an_tot_nghiep.md
 """
 import os
 import sys

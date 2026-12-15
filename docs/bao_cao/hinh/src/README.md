@@ -7,4 +7,4 @@
 - Hình 2.16 trong quyển dùng file `h2_8_luu_do_firmware`.
 - `gen_h2_2.py` là bản sinh cũ của Hình 2.2, không còn dùng.
 
-Vẽ lại xong thì thay ảnh tương ứng trong `word/do_an_tot_nghiep (1).docx`.
+Vẽ lại xong thì thay ảnh tương ứng trong `word/do_an_tot_nghiep_nhom_17_(2).docx`.
