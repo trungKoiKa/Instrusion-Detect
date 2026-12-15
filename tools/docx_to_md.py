@@ -1,8 +1,9 @@
 """Xuất quyển báo cáo Word sang Markdown để đọc, tìm kiếm và so sánh giữa các lần sửa.
 
 File Markdown chỉ để tham chiếu, không sửa tay; bản chính là file Word.
-Chạy: python tools/docx_to_md.py docs/bao_cao/word/quyen_bao_cao.docx docs/bao_cao/quyen_bao_cao.md
+Chạy: python tools/docx_to_md.py "docs/bao_cao/word/do_an_tot_nghiep (1).docx" docs/bao_cao/do_an_tot_nghiep.md
 """
+import os
 import sys
 
 import docx
@@ -114,7 +115,7 @@ def table_md(tbl):
 def main(src, dst):
     body = docx.Document(src).element.body
     blocks = [
-        "<!-- Xuất tự động từ word/quyen_bao_cao.docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->"
+        f"<!-- Xuất tự động từ word/{os.path.basename(src)} bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->"
     ]
     for el in body.iterchildren():
         if el.tag == qn("w:p"):
