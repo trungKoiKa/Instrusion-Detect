@@ -14,7 +14,7 @@ Mỗi nút nối giữa GPIO và GND, tích cực mức thấp (không nhấn đ
 | SW3 | BTN_NEXT | Pin 8 | GPIO32 | R9 | C10 | Chuyển trang OLED |
 | SW4 | BTN_TEST | Pin 9 | GPIO33 | R10 | C11 | Thử còi và LED |
 
-> Chức năng ở cột cuối là dự kiến theo tên net. Hiện firmware cho cả 4 nút cùng chức năng ACK (chốt 19/11, xem `docs/mqtt.md`).
+> Chức năng ở cột cuối là dự kiến theo tên net. Firmware (từ 15/12): SW1 là ACK; SW4 bấm nhanh là ACK, giữ từ 0,6 giây chuyển trang OLED; SW2, SW3 dự phòng. Mạch SW3 bấm không tới GPIO32 (08/12: không in gì ra Serial dù đã bật kéo lên trong chip). Lịch sử: 19/11–08/12 cả 4 nút là ACK; 08/12–15/12 SW1, SW2, SW4 là ACK, SW3 chuyển trang (xem `docs/mqtt.md`).
 
 Nút trên bo:
 
