@@ -2,7 +2,7 @@
 
 Màn chỉ hiển thị, không đổi logic: đèn, còi vẫn do Pi quyết định; nội dung màn chọn theo đúng kiểu đèn đang bật nên màn và đèn luôn khớp nhau. Không cắm màn thì firmware chạy như cũ (Serial in `[OLED] khong tim thay man hinh`).
 
-Code: `src/oled.cpp`, `include/oled.h`; `src/main.cpp` chỉ gọi `oledBegin()`, `screenParseState()`, `refreshOled()`, `handleSw4()`, `handlePageButton()`.
+Code: `src/oled.cpp`, `include/oled.h`; `src/main.cpp` chỉ gọi `oledBegin()`, `screenParseState()`, `refreshOled()`, `handleSw4()`.
 
 ## Phần cứng
 
