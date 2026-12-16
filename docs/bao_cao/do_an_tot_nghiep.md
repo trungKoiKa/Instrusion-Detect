@@ -1,5 +1,55 @@
 <!-- Xuất tự động từ word/do_an_tot_nghiep_nhom_17_(2).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
+**HÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------**
+
+**ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCBỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------HÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”**
+
+**PHÂN CÔNG NHIỆM VỤ NHÓM THỰC HIỆN**
+
+Họ và tên nhóm sinh viên, nhóm số 17:
+
+1) Hoàng Trung Anh – B22DCVT017; lớp D22VTHI01
+
+2) Nguyễn Nhật Thăng – B22DCVT520; lớp D22VTHI02
+
+| **STT** | **Nội dung chi tiết** | **Sinh viên thực hiện** |
+| --- | --- | --- |
+| 1 | **Chương 1: Tổng quan về kiến trúc IoT, học máy và nền tảng Raspberry Pi và ESP32** |  |
+|  | Tổng quan kiến trúc IoT, xử lý tại biên và giao thức MQTT; nguyên lý truyền nhận thông điệp phục vụ giám sát và cảnh báo. | Nguyễn Nhật Thăng |
+|  | Tổng quan học máy, học sâu và mô hình YOLO trong phát hiện người; giới thiệu nền tảng Raspberry Pi, ESP32 và vai trò của từng thiết bị trong hệ thống. | Hoàng Trung Anh |
+| 2 | **Chương 2: Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32** |  |
+|  | Xác định yêu cầu, thiết kế kiến trúc hệ thống và luồng dữ liệu; thiết kế cơ chế phát hiện người trong vùng quan tâm (ROI), điều kiện xác định xâm nhập và tạo sự kiện. | Hoàng Trung Anh |
+|  | Thiết kế cơ chế quản lý trạng thái sự kiện, điều khiển đèn/còi và xác nhận cảnh báo (ACK); xây dựng topic, cấu trúc thông điệp MQTT và phương án xử lý mất kết nối. | Nguyễn Nhật Thăng |
+| 3 | **Chương 3: Triển khai và đánh giá hoạt động hệ thống** |  |
+|  | Triển khai camera, YOLO, xử lý ROI và gửi sự kiện MQTT trên Raspberry Pi; thử nghiệm và đánh giá độ chính xác phát hiện, tốc độ xử lý, mức sử dụng tài nguyên. | Hoàng Trung Anh |
+|  | Triển khai MQTT broker, lập trình ESP32 điều khiển đèn/còi và tiếp nhận xác nhận; tích hợp hệ thống, đánh giá độ trễ cảnh báo và độ ổn định khi vận hành, mất kết nối và kết nối lại. | Nguyễn Nhật Thăng |
+
+**NHÓM THỰC HIỆN TỰ ĐÁNH GIÁ**
+
+| **TT** | **SV thực hiện** | **Thái độ tham gia** | **Mức hoàn thành CV** | **Kỹ năng giao tiếp** | **Kỹ năng hợp tác** | **Kỹ năng lãnh đạo** |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Hoàng Trung Anh |  |  |  |  |  |
+| 2 | Nguyễn Nhật Thăng |  |  |  |  |  |
+
+***Ghi chú:***
+
+- Thái độ tham gia: đánh giá điểm thái độ tham gia công việc chung của nhóm (từ 0: không tham gia, đến 5: chủ động, tích cực).
+
+- Mức hoàn thành CV: đánh giá điểm mức độ hoàn thành công việc được giao (từ 0: không hoàn thành, đến 5: hoàn thành xuất sắc).
+
+- Kỹ năng giao tiếp: đánh giá điểm khả năng tương tác, giao tiếp trong nhóm (từ 0: không hoặc giao tiếp rất yếu, đến 5: giao tiếp xuất sắc).
+
+- Kỹ năng hợp tác: đánh giá điểm khả năng hợp tác, hỗ trợ lẫn nhau, giải quyết mâu thuẫn, xung đột.
+
+- Kỹ năng lãnh đạo: đánh giá điểm khả năng lãnh đạo (từ 0: không có khả năng lãnh đạo, đến 5: có khả năng lãnh đạo tốt, tổ chức và điều phối công việc trong nhóm hiệu quả).
+
+**BẢN CAM ĐOAN**
+
+Tôi cam đoan đã thực hiện việc kiểm tra mức độ tương đồng nội dung đồ án qua phần mềm Turnitin một cách trung thực và đạt kết quả mức độ tương đồng …..… % toàn bộ nội dung đồ án. Bản đồ án kiểm tra qua phần mềm là bản cứng đồ án đã nộp để bảo vệ trước Hội đồng. Nếu sai tôi xin chịu các hình thức kỷ luật theo quy định hiện hành của Học viện.
+
+| **XÁC NHẬN CỦA**<br>**GIẢNG VIÊN HƯỚNG DẪN**<br>*(Ký và ghi rõ họ tên)* | *………., ngày …… tháng …… năm ……*<br>**NHÓM SINH VIÊN**<br>**THỰC HIỆN ĐỒ ÁN**<br>*(Ký và ghi rõ họ tên)* |
+| --- | --- |
+
 # LỜI CẢM ƠN
 
 Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
