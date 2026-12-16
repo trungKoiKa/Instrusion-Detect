@@ -326,17 +326,29 @@ Hình 2.17: Một số ví dụ hiển thị trên màn hình OLED
 
 Hình 3.1: Sơ đồ thiết lập hệ thống
 
-Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện
+Hình 3.2: Thiết bị thật của hệ thống: (a) camera và Raspberry Pi 4; (b) trạm cảnh báo
 
-Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo
+Hình 3.3: Luồng hình trên laptop với 4 khu dọc, khu 2 và 3 là khu cấm
 
-Hình 3.4: Box loss trên tập train và tập val khi huấn luyện
+Hình 3.4: Trạm cảnh báo sau khi hàn linh kiện
 
-Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện
+Hình 3.5: FPS, nhiệt độ và CPU trong 45 phút đo
 
-Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2
+Hình 3.6: Box loss trên tập train và tập val khi huấn luyện
 
-Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6
+Hình 3.7: mAP50-95 và recall trên tập val khi huấn luyện
+
+Hình 3.8: Log của chương trình chính khi người đi vào khu cấm (sự kiện I118)
+
+Hình 3.9: Các bản tin MQTT khi có sự kiện xâm nhập I114 và mất quan sát O47
+
+Hình 3.10: Cổng Serial của ESP32 trong cùng lần thử với Hình 3.9
+
+Hình 3.11: Trạm cảnh báo khi (a) báo động xâm nhập I118 và (b) mất quan sát O47
+
+Hình 3.12: Thử khi không có Internet: (a) ping ra Internet và gửi bản tin ACK giả; (b) bản tin MQTT trên Pi
+
+Hình 3.13: Dịch vụ tự chạy lại chương trình chính: (a) trước khi bị dừng; (b) sau khi bị dừng
 
 # LỜI MỞ ĐẦU
 
@@ -1357,6 +1369,14 @@ Chương 2 đã trình bày thiết kế của hệ thống, đi từ phân tíc
 
 Camera USB đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m, quan sát cả phòng. Khung hình 640×480 được chia thành 4 khu dọc theo các mốc 160, 320 và 480 điểm ảnh; khu 2 và 3 là khu cấm. Raspberry Pi 4 đặt cạnh camera, nối với camera qua cáp USB. Pi đọc hình, chạy mô hình phát hiện người, xét người thuộc khu nào, giữ trạng thái của hệ thống và chạy luôn broker MQTT. Router WiFi đặt gần Pi, tạo mạng nội bộ cho Pi và trạm cảnh báo; bản tin chỉ đi qua router, không cần Internet. Trạm cảnh báo ESP32 đặt trên bàn người trực: bật đèn và còi theo trạng thái Pi gửi, gửi xác nhận khi người trực bấm nút. Laptop trong cùng mạng dùng để xem luồng hình có vẽ khu cấm và khung người, đồng thời theo dõi bản tin MQTT khi thử nghiệm.
 
+Hình 3.2 là ảnh các thiết bị thật của hệ thống: camera đặt nằm ngang trên giá, nối với Raspberry Pi 4 qua cáp USB, và trạm cảnh báo đang ở trạng thái bình thường với đèn xanh lá sáng, màn hình OLED báo an toàn.
+
+*Hình 3.2: Thiết bị thật của hệ thống: (a) camera và Raspberry Pi 4; (b) trạm cảnh báo*
+
+Hình 3.3 là luồng hình xem trên laptop khi trong khung không có người. Các vạch vàng chia khung hình thành 4 khu, khu 2 và 3 được tô đỏ là khu cấm; dòng cuối cho biết trạng thái xâm nhập và trạng thái quan sát hiện tại.
+
+*Hình 3.3: Luồng hình trên laptop với 4 khu dọc, khu 2 và 3 là khu cấm*
+
 ### 3.1.2 Thiết bị và phần mềm
 
 *Bảng 3.1: Phần cứng dùng trong thử nghiệm*
@@ -1383,7 +1403,7 @@ Camera USB đặt ở góc cửa sổ, nằm ngang, cao khoảng 1,6 m, quan sá
 
 Trạm cảnh báo sau khi hàn linh kiện, gồm module ESP-32S, ba đèn đỏ, vàng, xanh lá, còi, bốn nút bấm và jack nguồn DC.
 
-*Hình 3.2: Trạm cảnh báo sau khi hàn linh kiện*
+*Hình 3.4: Trạm cảnh báo sau khi hàn linh kiện*
 
 Nhóm đo điện áp trên trạm cảnh báo bằng đồng hồ vạn năng ở trạng thái bình thường và khi đang cảnh báo. Đường 3,3 V giữ 3,40 V ở mọi trạng thái, nằm trong dải 3,0–3,6 V của ESP32. Khi còi kêu, điện áp giữa cực góp và cực phát của transistor điều khiển còi chỉ 0,02–0,05 V, tức transistor dẫn bão hòa. Dòng tổng của bo là 75 mA khi bình thường và 100 mA khi cảnh báo.
 
@@ -1402,7 +1422,7 @@ Phép đo này kiểm chứng yêu cầu về hiệu năng trên Raspberry Pi, �
 | Nhiệt độ CPU (°C) | 37,0 | 48,7 | 51,1 |
 | Xung nhịp CPU (MHz) | 1.800 | 1.800 | 1.800 |
 
-*Hình 3.3: FPS, nhiệt độ và CPU trong 45 phút đo*
+*Hình 3.5: FPS, nhiệt độ và CPU trong 45 phút đo*
 
 Pi xử lý trung bình 7,47 ảnh/giây; bỏ qua 5 giây đầu, 99% số mẫu đạt từ 7,38 ảnh/giây trở lên. Lần chậm duy nhất là một giây chỉ xử lý được 2,88 ảnh (một lần suy luận mất 301,7 ms); cửa sổ 2 giây gồm giây này và một giây bình thường liền kề, nên vẫn có khoảng 2,88 + 7,4 ≈ 10 ảnh, trên mức tối thiểu 8 ảnh. Xung nhịp giữ 1.800 MHz, không lần nào hạ xung, nhiệt độ cao nhất 51,1 °C. Toàn bộ xử lý ảnh diễn ra trên Pi, hình ảnh không gửi ra ngoài.
 
@@ -1452,13 +1472,13 @@ Luật đánh giá được viết trước khi huấn luyện. Trước khi ch�
 
 Cả ba seed đều cao hơn mô hình gốc ở cả bốn chỉ số. Recall trung bình là 0,791, cao hơn mức 0,768 của mô hình gốc, nên cổng val đạt. Seed 2 có mAP50-95 trên val cao nhất nên được chốt để đưa lên Pi trong trường hợp mô hình tinh chỉnh đạt yêu cầu.
 
-Hình 3.4 và Hình 3.5 cho thấy box loss, mAP50-95 và recall sau mỗi epoch của ba seed. Box loss đo độ lệch về vị trí và kích thước giữa khung dự đoán và khung nhãn, giá trị càng nhỏ thì khung càng khít. Trên tập train, box loss giảm đều và giảm thêm một bậc từ epoch 91. Bậc giảm này là do 10 epoch cuối không còn dùng phép ghép 4 ảnh (mosaic), chứ không phải vì mô hình học tốt hơn. Trên tập val, box loss trung bình của 10 epoch cuối cao hơn giai đoạn epoch 31–60 khoảng 4–6%. Đây là dấu hiệu quá khớp nhẹ.
+Hình 3.6 và Hình 3.7 cho thấy box loss, mAP50-95 và recall sau mỗi epoch của ba seed. Box loss đo độ lệch về vị trí và kích thước giữa khung dự đoán và khung nhãn, giá trị càng nhỏ thì khung càng khít. Trên tập train, box loss giảm đều và giảm thêm một bậc từ epoch 91. Bậc giảm này là do 10 epoch cuối không còn dùng phép ghép 4 ảnh (mosaic), chứ không phải vì mô hình học tốt hơn. Trên tập val, box loss trung bình của 10 epoch cuối cao hơn giai đoạn epoch 31–60 khoảng 4–6%. Đây là dấu hiệu quá khớp nhẹ.
 
-*Hình 3.4: Box loss trên tập train và tập val khi huấn luyện*
+*Hình 3.6: Box loss trên tập train và tập val khi huấn luyện*
 
 Trên tập val, mAP50-95 đạt cao nhất ở epoch 31, 62 và 46 tương ứng với seed 0, 1 và 2. Đây là các bộ trọng số được giữ lại và đánh giá trong Bảng 3.5. Ở epoch cuối, mAP50-95 của ba seed chỉ còn 0,613, 0,615 và 0,602, xấp xỉ mô hình gốc. Vì vậy, một phần mức chênh trong Bảng 3.5 đến từ việc chọn epoch tốt nhất trên chính tập val, và kết quả cần được kiểm tra lại trên tập test.
 
-*Hình 3.5: mAP50-95 và recall trên tập val khi huấn luyện*
+*Hình 3.7: mAP50-95 và recall trên tập val khi huấn luyện*
 
 *Bảng 3.6: Kết quả trên tập test*
 
@@ -1478,17 +1498,29 @@ Ba seed cũng cho kết quả rất khác nhau. Seed 2 tìm được gần hết
 
 ## 3.4 Truyền thông MQTT và trạm cảnh báo
 
-Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.6 là một đoạn log của chương trình chính: chương trình báo sẵn sàng, camera bị che quá 5 giây thì chuyển sang mất quan sát (sự kiện O27), người đi vào khu 2 thì báo động (sự kiện I90), và mỗi sự kiện được xác nhận khi bấm nút.
+Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.8 là một đoạn log của chương trình chính khi người đi vào khu cấm: hệ thống lên trạng thái nghi ngờ, rồi báo động ở khu 2 và sau đó ở cả khu 2 và 3 (sự kiện I118); người trực bấm nút thì sự kiện được xác nhận, và khi khu cấm vắng người thì trạng thái về bình thường.
 
-*Hình 3.6: Log của chương trình chính khi che camera rồi đi vào khu 2*
+*Hình 3.8: Log của chương trình chính khi người đi vào khu cấm (sự kiện I118)*
 
-*Hình 3.7: Các bản tin MQTT trong cùng lần thử với Hình 3.6*
+Hình 3.9 và Hình 3.10 ghi lại một lần thử khác, nhìn từ phía broker và từ phía ESP32. Khi có sự kiện xâm nhập I114 ở khu 2, Pi gửi trạng thái đèn đỏ nháy và còi kêu. Người trực bấm nút, ESP32 gửi xác nhận cho I114; Pi chuyển trạng thái sang đèn đỏ sáng, còi tắt, rồi về đèn xanh khi khu cấm vắng người. Sau đó camera bị che quá 5 giây, Pi mở sự kiện mất quan sát O47 với đèn vàng nháy và còi kêu chậm; bấm nút thì đèn chuyển sang vàng sáng, bỏ che thì về xanh. Mỗi trạng thái Pi gửi đều có số thứ tự tăng dần, và ESP32 in đúng các số đó ra cổng Serial.
+
+*Hình 3.9: Các bản tin MQTT khi có sự kiện xâm nhập I114 và mất quan sát O47*
+
+*Hình 3.10: Cổng Serial của ESP32 trong cùng lần thử với Hình 3.9*
+
+Hình 3.11 là trạm cảnh báo trong hai tình huống trên. Khi báo động xâm nhập, đèn đỏ sáng, màn hình OLED hiện mã sự kiện, các khu có người và lời nhắc bấm nút xác nhận. Khi mất quan sát, đèn vàng sáng và màn hình báo camera bị che hoặc mất ảnh.
+
+*Hình 3.11: Trạm cảnh báo khi (a) báo động xâm nhập I118 và (b) mất quan sát O47*
 
 Với mô hình gốc, người đi vào khu 2 hoặc 3 làm trạm cảnh báo nháy đỏ và còi kêu; bấm nút thì sự kiện được xác nhận; người rời khu thì đèn về xanh. Người chỉ thoáng qua khu cấm thì hệ thống lên trạng thái nghi ngờ rồi về bình thường, không báo động. Che camera làm đèn vàng nháy, xác nhận thì vàng sáng, bỏ che thì về xanh. Dừng chương trình chính làm trạm cảnh báo chuyển sang đỏ và vàng xen kẽ, báo mất tín hiệu từ Pi.
 
 Nhóm rút dây WAN của router; Pi không còn ping được ra Internet, nhưng người đi vào khu cấm vẫn làm còi kêu, bấm nút vẫn xác nhận được, và trạm cảnh báo không lần nào báo mất tín hiệu từ Pi. Phép thử này chỉ kiểm tra đường đi của bản tin giữa Pi, broker và ESP32.
 
 Kết nối không có tài khoản bị broker từ chối. Tài khoản của ESP32 không ghi được lên topic trạng thái của Pi, và tài khoản của Pi không ghi được bản tin ACK giả lên topic của ESP32: broker trả mã 135 (Not authorized). Cùng hai tài khoản đó ghi lên nhánh topic của chính mình thì thành công, chứng tỏ bản tin bị chặn do phân quyền chứ không do sai mật khẩu.
+
+Hình 3.12 là một lần thử lại sau khi rút dây WAN. Lệnh ping ra Internet mất cả 3 gói, trong khi bản tin heartbeat và trạng thái của Pi vẫn đến đều. Tài khoản của Pi gửi thử một bản tin ACK giả lên topic của ESP32; lần này lệnh gửi dùng MQTT phiên bản 3.1.1, không có mã báo lỗi khi gửi, nên lệnh vẫn báo thành công, nhưng broker không chuyển bản tin đi và công cụ theo dõi không nhận được bản tin nào trên topic này.
+
+*Hình 3.12: Thử khi không có Internet: (a) ping ra Internet và gửi bản tin ACK giả; (b) bản tin MQTT trên Pi*
 
 ## 3.5 Đánh giá hoạt động hệ thống
 
@@ -1563,6 +1595,10 @@ Phép thử này kiểm chứng khả năng tự khôi phục khi chương trìn
 | Khởi động lại Pi | Dịch vụ tự chạy, trạm cảnh báo về xanh khoảng 2 phút sau | Sẵn sàng sau 64,6 s |
 
 Khi Pi đang chạy, chương trình sẵn sàng sau khoảng 9 giây kể từ lúc được chạy lại; ngay sau khi bật Pi, thời gian này là 64,6 đến 89,7 giây, phần lớn để nạp thư viện từ thẻ nhớ.
+
+Hình 3.13 minh họa một lần thử: chương trình chính đang chạy bị buộc dừng đột ngột. Sáu giây sau, dịch vụ tự chạy lại chương trình; khoảng 14 giây sau lúc bị dừng, chương trình đã nạp xong mô hình, kết nối lại MQTT, báo sẵn sàng và tiếp tục xử lý ảnh.
+
+*Hình 3.13: Dịch vụ tự chạy lại chương trình chính: (a) trước khi bị dừng; (b) sau khi bị dừng*
 
 ## 3.6 Đánh giá chung
 
