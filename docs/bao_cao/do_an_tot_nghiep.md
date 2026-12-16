@@ -318,11 +318,21 @@ Hình 2.13: Mạch in trạm cảnh báo dạng 3D trên EasyEDA
 
 Hình 2.14: Sơ đồ chân module ESP-32S
 
-Hình 2.15: Sơ đồ chân các linh kiện trên mạch trạm cảnh báo
+Hình 2.15: IC ổn áp AMS1117-3.3
 
-Hình 2.16: Lưu đồ vòng lặp firmware ESP32
+Hình 2.16: Transistor NPN S8050
 
-Hình 2.17: Một số ví dụ hiển thị trên màn hình OLED
+Hình 2.17: Diode 1N4148
+
+Hình 2.18: Nút nhấn bốn chân
+
+Hình 2.19: Màn hình OLED 1,3 inch
+
+Hình 2.20: Còi chủ động 5 V
+
+Hình 2.21: Lưu đồ vòng lặp firmware ESP32
+
+Hình 2.22: Một số ví dụ hiển thị trên màn hình OLED
 
 Hình 3.1: Sơ đồ thiết lập hệ thống
 
@@ -1300,13 +1310,18 @@ Theo tên đường mạch trên bo, bốn nút được dự kiến cho bốn v
 | OLED1 | Module OLED SH1106 1,3 inch, 128×64, I2C | 1 | Hiển thị trạng thái, mã sự kiện |
 | JACKDC | Jack nguồn DC | 1 | Cấp nguồn 5 V |
 
-*Hình 2.15: Sơ đồ chân các linh kiện trên mạch trạm cảnh báo*
+Hình 2.15 đến Hình 2.20 là hình dạng thực tế của các linh kiện chính trên mạch trạm cảnh báo.
+
+| *Hình 2.15: IC ổn áp AMS1117-3.3* | *Hình 2.16: Transistor NPN S8050* |
+| --- | --- |
+| *Hình 2.17: Diode 1N4148* | *Hình 2.18: Nút nhấn bốn chân* |
+| *Hình 2.19: Màn hình OLED 1,3 inch* | *Hình 2.20: Còi chủ động 5 V* |
 
 ### 2.7.3 Lưu đồ firmware
 
 Firmware viết bằng Arduino framework trên PlatformIO, dùng các thư viện PubSubClient (MQTT), ArduinoJson (đọc, ghi JSON), Adafruit SH110X và Adafruit GFX (điều khiển màn hình OLED). Nguyên tắc chính là không dùng hàm chờ trong vòng lặp. Mọi việc định thời (nháy đèn, bíp còi, gửi lặp bản tin ACK, chống dội nút) đều dựa trên việc so sánh với thời gian đã trôi qua kể từ khi khởi động, nên nút bấm luôn được đọc kịp thời và đèn nháy đều.
 
-*Hình 2.16: Lưu đồ vòng lặp firmware ESP32*
+*Hình 2.21: Lưu đồ vòng lặp firmware ESP32*
 
 Mỗi vòng lặp của firmware lần lượt theo dõi WiFi, duy trì kết nối broker, xử lý bản tin MQTT, đọc nút xác nhận, gửi lặp bản tin ACK, chọn và cập nhật đèn, còi, rồi vẽ lại màn hình OLED.
 
@@ -1332,7 +1347,7 @@ Bộ đệm bản tin của PubSubClient mặc định chỉ 256 byte. Bản tin
 
 Màn hình OLED chỉ hiển thị thông tin, không tham gia vào việc ra quyết định. Nội dung màn hình đi theo kiểu đèn đang bật nên luôn khớp với đèn, kể cả khi trạm cảnh báo mất tín hiệu từ Pi. Màn hình có hai trang. Trang thứ nhất cho biết tình trạng kết nối WiFi, broker và Pi, tình huống hiện tại và các chi tiết kèm theo. Ở những tình huống cần người trực chú ý, tiêu đề nhấp nháy cùng nhịp với đèn. Trang thứ hai hiển thị chi tiết kết nối mạng, giúp tìm lỗi ngay trên bo mà không cần máy tính. Khi đang ở trang thứ hai, bấm nhanh SW4 sẽ quay về trang thứ nhất. Màn hình cũng tự quay về sau 30 giây hoặc ngay khi có cảnh báo chưa xác nhận, để người trực không bỏ lỡ cảnh báo.
 
-*Hình 2.17: Một số ví dụ hiển thị trên màn hình OLED*
+*Hình 2.22: Một số ví dụ hiển thị trên màn hình OLED*
 
 Hình trên trình bày ba ví dụ tiêu biểu: trạng thái bình thường (AN TOAN), cảnh báo xâm nhập (XAM NHAP) và mất hình (MAT HINH).
 
