@@ -1,61 +1,5 @@
 <!-- Xuất tự động từ word/do_an_tot_nghiep_nhom_17_(2).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
-**HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG**
-
-**KHOA VIỄN THÔNG 1**
-
-=====o0o=====
-
-**ĐỒ ÁN TỐT NGHIỆP**
-
-**THIẾT KẾ HỆ THỐNG GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO ỨNG DỤNG HỌC SÂU TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
-
-***Giảng viên hướng dẫn*** ***: PGS.TS. Lê Hải Châu***
-
-***Nhóm*** ***: 17***
-
-***Lớp*** ***: [cần bổ sung]***
-
-***Ngành*** ***: [cần bổ sung]***
-
-***Khóa*** ***: [cần bổ sung]***
-
-***Họ tên*** ***Mã sinh viên***
-
-***Hoàng Trung Anh*** ***: B22DCVT017***
-
-***Nguyễn Nhật Thăng*** ***: B22DCVT520***
-
-**Hà Nội, 2026**
-
-**HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG**
-
-**KHOA VIỄN THÔNG 1**
-
-=====o0o=====
-
-**ĐỒ ÁN TỐT NGHIỆP**
-
-**Đề tài: THIẾT KẾ HỆ THỐNG GIÁM SÁT PHÁT HIỆN NGƯỜI XÂM NHẬP VÀ CẢNH BÁO ỨNG DỤNG HỌC SÂU TRÊN NỀN TẢNG RASPBERRY PI VÀ ESP32**
-
-**Giảng viên hướng dẫn** **: PGS.TS. Lê Hải Châu**
-
-**Nhóm** **: 17**
-
-**Lớp** **: [cần bổ sung]**
-
-**Ngành** **: [cần bổ sung]**
-
-**Khóa** **: [cần bổ sung]**
-
-**Họ tên** **Mã sinh viên**
-
-**Hoàng Trung Anh** **: B22DCVT017**
-
-**Nguyễn Nhật Thăng** **: B22DCVT520**
-
-**Hà Nội, 2026**
-
 # LỜI CẢM ƠN
 
 Trong quá trình thực hiện đồ án tốt nghiệp với đề tài “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”, nhóm đã nhận được nhiều sự hướng dẫn và giúp đỡ.
@@ -386,7 +330,7 @@ Nhóm kết hợp nghiên cứu lý thuyết với xây dựng và thực nghi�
 
 - **Chương 1:** Tổng quan về kiến trúc IoT, học máy và nền tảng Raspberry Pi và ESP32. Kiến thức nền về IoT, giao thức MQTT, học sâu, mô hình YOLO và phần cứng sử dụng.
 
--    **Chương 2:** Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32. Yêu cầu và thiết kế chi tiết từng khối của hệ thống.
+- **Chương 2:** Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32. Yêu cầu và thiết kế chi tiết từng khối của hệ thống.
 
 - **Chương 3:** Triển khai và đánh giá hoạt động hệ thống. Triển khai trên phần cứng thật, kết quả đo và đối chiếu với các chỉ tiêu.
 
