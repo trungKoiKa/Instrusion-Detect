@@ -1,14 +1,14 @@
 <!-- Xuất tự động từ word/do_an_tot_nghiep_nhom_17_(2).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
-**HÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------**H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32
+***Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCHÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------**H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32
 
-**ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCBỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------HÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17Giảng viên hướng dẫn:**PGS. TS. Lê Hải Châu**Nhóm sinh viên thực hiện:**Mã SV: B22DCVT017 Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520 Họ và tên: Nguyễn Nhật Thăng**Nhóm: 17*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”**
+**HÀ NỘI - 2026HÀ NỘI - 2026ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17**
 
 **PHÂN CÔNG NHIỆM VỤ NHÓM THỰC HIỆN**
 
 Họ và tên nhóm sinh viên, nhóm số 17:
 
-1) Hoàng Trung Anh – B22DCVT017; lớp D22VTHI01
+1) Hoàng Trung Anh (Nhóm trưởng) – B22DCVT017; lớp D22VTHI01.
 
 2) Nguyễn Nhật Thăng – B22DCVT520; lớp D22VTHI02
 
@@ -21,15 +21,15 @@ Họ và tên nhóm sinh viên, nhóm số 17:
 |  | Xác định yêu cầu, thiết kế kiến trúc hệ thống và luồng dữ liệu; thiết kế cơ chế phát hiện người trong vùng quan tâm (ROI), điều kiện xác định xâm nhập và tạo sự kiện. | Hoàng Trung Anh |
 |  | Thiết kế cơ chế quản lý trạng thái sự kiện, điều khiển đèn/còi và xác nhận cảnh báo (ACK); xây dựng topic, cấu trúc thông điệp MQTT và phương án xử lý mất kết nối. | Nguyễn Nhật Thăng |
 | 3 | **Chương 3: Triển khai và đánh giá hoạt động hệ thống** |  |
-|  | Triển khai camera, YOLO, xử lý ROI và gửi sự kiện MQTT trên Raspberry Pi; thử nghiệm và đánh giá độ chính xác phát hiện, tốc độ xử lý, mức sử dụng tài nguyên. | Hoàng Trung Anh |
+|  | Triển khai camera, YOLO, xử lý vùng quan tâm và gửi sự kiện MQTT trên Raspberry Pi; thử nghiệm và đánh giá độ chính xác phát hiện, tốc độ xử lý, mức sử dụng tài nguyên. | Hoàng Trung Anh |
 |  | Triển khai MQTT broker, lập trình ESP32 điều khiển đèn/còi và tiếp nhận xác nhận; tích hợp hệ thống, đánh giá độ trễ cảnh báo và độ ổn định khi vận hành, mất kết nối và kết nối lại. | Nguyễn Nhật Thăng |
 
 **NHÓM THỰC HIỆN TỰ ĐÁNH GIÁ**
 
 | **TT** | **SV thực hiện** | **Thái độ tham gia** | **Mức hoàn thành CV** | **Kỹ năng giao tiếp** | **Kỹ năng hợp tác** | **Kỹ năng lãnh đạo** |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Hoàng Trung Anh |  |  |  |  |  |
-| 2 | Nguyễn Nhật Thăng |  |  |  |  |  |
+| 1 | Hoàng Trung Anh | 5 | 5 | 5 | 5 | 5 |
+| 2 | Nguyễn Nhật Thăng | 5 | 5 | 5 | 5 | 5 |
 
 ***Ghi chú:***
 
@@ -45,7 +45,7 @@ Họ và tên nhóm sinh viên, nhóm số 17:
 
 **BẢN CAM ĐOAN**
 
-Tôi cam đoan đã thực hiện việc kiểm tra mức độ tương đồng nội dung đồ án qua phần mềm Turnitin một cách trung thực và đạt kết quả mức độ tương đồng …..… % toàn bộ nội dung đồ án. Bản đồ án kiểm tra qua phần mềm là bản cứng đồ án đã nộp để bảo vệ trước Hội đồng. Nếu sai tôi xin chịu các hình thức kỷ luật theo quy định hiện hành của Học viện.
+Chúng tôi cam đoan đã thực hiện việc kiểm tra mức độ tương đồng nội dung đồ án qua phần mềm Turnitin một cách trung thực và đạt kết quả mức độ tương đồng …..… % toàn bộ nội dung đồ án. Bản đồ án kiểm tra qua phần mềm là bản cứng đồ án đã nộp để bảo vệ trước Hội đồng. Nếu sai tôi xin chịu các hình thức kỷ luật theo quy định hiện hành của Học viện.
 
 | **XÁC NHẬN CỦA**<br>**GIẢNG VIÊN HƯỚNG DẪN**<br>*(Ký và ghi rõ họ tên)* | *………., ngày …… tháng …… năm ……*<br>**NHÓM SINH VIÊN**<br>**THỰC HIỆN ĐỒ ÁN**<br>*(Ký và ghi rõ họ tên)* |
 | --- | --- |
@@ -62,15 +62,9 @@ Do thời gian và kiến thức còn hạn chế, đồ án không tránh khỏ
 
 Nhóm xin chân thành cảm ơn!
 
-*Hà Nội, ngày 16 tháng 12 năm 2026*
+*Hà Nội, ngày … tháng 12 năm 2026*
 
 **ĐẠI DIỆN NHÓM SINH VIÊN**
-
-*(ký, họ tên)*
-
-*Hoàng Trung Anh*
-
-*Nguyễn Nhật Thăng*
 
 # LỜI CAM ĐOAN
 
@@ -78,15 +72,9 @@ Nhóm xin cam đoan đồ án tốt nghiệp “Thiết kế hệ thống giám 
 
 Nếu có gì sai, nhóm xin hoàn toàn chịu trách nhiệm.
 
-*Hà Nội, ngày 16 tháng 12 năm 2026*
+*Hà Nội, ngày … tháng 12 năm 2026*
 
 **ĐẠI DIỆN NHÓM SINH VIÊN**
-
-*(ký, họ tên)*
-
-*Hoàng Trung Anh*
-
-*Nguyễn Nhật Thăng*
 
 # TÓM TẮT ĐỒ ÁN
 
@@ -376,7 +364,7 @@ Về mặt khoa học, đồ án đánh giá một mô hình học sâu cỡ nh�
 
 Nhóm kết hợp nghiên cứu lý thuyết với xây dựng và thực nghiệm trên phần cứng thật. Phần lý thuyết tìm hiểu kiến trúc IoT, giao thức MQTT, học sâu và mô hình YOLO qua các tài liệu tham khảo. Phần thực nghiệm gồm: thu và gán nhãn dữ liệu tại hiện trường, chia tập theo phiên chụp, tinh chỉnh mô hình rồi so sánh với mô hình gốc trên tập test bằng precision, recall và mAP; đo tốc độ xử lý trên Raspberry Pi; đo độ trễ cảnh báo bằng video quay cùng lúc người và trạm cảnh báo; cho hệ thống chạy liên tục nhiều giờ để đếm báo động giả; thử các kịch bản sự cố như che camera, mất mạng, khởi động lại và mất điện.
 
-**Bố cục của báo cáo:** Báo cáo gồm ba chương:
+Báo cáo gồm ba chương:
 
 - **Chương 1:** Tổng quan về kiến trúc IoT, học máy và nền tảng Raspberry Pi và ESP32. Kiến thức nền về IoT, giao thức MQTT, học sâu, mô hình YOLO và phần cứng sử dụng.
 
@@ -543,11 +531,11 @@ Một mô hình học có giám sát được huấn luyện bằng cách tối 
 
 Khi mô hình quá phức tạp so với lượng dữ liệu, nó có thể ghi nhớ cả những chi tiết ngẫu nhiên của tập huấn luyện: sai số trên tập huấn luyện rất nhỏ nhưng sai số trên dữ liệu mới lớn. Hiện tượng này gọi là quá khớp (overfitting). Để phát hiện và hạn chế quá khớp, dữ liệu được chia thành ba phần tách biệt:
 
-- **Tập huấn luyện (train):** dùng để cập nhật tham số của mô hình.
+- Tập huấn luyện (train): dùng để cập nhật tham số của mô hình.
 
-- **Tập kiểm định (validation):** dùng để chọn siêu tham số, chọn thời điểm dừng huấn luyện, chọn mô hình tốt nhất. Vì được dùng để lựa chọn, kết quả trên tập này có xu hướng cao hơn thực tế.
+- Tập kiểm định (validation): dùng để chọn siêu tham số, chọn thời điểm dừng huấn luyện, chọn mô hình tốt nhất. Vì được dùng để lựa chọn, kết quả trên tập này có xu hướng cao hơn thực tế.
 
-- **Tập kiểm tra (test):** chỉ dùng một lần ở cuối để ước lượng hiệu năng thật của mô hình trên dữ liệu mới.
+- Tập kiểm tra (test): chỉ dùng một lần ở cuối để ước lượng hiệu năng thật của mô hình trên dữ liệu mới.
 
 Các tập phải độc lập với nhau. Nếu hai mẫu gần giống hệt nhau, ví dụ hai khung hình liên tiếp của cùng một đoạn video, nằm ở hai tập khác nhau, kết quả trên tập kiểm tra sẽ cao giả. Đây là cơ sở cho cách chia dữ liệu theo phiên chụp mà nhóm áp dụng.
 
@@ -772,11 +760,11 @@ Hệ thống phục vụ một tình huống cụ thể: một phòng hoặc m�
 
 Hệ thống có ba tác nhân:
 
-- Người đi vào khu vực quan sát. Đây là đối tượng mà camera cần phát hiện. Người này có thể đi thẳng, đi chéo, quay lưng, cúi, ngồi sau đồ vật hoặc chỉ lộ một phần cơ thể ở mép khung hình.
+- Người đi vào khu vực quan sát là đối tượng mà camera cần phát hiện. Người này có thể đi thẳng, đi chéo, quay lưng, cúi, ngồi sau đồ vật hoặc chỉ lộ một phần cơ thể ở mép khung hình.
 
-- Người trực. Người trực nhận cảnh báo từ trạm cảnh báo và bấm nút xác nhận. Người trực không cần thao tác gì trên máy tính.
+- Người trực nhận cảnh báo từ trạm cảnh báo và bấm nút xác nhận, không cần thao tác gì trên máy tính.
 
-- Người vận hành. Người vận hành lắp đặt camera, chọn khu cấm trong file cấu hình, bật hoặc tắt chương trình trên Raspberry Pi. Hệ thống không có chế độ canh gác riêng: chương trình đang chạy nghĩa là đang canh gác, muốn ngừng canh thì dừng chương trình.
+- Người vận hành lắp đặt camera, chọn khu cấm trong file cấu hình, bật hoặc tắt chương trình trên Raspberry Pi. Hệ thống không có chế độ canh gác riêng: chương trình đang chạy nghĩa là đang canh gác, muốn ngừng canh thì dừng chương trình.
 
 Toàn bộ hệ thống chạy trong mạng WiFi nội bộ. Hình ảnh không rời khỏi Raspberry Pi, bản tin cảnh báo chỉ đi qua router tới ESP32, nên hệ thống vẫn hoạt động khi mất Internet.
 
@@ -881,7 +869,7 @@ Cấu hình camera được ghi trong file cấu hình camera và áp lại mỗ
 
 - Phơi sáng để tự động. Đề tài không xét điều kiện thiếu sáng nên nhóm không khóa phơi sáng.
 
-- Mở camera theo đường dẫn cố định gắn với mã nhận dạng của chính chiếc camera,
+- Mở camera theo đường dẫn cố định gắn với mã nhận dạng của chính chiếc camera, nên tên thiết bị không đổi khi rút ra cắm lại.
 
 Khi việc lấy ảnh thất bại 30 lần liên tiếp, luồng đọc camera đóng camera và mở lại sau 2 giây; nếu không mở được thì thử lại mỗi 2 giây. Chương sau kiểm tra cơ chế này bằng cách rút cáp camera rồi cắm lại.
 
@@ -1112,7 +1100,7 @@ Quy tắc xác nhận gồm ba điểm:
 | 5 | Mất quan sát, đã xác nhận | Vàng sáng | Tắt |
 | 6 | Bình thường | Xanh lá | Tắt |
 
-Cảnh báo xâm nhập đứng trên cả mất tín hiệu: đang báo động mà mất mạng thì trạm cảnh báo vẫn giữ đèn đỏ nháy và còi. Trạng thái nghi ngờ và nghi lỗi không làm đổi đèn, vì đó là trạng thái tạm, thường tự hết sau vài giây.
+Cảnh báo xâm nhập được ưu tiên hơn cả tình huống mất tín hiệu: đang báo động mà mất mạng thì trạm cảnh báo vẫn giữ đèn đỏ nháy và còi. Trạng thái nghi ngờ và nghi lỗi không làm đổi đèn, vì đó là trạng thái tạm, thường tự hết sau vài giây.
 
 ### 2.5.5 Lưu trạng thái và khôi phục sau khởi động lại
 
