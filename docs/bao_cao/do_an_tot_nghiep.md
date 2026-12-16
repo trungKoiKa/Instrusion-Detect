@@ -1134,7 +1134,7 @@ Broker Mosquitto cài trực tiếp trên Raspberry Pi, nghe ở cổng 1883 tr�
 
 *Hình 2.7: Broker Mosquitto trên Raspberry Pi và quyền của từng tài khoản*
 
-Mỗi thiết bị có một tài khoản riêng và chỉ được đọc, ghi các topic của mình. Nhờ vậy trạm cảnh báo không thể giả bản tin trạng thái của Pi, và Pi không thể giả bản tin xác nhận của người trực.
+Client không có tài khoản hợp lệ bị broker từ chối kết nối. Mỗi thiết bị có một tài khoản riêng và chỉ được đọc, ghi các topic của mình. Nhờ vậy trạm cảnh báo không thể giả bản tin trạng thái của Pi, và Pi không thể giả bản tin xác nhận của người trực.
 
 *Bảng 2.11: Tài khoản và quyền trên broker*
 
