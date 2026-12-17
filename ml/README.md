@@ -1,6 +1,6 @@
 # ml – dữ liệu và huấn luyện (chạy trên Colab)
 
-- `notebooks/`: một notebook: gộp nhãn CVAT, kiểm tra dữ liệu, fine-tune `yolo11n.pt` ở 320 px (augmentation mặc định), đánh giá gốc và fine-tune trên test, xuất NCNN.
+- Notebook Colab (gộp nhãn CVAT, kiểm tra dữ liệu, fine-tune `yolo11n.pt` ở 320 px, đánh giá trên test, xuất NCNN) chưa đưa lên repo vì output có ảnh người.
 - Dữ liệu: `dataset/images|labels/{train,val,test}`, một lớp `person`, chia theo phiên chụp, không theo ảnh. Dữ liệu thật nằm trong `data/` hoặc Google Drive, không lên git.
 - s01–s08 tự chụp 2 ảnh/giây, mỗi phiên 219 ảnh sau khi bỏ ảnh `_0001` bị đen. s01–s03 góc bàn máy tính; s04–s07 góc cửa sổ (s06 ánh sáng yếu); s08 phòng khác.
 - s09–s16 chụp bằng `tools/capture_frames.py --manual` (bấm phím), mỗi phiên 220 ảnh. s09–s14, s16 góc cửa sổ (phòng có sofa); s15 hành lang khác, ngược sáng. s11–s16 gán nháp bằng script `yolo11n.pt` (`conf` 0,25, 640 px) rồi sửa tay.
@@ -52,3 +52,5 @@
   | train | s01, s07, s08, s11–s15 + 2.000 ảnh COCO (3.757 ảnh) | bỏ s02, s03, s05, s06 (và s04); COCO chọn ngẫu nhiên seed 0, `build_dataset.py --coco` |
   | val | s09 + s10 + s16 (660 ảnh, 1.133 khung) | cổng: recall trung bình 3 seed cao hơn gốc; chốt seed trước khi chụp test |
   | test | s17 (cảnh A, góc cửa sổ) + s20 (cảnh B, góc khác cùng phòng), chụp sau khi train xong, vẽ nháp bằng `yolo11n.pt` rồi sửa tay (đổi luật 14/12); chọn theo kết quả soát trước khi gán nhãn (cả 4 phiên s17–s20 lỗi điều 2, mỗi cảnh lấy phiên ít lỗi nhất), s18, s19 bỏ | chỉ so gốc và v6, trung bình 3 seed, chạy một lần |
+
+  Kết quả: cổng val đạt; trên test trung bình 3 seed recall 0,700 so với 0,791 của gốc, mAP50 0,691 so với 0,847: không đạt, Pi quay về mô hình gốc, không làm vòng 7. Quyển báo cáo chỉ trình bày vòng này, tên phiên đổi cho liền số (bảng đối chiếu ở dòng 15/12 trong `docs/tom_tat_trao_doi.md`).

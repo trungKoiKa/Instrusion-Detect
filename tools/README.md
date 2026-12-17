@@ -5,4 +5,6 @@
 - `bench_pi.py`: đo FPS, CPU, RAM, nhiệt độ, `get_throttled` trong 30–60 phút.
 - `bench_report.py`: tóm tắt file CSV của `bench_pi.py` và vẽ biểu đồ cho báo cáo.
 - `measure_detail.py`: đo độ chi tiết ảnh (dùng chọn ngưỡng phát hiện camera bị che).
+- `ve_hinh_chuong1.py`: vẽ Hình 1.4 (phân đoạn), hộp neo, NMS và biểu đồ YOLO11 cho chương 1 (`docs/bao_cao/hinh/`).
+- `ve_hinh_train_v6.py`: vẽ biểu đồ huấn luyện vòng 6 nền trắng từ `results.csv` (bản dự phòng của Hình 3.6, 3.7 dạng TensorBoard).
 - `docx_to_md.py`: xuất quyển báo cáo Word sang Markdown để tham chiếu (`docs/bao_cao/do_an_tot_nghiep.md`), không sửa tay file xuất ra.
