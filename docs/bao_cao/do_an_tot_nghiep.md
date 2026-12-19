@@ -1,6 +1,6 @@
 <!-- Xuất tự động từ word/do_an_tot_nghiep_nhom_17_(2).docx bằng tools/docx_to_md.py. Không sửa tay; bản chính là file Word. Hình không chép vào đây, xem chú thích Hình và thư mục hinh/. -->
 
-***Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCHÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------**H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32
+H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32H.T. Anh, N.N. Thăng - Nhóm 17 Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32***Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCHÀ NỘI - 2026HÀ NỘI - 2026Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------**
 
 **HÀ NỘI - 2026HÀ NỘI - 2026ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌCĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”*****Đề tài:*** **“Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32”BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------BỘ KHOA HỌC VÀ CÔNG NGHỆ     HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNGKHOA VIỄN THÔNG 1--------------------------------Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17Giảng viên hướng dẫn:** **PGS. TS. Lê Hải ChâuNhóm sinh viên thực hiện:Mã SV: B22DCVT017** **Họ và tên: Hoàng Trung AnhMã SV: B22DCVT520** **Họ và tên: Nguyễn Nhật ThăngNhóm: 17**
 
@@ -18,7 +18,7 @@ Họ và tên nhóm sinh viên, nhóm số 17:
 |  | Tổng quan kiến trúc IoT, xử lý tại biên và giao thức MQTT; nguyên lý truyền nhận thông điệp phục vụ giám sát và cảnh báo. | Nguyễn Nhật Thăng |
 |  | Tổng quan học máy, học sâu và mô hình YOLO trong phát hiện người; giới thiệu nền tảng Raspberry Pi, ESP32 và vai trò của từng thiết bị trong hệ thống. | Hoàng Trung Anh |
 | 2 | **Chương 2: Xây dựng hệ thống học sâu giám sát phát hiện người xâm nhập và cảnh báo trên nền tảng Raspberry Pi và ESP32** |  |
-|  | Xác định yêu cầu, thiết kế kiến trúc hệ thống và luồng dữ liệu; thiết kế cơ chế phát hiện người trong vùng quan tâm (ROI), điều kiện xác định xâm nhập và tạo sự kiện. | Hoàng Trung Anh |
+|  | Xác định yêu cầu, thiết kế kiến trúc hệ thống và luồng dữ liệu; thiết kế cơ chế phát hiện người trong vùng quan tâm, điều kiện xác định xâm nhập và tạo sự kiện. | Hoàng Trung Anh |
 |  | Thiết kế cơ chế quản lý trạng thái sự kiện, điều khiển đèn/còi và xác nhận cảnh báo (ACK); xây dựng topic, cấu trúc thông điệp MQTT và phương án xử lý mất kết nối. | Nguyễn Nhật Thăng |
 | 3 | **Chương 3: Triển khai và đánh giá hoạt động hệ thống** |  |
 |  | Triển khai camera, YOLO, xử lý vùng quan tâm và gửi sự kiện MQTT trên Raspberry Pi; thử nghiệm và đánh giá độ chính xác phát hiện, tốc độ xử lý, mức sử dụng tài nguyên. | Hoàng Trung Anh |
@@ -45,9 +45,13 @@ Họ và tên nhóm sinh viên, nhóm số 17:
 
 **BẢN CAM ĐOAN**
 
-Chúng tôi cam đoan đã thực hiện việc kiểm tra mức độ tương đồng nội dung đồ án qua phần mềm Turnitin một cách trung thực và đạt kết quả mức độ tương đồng …..… % toàn bộ nội dung đồ án. Bản đồ án kiểm tra qua phần mềm là bản cứng đồ án đã nộp để bảo vệ trước Hội đồng. Nếu sai tôi xin chịu các hình thức kỷ luật theo quy định hiện hành của Học viện.
+Chúng em xin cam đoan rằng đây là đồ án do nhóm sinh viên thực hiện, có sự hỗ trợ từ giáo viên hướng dẫn. Các nội dung nghiên cứu và kết quả trong đề tài này là trung thực và do các thành viên trong nhóm thực hiện. Những số liệu trong bảng biểu phục vụ cho việc phân tích, nhận xét, đánh giá được các thành viên trong nhóm thu thập từ các nguồn khác nhau có ghi trong phần tài liệu tham khảo hoặc lấy từ thực nghiệm.
 
-| **XÁC NHẬN CỦA**<br>**GIẢNG VIÊN HƯỚNG DẪN**<br>*(Ký và ghi rõ họ tên)* | *………., ngày …… tháng …… năm ……*<br>**NHÓM SINH VIÊN**<br>**THỰC HIỆN ĐỒ ÁN**<br>*(Ký và ghi rõ họ tên)* |
+Chúng em cam đoan đã thực hiện việc kiểm tra mức độ tương đồng nội dung đồ án qua phần mềm Turnitin một cách trung thực và đạt kết quả mức độ tương đồng 9% toàn bộ nội dung đồ án. Bản đồ án kiểm tra qua phần mềm là bản cứng đồ án đã nộp để bảo vệ trước Hội đồng. Nếu sai chúng em xin chịu các hình thức kỷ luật theo quy định hiện hành của Học viện.
+
+Nếu bị phát hiện có bất kỳ sự gian lận nào các thành viên trong nhóm xin hoàn toàn chịu trách nhiệm.
+
+|  | *Hà Nội, ngày 16 tháng 11 năm 2026*<br>**NHÓM SINH VIÊN**<br>**THỰC HIỆN ĐỒ ÁN**<br>*(Ký và ghi rõ họ tên)* |
 | --- | --- |
 
 # LỜI CẢM ƠN
@@ -62,21 +66,13 @@ Do thời gian và kiến thức còn hạn chế, đồ án không tránh khỏ
 
 Nhóm xin chân thành cảm ơn!
 
-*Hà Nội, ngày … tháng 12 năm 2026*
+*Hà Nội, ngày 16 tháng 12 năm 2026*
 
 **ĐẠI DIỆN NHÓM SINH VIÊN**
 
-# LỜI CAM ĐOAN
+**SINH VIÊN**
 
-Nhóm xin cam đoan đồ án tốt nghiệp “Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32” là kết quả làm việc của nhóm dưới sự hướng dẫn của PGS.TS. Lê Hải Châu. Các số liệu và kết quả trong đồ án do nhóm tự đo trên hệ thống thật và được ghi lại trung thực. Những nội dung tham khảo từ tài liệu khác đều được trích dẫn nguồn. Dữ liệu công khai và các thư viện mã nguồn mở được dùng theo giấy phép của chúng.
-
-Nếu có gì sai, nhóm xin hoàn toàn chịu trách nhiệm.
-
-*Hà Nội, ngày … tháng 12 năm 2026*
-
-**ĐẠI DIỆN NHÓM SINH VIÊN**
-
-# TÓM TẮT ĐỒ ÁN
+**TÓM TẮT ĐỒ ÁN**
 
 Đồ án thiết kế và xây dựng một hệ thống giám sát phát hiện người xâm nhập chạy hoàn toàn trong mạng nội bộ, không cần Internet. Raspberry Pi 4 đọc ảnh từ camera USB, phát hiện người bằng mô hình học sâu YOLO (You Only Look Once), xác định người thuộc khu nào trong 4 khu dọc của khung hình, và chỉ báo động khi cửa sổ T giây của một khu cấm có đủ số ảnh thấy người. Pi giữ hai trạng thái độc lập là trạng thái xâm nhập và trạng thái quan sát camera, ghi trạng thái ra file theo cách nguyên tử để khôi phục sau khi khởi động lại, và gửi trạng thái qua broker MQTT chạy ngay trên Pi tới một trạm cảnh báo ESP32 do nhóm tự thiết kế bo mạch. Trạm bật đèn, còi theo trạng thái nhận được và gửi xác nhận khi người trực bấm nút.
 
@@ -415,7 +411,7 @@ Với cách phát hiện bằng học sâu tại biên, mô hình học sâu ch�
 
 ### 1.2.1 Kiến trúc IoT nhiều lớp
 
-Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết bị vật lý có gắn cảm biến, bộ chấp hành và khả năng kết nối, có thể thu thập dữ liệu, trao đổi dữ liệu với nhau và với các hệ thống xử lý để thực hiện một chức năng chung [1]. Một hệ thống IoT thường được mô tả theo các lớp, mỗi lớp đảm nhận một nhóm chức năng (Hình 1.1):
+Internet vạn vật (Internet of Things, IoT) là mạng lưới các thiết bị vật lý có gắn cảm biến, bộ chấp hành và khả năng kết nối, có thể thu thập dữ liệu, trao đổi dữ liệu với nhau và với các hệ thống xử lý để thực hiện một chức năng chung [1]. Một hệ thống IoT thường được mô tả theo các lớp, mỗi lớp đảm nhận một nhóm chức năng:
 
 - Lớp thiết bị (lớp cảm nhận): gồm cảm biến thu thập dữ liệu từ môi trường và bộ chấp hành tác động trở lại môi trường, như đèn, còi, động cơ.
 
@@ -1218,7 +1214,7 @@ Trạm cảnh báo dùng module ESP-32S (chip ESP32-D0WDQ6) hàn trực tiếp l
 
 Khối nguồn nhận 5 V từ adapter qua jack DC. Đường 5 V cấp thẳng cho còi, còn IC ổn áp tuyến tính U2 (AMS1117-3.3, vỏ SOT-223) hạ xuống 3,3 V cho module ESP32, các LED, nút bấm và màn hình. Nhóm chọn ổn áp tuyến tính thay vì mạch nguồn xung vì mạch đơn giản, ít linh kiện và không gây nhiễu chuyển mạch. Mỗi phía của U2 có một tụ 22 µF giữ điện áp ổn định khi dòng của ESP32 tăng đột ngột lúc phát WiFi, và một tụ 100 nF lọc nhiễu tần số cao. LED1 nối qua điện trở R1 1 kΩ, sáng khi có nguồn 3,3 V, giúp kiểm tra nhanh lúc lắp đặt.
 
-Theo datasheet, AMS1117 cho dòng ra tối đa 1 A và cần chênh lệch điện áp vào ra ít nhất 1,3 V. Với đầu vào 5 V, chênh lệch là 1,7 V, nên U2 vẫn ổn áp khi nguồn vào sụt tới khoảng 4,6 V. Dòng tổng đo được của mạch là 75 mA khi bình thường và 100 mA khi cảnh báo; phần tăng thêm chủ yếu là dòng còi lấy trực tiếp từ đường 5 V, nên dòng qua U2 chỉ khoảng 75–80 mA. Lấy cận trên 0,1 A, công suất tiêu tán trên U2 khoảng 1,7 V × 0,1 A ≈ 0,17 W. Với nhiệt trở 150 °C/W của vỏ SOT-223, nhiệt độ mối nối chỉ tăng khoảng 26 °C, còn xa giới hạn 125 °C. Các đỉnh dòng khoảng 0,5 A khi ESP32 phát WiFi chỉ kéo dài cỡ mili giây nên không làm IC quá nóng.
+AMS1117 cho dòng ra tối đa 1 A và cần chênh lệch điện áp vào ra ít nhất 1,3 V. Với đầu vào 5 V, chênh lệch là 1,7 V, nên U2 vẫn ổn áp khi nguồn vào sụt tới khoảng 4,6 V. Dòng tổng đo được của mạch là 75 mA khi bình thường và 100 mA khi cảnh báo; phần tăng thêm chủ yếu là dòng còi lấy trực tiếp từ đường 5 V, nên dòng qua U2 chỉ khoảng 75–80 mA. Lấy cận trên 0,1 A, công suất tiêu tán trên U2 khoảng 1,7 V × 0,1 A ≈ 0,17 W. Với nhiệt trở 150 °C/W của vỏ SOT-223, nhiệt độ mối nối chỉ tăng khoảng 26 °C, còn xa giới hạn 125 °C. Các đỉnh dòng khoảng 0,5 A khi ESP32 phát WiFi chỉ kéo dài cỡ mili giây nên không làm IC quá nóng.
 
 *Hình 2.8: Khối nguồn 5 V / 3,3 V*
 
@@ -1228,7 +1224,7 @@ Theo datasheet, AMS1117 cho dòng ra tối đa 1 A và cần chênh lệch đi�
 
 Mỗi LED trạng thái nối theo chuỗi chân GPIO, điện trở 330 Ω, LED, xuống GND, và sáng khi chân ở mức cao. Với điện áp rơi điển hình khoảng 2,0 V của LED 5 mm loại thường, dòng qua mỗi LED là (3,3 − 2,0) / 330 ≈ 4 mA, thấp hơn nhiều so với mức khoảng 20 mA mà một chân GPIO cấp được an toàn nhưng vẫn đủ sáng để nhìn thấy trong phòng.
 
-Khối điều khiển còi dùng còi chủ động 5 V, tự phát tiếng khi được cấp điện, nên firmware chỉ cần bật, tắt chân GPIO23 chứ không phải tạo xung. Còi cần 5 V và dòng lớn hơn khả năng cấp của chân GPIO, nên được nối giữa nguồn 5 V và cực góp của transistor NPN Q1 (S8050); chân GPIO chỉ cấp dòng gốc khoảng (3,3 − 0,7) / 1.000 ≈ 2,6 mA qua R12 1 kΩ. S8050 có hệ số khuếch đại dòng tối thiểu 120 theo datasheet của S8050, nên với dòng còi đo được khoảng 25 mA, dòng gốc cần để Q1 dẫn chỉ khoảng 0,2 mA; dòng gốc 2,6 mA lớn gấp hơn 10 lần, bảo đảm Q1 dẫn bão hòa và tổn hao trên Q1 chỉ vài mW. Điện trở R11 10 kΩ kéo cực gốc xuống GND để còi không kêu khi ESP32 đang khởi động và chân chưa được cấu hình. Diode D1 (1N4148W, dòng thuận tối đa khoảng 150 mA theo datasheet) mắc ngược song song với còi để dập xung điện áp ngược khi transistor tắt, bảo vệ Q1.
+Khối điều khiển còi dùng còi chủ động 5 V, tự phát tiếng khi được cấp điện, nên firmware chỉ cần bật, tắt chân GPIO23 chứ không phải tạo xung. Còi cần 5 V và dòng lớn hơn khả năng cấp của chân GPIO, nên được nối giữa nguồn 5 V và cực góp của transistor NPN Q1 (S8050); chân GPIO chỉ cấp dòng gốc khoảng (3,3 − 0,7) / 1.000 ≈ 2,6 mA qua R12 1 kΩ. S8050 có hệ số khuếch đại dòng tối thiểu 120 theo datasheet của S8050, nên với dòng còi đo được khoảng 25 mA, dòng gốc cần để Q1 dẫn chỉ khoảng 0,2 mA; dòng gốc 2,6 mA lớn gấp hơn 10 lần, bảo đảm Q1 dẫn bão hòa và tổn hao trên Q1 chỉ vài mW. Điện trở R11 10 kΩ kéo cực gốc xuống GND để còi không kêu khi ESP32 đang khởi động và chân chưa được cấu hình. Diode D1 (1N4148W, dòng thuận tối đa khoảng 150 mA theo) mắc ngược song song với còi để dập xung điện áp ngược khi transistor tắt, bảo vệ Q1.
 
 *Hình 2.10: Khối đèn trạng thái và khối điều khiển còi*
 
@@ -1497,7 +1493,7 @@ Ba seed cũng cho kết quả rất khác nhau. Seed 2 tìm được gần hết
 
 Phần này kiểm chứng yêu cầu cảnh báo và xác nhận tại trạm cảnh báo, đồng thời kiểm tra hệ thống vẫn cảnh báo được khi không có kết nối Internet. Khi thử nghiệm, nhóm theo dõi cùng lúc nhật ký của chương trình chính, công cụ theo dõi bản tin MQTT trên Pi và cổng Serial của ESP32. Hình 3.8 là một đoạn log của chương trình chính khi người đi vào khu cấm: hệ thống lên trạng thái nghi ngờ, rồi báo động ở khu 2 và sau đó ở cả khu 2 và 3 (sự kiện I118); người trực bấm nút thì sự kiện được xác nhận, và khi khu cấm vắng người thì trạng thái về bình thường.
 
-*Hình 3.8: Log của chương trình chính khi người đi vào khu cấm (sự kiện I118)*
+*Hình 3.8: Log của chương trình chính khi người đi vào khu cấm*
 
 Hình 3.9 và Hình 3.10 ghi lại một lần thử khác, nhìn từ phía broker và từ phía ESP32. Khi có sự kiện xâm nhập I114 ở khu 2, Pi gửi trạng thái đèn đỏ nháy và còi kêu. Người trực bấm nút, ESP32 gửi xác nhận cho I114; Pi chuyển trạng thái sang đèn đỏ sáng, còi tắt, rồi về đèn xanh khi khu cấm vắng người. Sau đó camera bị che quá 5 giây, Pi mở sự kiện mất quan sát O47 với đèn vàng nháy và còi kêu chậm; bấm nút thì đèn chuyển sang vàng sáng, bỏ che thì về xanh. Mỗi trạng thái Pi gửi đều có số thứ tự tăng dần, và ESP32 in đúng các số đó ra cổng Serial.
 
