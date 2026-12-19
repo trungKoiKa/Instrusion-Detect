@@ -93,13 +93,13 @@ flowchart LR
 | Báo động giả khi chạy liên tục | 0 lần trong 6,4 giờ | [docs/do_dac/chay_nen.md](docs/do_dac/chay_nen.md) |
 | 7 kịch bản sự cố (K1, K4, K5, K7, K10, K12, K13) | 8/8 lần thử đạt | [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md) |
 | Tự khôi phục (systemd) | Chết: 14,2 s; treo (watchdog): 28,9 s; khởi động nguội: 65–90 s | [docs/do_dac/dich_vu.md](docs/do_dac/dich_vu.md) |
-| Chạy khi không có Internet (PCN6) | Rút dây WAN: vẫn báo động, còi kêu, ACK được; ESP32 không mất tín hiệu Pi | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
-| Phân quyền broker (PCN7) | Không tài khoản bị từ chối; ESP32 không ghi được `state`, Pi không ghi được `ack` | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
+| Chạy khi không có Internet | Rút dây WAN: vẫn báo động, còi kêu, ACK được; ESP32 không mất tín hiệu Pi | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
+| Phân quyền broker | Không tài khoản bị từ chối; ESP32 không ghi được `state`, Pi không ghi được `ack` | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
 | Fine-tune vòng 1–4 (tập test) | Không vượt mô hình gốc | [docs/do_dac/mo_hinh_test.md](docs/do_dac/mo_hinh_test.md), [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
 | Fine-tune vòng 5 (test s16, 261 người) | Trung bình 3 seed: recall 0,842 so với 0,828 của gốc nhưng mAP50 thấp hơn gốc 0,055, không đạt luật viết trước | [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
 | Fine-tune vòng 6, vòng cuối (test s17 + s20, 425 người; mô hình khóa bằng SHA256 trước khi chụp test) | Trung bình 3 seed: recall 0,700 so với 0,791 của gốc, mAP50 0,691 so với 0,847 | dòng 14/12 trong [docs/tom_tat_trao_doi.md](docs/tom_tat_trao_doi.md) |
 
-Kết luận về fine-tune (chỉ tiêu PCN2): **chưa đạt**. Không vòng nào vượt mô hình gốc theo luật viết trước (trung bình 3 seed); các seed cho kết quả rất khác nhau trên phiên mới. Hệ thống dùng **mô hình gốc** `yolo11n_ncnn_model` làm cấu hình chính thức (Pi quay về mô hình gốc từ 14/12). Quyển báo cáo chỉ trình bày vòng 6; ghi chép vòng 1–5 vẫn giữ trong `docs/`.
+Kết luận về fine-tune (yêu cầu tinh chỉnh mô hình): **chưa đạt**. Không vòng nào vượt mô hình gốc theo luật viết trước (trung bình 3 seed); các seed cho kết quả rất khác nhau trên phiên mới. Hệ thống dùng **mô hình gốc** `yolo11n_ncnn_model` làm cấu hình chính thức (Pi quay về mô hình gốc từ 14/12). Quyển báo cáo chỉ trình bày vòng 6; ghi chép vòng 1–5 vẫn giữ trong `docs/`.
 
 ## Phần cứng
 
@@ -108,7 +108,7 @@ Kết luận về fine-tune (chỉ tiêu PCN2): **chưa đạt**. Không vòng n
 | Raspberry Pi 4 (4 GB), tản nhiệt và quạt, nguồn 5 V 3 A | Chạy YOLO, xác định khu, giữ trạng thái, chạy broker MQTT |
 | Logitech C270 (USB) | Quay 640×480, 30 fps; đặt ngang ở độ cao khoảng 1,6 m |
 | Router WiFi hoặc hotspot (2,4 GHz) | Nối Pi và ESP32 vào cùng một mạng, không cần Internet |
-| Bo ESP32-WROOM-32 tự thiết kế | 3 đèn (đỏ, vàng, xanh lá), còi qua transistor, 4 nút, header OLED |
+| Bo tự thiết kế, module ESP-32S | 3 đèn (đỏ, vàng, xanh lá), còi qua transistor, 4 nút (SW1, SW4 là nút xác nhận), màn hình OLED SH1106 1,3 inch |
 
 Chân đèn, nút, còi của bo ESP32: [hardware/sododaunoi_d.md](hardware/sododaunoi_d.md). File Gerber và sơ đồ nguyên lý: `hardware/PCB_Layout/`.
 

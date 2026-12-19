@@ -1,6 +1,6 @@
 # Sơ đồ đấu nối bo cảnh báo ESP32
 
-Module ESP32-WROOM-32 hàn trực tiếp (38 chân), đối chiếu Gerber ngày 06/10/2026.
+Module ESP-32S (Ai-Thinker, chip ESP32-D0WDQ6, 38 chân) hàn trực tiếp, như quyển ghi (Bảng 1.7, 2.15); sơ đồ nguyên lý EasyEDA trong `PCB_Layout/` ghi tên linh kiện ESP32-WROOM-32D-N16. Đối chiếu Gerber ngày 06/10/2026.
 Chân ghi theo số chân module kèm tên GPIO.
 
 ## Nút bấm
