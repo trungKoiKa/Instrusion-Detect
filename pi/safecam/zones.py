@@ -7,7 +7,7 @@ from collections import deque
 # Kết luận của 1 cửa sổ
 ALERT = "alert" # đủ bằng chứng có người: K_min lần và tỷ lệ >= p
 SUSPECT = "suspect" # có thấy người nhưng chưa đủ bằng chứng
-EMPTY = "empty" # quan sát đủ ảnh, không thấy ia suốt T giây
+EMPTY = "empty" # quan sát đủ ảnh, không thấy ai suốt T giây
 UNKNOWN = "unknown" # quá ít ảnh trong cửa sổ, không được kết luận "vắng"
 
 def zone_of(cx, boundaries):
