@@ -42,6 +42,7 @@ const char *TOPIC_STATE = "safecam/cam01/state";
 const char *TOPIC_HB = "safecam/cam01/hb";
 const char *TOPIC_ACK = "safecam/alarm01/ack";
 const uint32_t RECONNECT_MS = 5000;  // thu ket noi lai broker moi 5s
+const uint32_t WIFI_RETRY_MS = 15000; // chua vao duoc WiFi sau 15 s thi goi lai WiFi.begin()
 const uint32_t HB_TIMEOUT_MS = 6000; // mat 3 nhip hb (2 s/nhip) thi coi la mat Pi
 const uint32_t ACK_RESEND_MS = 1000; // gui lai ACK moi 1 s toi khi Pi xac nhan
 const uint32_t DEBOUNCE_MS = 50;     // chong doi nut
@@ -335,6 +336,18 @@ void reportWifi()
     {
         lastWaitLogMs = now;
         Serial.printf("WiFi \"%s\": %s (ma %d)\n", WIFI_SSID, wifiStatusName(st), (int)st);
+    }
+    // Chua vao duoc WiFi sau 15 s thi ngat va goi lai WiFi.begin() (router giu ket noi cu,
+    // hotspot bat sau ESP32). Da vao duoc thi dat lai moc thoi gian
+    static uint32_t lastBeginMs = 0;
+    if (up)
+        lastBeginMs = now;
+    else if (now - lastBeginMs >= WIFI_RETRY_MS)
+    {
+        lastBeginMs = now;
+        Serial.println("WiFi chua vao duoc sau 15 s, thu ket noi lai");
+        WiFi.disconnect();
+        WiFi.begin(WIFI_SSID, WIFI_PASS);
     }
 }
 
