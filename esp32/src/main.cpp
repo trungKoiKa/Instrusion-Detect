@@ -294,20 +294,68 @@ void sendAcks()
     Serial.printf("Gui ACK: %s\n", buf);
 }
 
-// In 1 lan moi khi WiFi doi trang thai
+// Ten trang thai WiFi de doc log (WiFi.status())
+const char *wifiStatusName(wl_status_t st)
+{
+    switch (st)
+    {
+    case WL_IDLE_STATUS:
+        return "dang ket noi";
+    case WL_NO_SSID_AVAIL:
+        return "khong thay mang (sai ten, mang 5 GHz hoac qua xa)";
+    case WL_CONNECT_FAILED:
+        return "ket noi that bai (thuong la sai mat khau)";
+    case WL_CONNECTION_LOST:
+        return "mat ket noi";
+    case WL_DISCONNECTED:
+        return "chua ket noi";
+    default:
+        return "khac";
+    }
+}
+
+// In 1 lan moi khi WiFi doi trang thai; chua vao duoc thi 5 s in ly do 1 lan
 void reportWifi()
 {
     static bool lastUp = false;
-    bool up = WiFi.status() == WL_CONNECTED;
+    static uint32_t lastWaitLogMs = 0;
+    wl_status_t st = WiFi.status();
+    bool up = st == WL_CONNECTED;
     if (up != lastUp)
     {
         if (up)
-            Serial.printf("WiFi OK, IP: %s\n",
-                          WiFi.localIP().toString().c_str());
+            Serial.printf("WiFi OK, IP: %s, song %d dBm, kenh %d\n",
+                          WiFi.localIP().toString().c_str(), WiFi.RSSI(), WiFi.channel());
         else
             Serial.println("Mat WiFi");
         lastUp = up;
     }
+    uint32_t now = millis();
+    if (!up && now - lastWaitLogMs >= 5000)
+    {
+        lastWaitLogMs = now;
+        Serial.printf("WiFi \"%s\": %s (ma %d)\n", WIFI_SSID, wifiStatusName(st), (int)st);
+    }
+}
+
+// Luc khoi dong: quet xem co thay mang trong secrets.h khong, in song va kenh
+void scanWifiOnce()
+{
+    int n = WiFi.scanNetworks();
+    bool found = false;
+    Serial.printf("Quet WiFi: thay %d mang\n", n);
+    for (int i = 0; i < n; i++)
+    {
+        if (WiFi.SSID(i) == WIFI_SSID)
+        {
+            found = true;
+            Serial.printf("  Thay \"%s\": song %d dBm, kenh %d\n",
+                          WIFI_SSID, WiFi.RSSI(i), WiFi.channel(i));
+        }
+    }
+    if (!found)
+        Serial.printf("  KHONG thay \"%s\" (sai ten, mang 5 GHz hoac qua xa)\n", WIFI_SSID);
+    WiFi.scanDelete();
 }
 
 // Goi moi vong loop: chua ket noi thi 5s thu 1 lan, khong chan
@@ -383,6 +431,7 @@ void setup()
 
     WiFi.mode(WIFI_STA);
     WiFi.setAutoReconnect(true); // router bat lai thi tu noi lai
+    scanWifiOnce();              // log chan doan: co thay mang trong secrets.h khong
     WiFi.begin(WIFI_SSID, WIFI_PASS);
 
     mqtt.setServer(MQTT_HOST, MQTT_PORT);
