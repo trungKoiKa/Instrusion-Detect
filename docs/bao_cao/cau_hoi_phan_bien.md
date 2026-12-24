@@ -380,7 +380,7 @@ Nhóm chưa xác định chắc nguyên nhân. Hai khả năng:
 
 Hiệu năng, độ trễ, chạy liên tục, 7 kịch bản sự cố và thử dịch vụ đều làm với mô hình gốc YOLO11n NCNN 320 px, cũng là cấu hình chính thức của hệ thống.
 
-Ngoại lệ, hỏi tới thì nói đúng: lần đầu thử rút dây WAN và phân quyền broker làm khi Pi đang chạy thử một mô hình tinh chỉnh. Phép thử đó chỉ kiểm tra đường đi của bản tin và quyền tài khoản, không phụ thuộc mô hình. Vì vậy câu "mọi phép đo đều dùng mô hình gốc" ở slide 3.1 nên hiểu là các phép đo có số liệu ở trên.
+Ngoại lệ, hỏi tới thì nói đúng: lần đầu thử rút dây WAN và phân quyền broker làm khi Pi đang chạy thử một mô hình tinh chỉnh. Phép thử đó chỉ kiểm tra đường đi của bản tin và quyền tài khoản, không phụ thuộc mô hình. Vì vậy khi nói "các phép đo dùng mô hình gốc" (slide 3.5) nên hiểu là các phép đo có số liệu ở trên.
 
 **4.5 Mỗi kịch bản sự cố chỉ thử một lần, có đủ tin cậy không?**
 
@@ -430,7 +430,7 @@ Trả lời trung thực: có một lần sau đợt thử dịch vụ. Watchdog
 
 Cả hệ thống ngừng, chưa có nguồn dự phòng; dùng thật nên thêm bộ lưu điện cho Pi, router và trạm. Có điện lại thì dịch vụ tự chạy, cảnh báo chưa xác nhận được khôi phục từ file trạng thái.
 
-**4.15 Đường cong precision–recall trên slide 3.3 là số đo thật hay hình minh họa?**
+**4.15 Đường cong precision–recall trên slide 3.2 là số đo thật hay hình minh họa?**
 
 Số đo thật: mô hình gốc YOLO11n trên tập val, IoU 0,5. Đường này chạy lại trên laptop, cho mAP50 = 0,852, còn Bảng 3.5 ghi 0,848. Lệch 0,004 do khác máy và phiên bản thư viện. Số chính thức là số trong quyển. Đây là tập val, không phải tập test.
 
@@ -494,7 +494,7 @@ Quyển chỉ nói "chi phí thấp", không có con số. Nhóm nên cộng s�
 - **Vì sao ảnh dùng CNN thay cho mạng nhiều lớp thường?** Mỗi nơ-ron chỉ nhìn một vùng nhỏ và cùng một bộ lọc dùng cho cả ảnh, nên ít tham số hơn nhiều và nhận ra đặc trưng ở mọi vị trí.
 - **YOLO gồm những phần nào?** Xương sống trích đặc trưng; cổ kết hợp đặc trưng nhiều độ phân giải; đầu dự đoán khung và lớp. YOLO11 không dùng hộp neo.
 - **F1 là gì?** Trung bình điều hòa của precision và recall: 2PR / (P + R). Chỉ cao khi cả hai cùng cao.
-- **Vì sao ma trận nhầm lẫn trên slide 3.2 không xét TN?** Trong phát hiện đối tượng, số vùng "không có người" gần như vô hạn nên không đếm được. Precision và recall đều không cần TN.
+- **Vì sao ma trận nhầm lẫn trên slide 3.1 không xét TN?** Trong phát hiện đối tượng, số vùng "không có người" gần như vô hạn nên không đếm được. Precision và recall đều không cần TN.
 - **Hàm mất mát của YOLO11 gồm gì?** (ngoài quyển) Ba phần: vị trí khung (box loss), phân loại (cls loss) và phân bố khoảng cách tới các cạnh khung (DFL). Quyển chỉ vẽ box loss.
 - **Bên gửi dùng QoS 1, bên nhận đăng ký QoS 0 thì sao?** Mức thực tế là mức nhỏ hơn, tức QoS 0. ACK của nhóm gửi QoS 0 nên phải gửi lặp.
 - **Keep-alive khác heartbeat của nhóm thế nào?** Keep-alive là của giao thức, giữa thiết bị và broker, chỉ biết kết nối còn hay mất. Heartbeat do vòng lặp xử lý ảnh gửi, nên phát hiện được cả khi kết nối còn mà chương trình đã treo.
@@ -546,5 +546,5 @@ Quyển đã nộp nên không sửa, chỉ cần biết trước để trả l�
 - **Bản cam đoan** ghi "ngày 16 tháng 11 năm 2026", trong khi Lời cảm ơn ghi 16 tháng 12: lỗi đánh máy, đúng là tháng 12.
 - **Mục 2.7.1, đoạn diode D1:** câu "dòng thuận tối đa khoảng 150 mA theo)" thiếu chữ "datasheet".
 - **Mục 3.3.1** ghi các phiên đều được vẽ khung nháp bằng mô hình gốc; thực tế phiên s05 (val) gán tay hoàn toàn. Mục 2.4.2 ghi chung là chụp bằng phím; xem câu 1.20.
-- **Slide 3.6** ghi "Cần đo thêm", **Bảng 3.11** ghi "chưa kết luận": cùng một ý.
+- **Slide 3.5** ghi "Cần đo thêm", **Bảng 3.11** ghi "chưa kết luận": cùng một ý.
 - **Bảng 2.15** ghi SW2, SW3 là dự phòng, trong khi tên đường mạch trên bo dự kiến cho bốn chức năng: firmware hiện chỉ dùng SW1 và SW4 (câu 3.12).
