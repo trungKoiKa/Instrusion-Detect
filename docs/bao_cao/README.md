@@ -6,7 +6,7 @@
 - `hinh/`: ảnh gốc các hình trong quyển (đã chèn sẵn vào file Word), dùng lại khi làm slide.
 - `slide/slide_bao_ve.pptx` (và bản PDF): slide bảo vệ, bản ngày 24/12 do Trung Anh sắp lại thứ tự, 22 slide; Thăng nói slide 1–9, Trung Anh nói slide 10–22; Notes có lời người nói. Các bản cũ xem trong lịch sử git.
 - `slide/kich_ban_thuyet_trinh.pdf`: kịch bản nói theo thứ tự slide mới, ước tính 13 phút 20 giây (giới hạn 15 phút); có câu cần thuộc, cách phát âm, slide trọng tâm.
-- `slide/cau_hoi_phan_bien.pdf`: 30 câu hỏi dễ bị hỏi nhất kèm gợi ý trả lời, người trả lời và bảng kiến thức nền. Bản đầy đủ 87 câu (`cau_hoi_phan_bien.md`) xem trong lịch sử git, commit `67ab550`.
+- `slide/cau_hoi_phan_bien.pdf`: 34 câu hỏi dễ bị hỏi nhất, có gạch chân chỗ cần nhớ, kèm gợi ý trả lời, người trả lời và bảng kiến thức nền. Bản đầy đủ 87 câu (`cau_hoi_phan_bien.md`) xem trong lịch sử git, commit `67ab550`.
 
 Các bản nháp Markdown và Word từng chương trước đây đã bỏ (09/12) vì không còn cập nhật theo bản chính. Bản cũ `word/quyen_bao_cao.docx` và `quyen_bao_cao.pdf` bỏ ngày 15/12, thay bằng file nộp ở trên. Xem lại trong lịch sử git nếu cần.
 
