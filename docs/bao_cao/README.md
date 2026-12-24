@@ -6,7 +6,7 @@
 - `hinh/`: ảnh gốc các hình trong quyển (đã chèn sẵn vào file Word), dùng lại khi làm slide.
 - `slide/slide_bao_ve_v2.pptx` (và bản PDF): slide bảo vệ làm lại ngày 22/12, 23 slide, đánh số mục 1.1–4, ít chữ, có trang nội dung, tài liệu tham khảo và cảm ơn; phần Notes có lời người nói. Bản slide ngày 20/12 đã xóa, xem lại trong lịch sử git.
 - `slide/kich_ban_thuyet_trinh.docx` (và bản PDF): kịch bản nói cho slide v2, tối đa 15 phút (ước tính khoảng 13 phút 15 giây). Thăng nói slide 1–13, Trung Anh nói slide 14–23; có câu cần thuộc, cách phát âm, slide trọng tâm và slide nói nhanh. Lời nói này đã chép vào Notes của slide v2.
-- `cau_hoi_phan_bien.md` (bản in: `slide/cau_hoi_phan_bien.pdf`, sửa file `.md` thì xuất lại PDF): câu hỏi hội đồng có thể hỏi kèm gợi ý trả lời, bảng hoặc hình trong quyển và người trả lời; câu đánh dấu (★) tập trước. Cuối file có danh sách chỗ nên sửa trong file Word trước khi in.
+- `cau_hoi_phan_bien.md` (bản in: `slide/cau_hoi_phan_bien.pdf`, sửa file `.md` thì xuất lại PDF): câu hỏi hội đồng có thể hỏi kèm gợi ý trả lời, bảng hoặc hình trong quyển và người trả lời; câu đánh dấu (★) tập trước. Bản 24/12 có 87 câu cùng phần kiến thức nền, theo quyển bản nộp và slide v2; cuối file có danh sách chỗ trong quyển dễ bị hỏi lại.
 
 Các bản nháp Markdown và Word từng chương trước đây đã bỏ (09/12) vì không còn cập nhật theo bản chính. Bản cũ `word/quyen_bao_cao.docx` và `quyen_bao_cao.pdf` bỏ ngày 15/12, thay bằng file nộp ở trên. Xem lại trong lịch sử git nếu cần.
 
