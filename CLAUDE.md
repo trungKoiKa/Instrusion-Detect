@@ -4,6 +4,7 @@
 Những gì đã trao đổi và lý do các quyết định: @docs/tom_tat_trao_doi.md
 
 ## Dự án
+- **Trạng thái: đã bảo vệ xong (12/2026), dự án đã chốt.** Không sửa quyển, slide nếu Trung Anh không yêu cầu. Tổng kết: `README.md`.
 - Đồ án tốt nghiệp PTIT, nhóm 2 người: Hoàng Trung Anh (phía Pi, mô hình, dữ liệu), Nguyễn Nhật Thăng (ESP32, giám sát camera, broker, watchdog).
 - Raspberry Pi 4 + webcam Logitech C270 (USB) chạy YOLO11n NCNN, ảnh 320 px, chỉ lớp người. Pi gửi cảnh báo qua MQTT (Mosquitto chạy trên Pi) tới ESP32 bật đèn, còi, nhận nút xác nhận (ACK). Chạy trong WiFi nội bộ, không cần Internet.
 - Hạn nộp quyển **16/12/2026** (dời từ 06/12, cập nhật 05/12). Mốc: 03/11 YOLO chạy trên Pi; 10/11 lõi đầu-cuối; 17/11 fine-tune lần đầu; 24/11 số liệu chương 3; 01/12 hoàn thiện báo cáo.

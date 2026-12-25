@@ -1,6 +1,8 @@
 # SafeCam: hệ thống phát hiện người xâm nhập khu cấm
 
-Đồ án tốt nghiệp PTIT, Nhóm 17. Camera USB quan sát một khu vực; Raspberry Pi 4 chạy YOLO11n để phát hiện người trong khu cấm, rồi gửi cảnh báo qua MQTT tới trạm ESP32 có đèn, còi và nút xác nhận. Toàn bộ hệ thống chạy trong mạng WiFi nội bộ, không cần Internet.
+**Đồ án tốt nghiệp PTIT, Nhóm 17: đã bảo vệ xong, tháng 12/2026.** Tên đề tài: *Thiết kế hệ thống giám sát phát hiện người xâm nhập và cảnh báo ứng dụng học sâu trên nền tảng Raspberry Pi và ESP32*.
+
+Camera USB quan sát một khu vực; Raspberry Pi 4 chạy YOLO11n để phát hiện người trong khu cấm, rồi gửi cảnh báo qua MQTT tới trạm ESP32 có đèn, còi và nút xác nhận. Toàn bộ hệ thống chạy trong mạng WiFi nội bộ, không cần Internet.
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Raspberry Pi 4](https://img.shields.io/badge/Raspberry%20Pi-4-A22846?logo=raspberrypi&logoColor=white)
@@ -8,8 +10,11 @@
 ![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?logo=eclipsemosquitto&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-PlatformIO-E7352C?logo=espressif&logoColor=white)
 
+![Sơ đồ thiết lập: camera và Pi trong phòng, trạm ESP32 ở bàn người trực](docs/bao_cao/hinh/h3_1_thiet_lap.png)
+
 ## Mục lục
 
+- [Tổng kết dự án](#tổng-kết-dự-án)
 - [Tính năng](#tính-năng)
 - [Kiến trúc](#kiến-trúc)
 - [Kết quả đo](#kết-quả-đo)
@@ -21,10 +26,34 @@
 - [Bản tin MQTT](#bản-tin-mqtt)
 - [Dữ liệu và huấn luyện](#dữ-liệu-và-huấn-luyện)
 - [Kiểm thử](#kiểm-thử)
+- [Xử lý sự cố khi chạy](#xử-lý-sự-cố-khi-chạy)
 - [Hạn chế đã biết](#hạn-chế-đã-biết)
+- [Hướng phát triển](#hướng-phát-triển)
 - [Tài liệu](#tài-liệu)
 - [Nhóm thực hiện](#nhóm-thực-hiện)
 - [Quy ước đóng góp](#quy-ước-đóng-góp)
+
+## Tổng kết dự án
+
+Hệ thống chạy đầu cuối trên phần cứng thật: camera → YOLO trên Pi → MQTT → đèn, còi ESP32 → nút xác nhận.
+
+| Loại | Yêu cầu | Đánh giá |
+| --- | --- | --- |
+| Chức năng | Phát hiện người ngay trên Raspberry Pi | Đạt |
+| Chức năng | Báo động xâm nhập theo khu cấm | Đạt |
+| Chức năng | Giám sát camera (mất hình, bị che) | Đạt |
+| Chức năng | Cảnh báo và xác nhận tại trạm ESP32 | Đạt |
+| Phi chức năng | Hiệu năng trên Raspberry Pi | Đạt, 7,47 ảnh/giây |
+| Phi chức năng | Hoạt động ổn định khi có sự cố | Đạt, mỗi kịch bản mới thử một lần (K7 hai lần) |
+| Phi chức năng | Cảnh báo nhanh và ít báo nhầm | Độ trễ chưa kết luận (7/8 lượt dưới 2 s); 0 báo động giả trong 6,4 giờ |
+| Phi chức năng | Tinh chỉnh mô hình | **Chưa đạt**, hệ thống dùng mô hình gốc |
+
+**Bài học rút ra:**
+
+- Kết quả tốt trên tập val chưa đủ. Ở vòng cuối, cả 3 seed đều hơn mô hình gốc trên val nhưng trung bình lại thua trên test.
+- Phải viết luật chọn mô hình trước khi xem test và xét nhiều seed; chọn seed tốt nhất dễ chọn trúng may mắn.
+- "Không nhìn thấy" khác "không có người": tách trạng thái xâm nhập và quan sát để sự cố này không xóa mất sự cố kia.
+- Phần lớn độ trễ đến từ cửa sổ chống báo nhầm, không phải từ tốc độ YOLO.
 
 ## Tính năng
 
@@ -97,7 +126,7 @@ flowchart LR
 | Phân quyền broker | Không tài khoản bị từ chối; ESP32 không ghi được `state`, Pi không ghi được `ack` | [docs/do_dac/mang_noi_bo_broker.md](docs/do_dac/mang_noi_bo_broker.md) |
 | Fine-tune vòng 1–4 (tập test) | Không vượt mô hình gốc | [docs/do_dac/mo_hinh_test.md](docs/do_dac/mo_hinh_test.md), [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
 | Fine-tune vòng 5 (test s16, 261 người) | Trung bình 3 seed: recall 0,842 so với 0,828 của gốc nhưng mAP50 thấp hơn gốc 0,055, không đạt luật viết trước | [docs/do_dac/mo_hinh_vong2_5.md](docs/do_dac/mo_hinh_vong2_5.md) |
-| Fine-tune vòng 6, vòng cuối (test s17 + s20, 425 người; mô hình khóa bằng SHA256 trước khi chụp test) | Trung bình 3 seed: recall 0,700 so với 0,791 của gốc, mAP50 0,691 so với 0,847 | dòng 14/12 trong [docs/tom_tat_trao_doi.md](docs/tom_tat_trao_doi.md) |
+| Fine-tune vòng 6, vòng cuối (test s17 + s20, 425 người; mô hình khóa bằng SHA256 trước khi chụp test) | Trung bình 3 seed: recall 0,701 so với 0,791 của gốc, mAP50 0,691 so với 0,847 | dòng 14/12 trong [docs/tom_tat_trao_doi.md](docs/tom_tat_trao_doi.md) |
 
 Kết luận về fine-tune (yêu cầu tinh chỉnh mô hình): **chưa đạt**. Không vòng nào vượt mô hình gốc theo luật viết trước (trung bình 3 seed); các seed cho kết quả rất khác nhau trên phiên mới. Hệ thống dùng **mô hình gốc** `yolo11n_ncnn_model` làm cấu hình chính thức (Pi quay về mô hình gốc từ 14/12). Quyển báo cáo chỉ trình bày vòng 6; ghi chép vòng 1–5 vẫn giữ trong `docs/`.
 
@@ -110,7 +139,7 @@ Kết luận về fine-tune (yêu cầu tinh chỉnh mô hình): **chưa đạt*
 | Router WiFi hoặc hotspot (2,4 GHz) | Nối Pi và ESP32 vào cùng một mạng, không cần Internet |
 | Bo tự thiết kế, module ESP-32S | 3 đèn (đỏ, vàng, xanh lá), còi qua transistor, 4 nút (SW1, SW4 là nút xác nhận), màn hình OLED SH1106 1,3 inch |
 
-Chân đèn, nút, còi của bo ESP32: [hardware/sododaunoi_d.md](hardware/sododaunoi_d.md). File Gerber và sơ đồ nguyên lý: `hardware/PCB_Layout/`.
+Chân đèn, nút, còi của bo ESP32: [hardware/sododaunoi_d.md](hardware/sododaunoi_d.md). File Gerber và sơ đồ nguyên lý: `hardware/PCB_Layout/`. File in 3D hộp trạm cảnh báo và hộp Pi: `hardware/hop_3d/v4/`.
 
 ## Cấu trúc thư mục
 
@@ -124,8 +153,8 @@ Chân đèn, nút, còi của bo ESP32: [hardware/sododaunoi_d.md](hardware/sodo
 ├── config/              Cấu hình YAML: camera, khu, phát hiện, MQTT, quan sát, stream
 ├── deploy/              Dịch vụ systemd, cấu hình Mosquitto và ACL
 ├── tools/               Script phụ: chụp ảnh thu dữ liệu, gộp dataset, đo hiệu năng
-├── ml/                  Hướng dẫn huấn luyện trên Google Colab
-├── hardware/            Sơ đồ đấu nối, Gerber, sơ đồ nguyên lý bo ESP32
+├── ml/                  Các vòng huấn luyện, cách chia tập và train
+├── hardware/            Sơ đồ đấu nối, Gerber, sơ đồ nguyên lý bo ESP32, file in 3D hộp
 ├── docs/                Đề xuất, bản tin MQTT, kịch bản sự cố, số đo, quyển báo cáo và slide
 ├── data/                Ảnh, dataset, mô hình, log, state.json (không lên git)
 ├── .env.example         Mẫu file mật khẩu MQTT của Pi
@@ -253,6 +282,17 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 
 **Kịch bản sự cố trên phần cứng thật**: các bước thử và bảng kết quả trong [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md).
 
+## Xử lý sự cố khi chạy
+
+| Hiện tượng | Cách kiểm tra và xử lý |
+| --- | --- |
+| `safecam` chết ngay khi khởi động, `signal=SEGV` | Thử nạp từng thư viện: `python -X faulthandler -c "import torch"`. Gặp ngày 25/12/2026: `torch` không nạp được, cùng lúc `dmesg` báo `EXT4-fs error`, nghi thẻ nhớ hỏng (chưa xác nhận). Sao lưu `.env` và `/etc/mosquitto` trước, sửa hoặc thay thẻ, rồi mới cài lại `torch` |
+| ESP32 đỏ vàng xen kẽ | Mất tín hiệu từ Pi: xem `systemctl status safecam`, Pi và ESP32 có cùng mạng không, IP của Pi có khớp `secrets.h` không |
+| Đổi router hoặc hotspot | IP của Pi có thể đổi: sửa `secrets.h` rồi nạp lại ESP32, hoặc đặt IP cố định cho Pi |
+| Vừa bật Pi chưa thấy canh gác | Chờ 65–90 giây để nạp thư viện từ thẻ nhớ |
+
+Tắt Pi bằng `sudo poweroff` rồi mới rút điện, để tránh hỏng hệ thống file trên thẻ nhớ.
+
 ## Hạn chế đã biết
 
 - Mỗi dải dọc ứng với một hướng nhìn từ camera, không phải một ô cố định trên sàn.
@@ -265,6 +305,14 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 - Luồng hình không có mật khẩu và MQTT chưa mã hóa TLS, chỉ dùng trong mạng nội bộ có mật khẩu WiFi.
 - Pi không có RTC: khởi động khi chưa có Internet thì giờ trong log có thể sai.
 
+## Hướng phát triển
+
+- Đo độ trễ ít nhất 59 lượt tới lúc còi kêu; thử mỗi kịch bản sự cố nhiều lần; chạy liên tục 24 giờ dưới dạng dịch vụ.
+- Thu thêm dữ liệu nhiều ngày, nhiều người, nhiều phòng; gán tay hoàn toàn tập test; chỉ thay mô hình gốc khi mô hình mới vượt trên nhiều phiên test.
+- Chọn tham số cửa sổ trên dữ liệu ghi tại nơi lắp đặt.
+- Lưu ảnh bằng chứng, canh gác theo lịch, mã hóa MQTT bằng TLS, đặt mật khẩu cho luồng hình.
+- Lắp camera nhìn chéo xuống sàn để dùng khu cấm dạng đa giác.
+
 ## Tài liệu
 
 | Tài liệu | Nội dung |
@@ -274,7 +322,7 @@ Test dùng khung giả và thời gian giả, phủ các module `zones`, `intrus
 | [docs/mqtt.md](docs/mqtt.md) | Bản tin MQTT, bảng đèn còi, chức năng nút |
 | [docs/kich_ban_su_co.md](docs/kich_ban_su_co.md) | 7 kịch bản sự cố và kết quả thử |
 | [docs/do_dac/](docs/do_dac/) | Số đo: độ trễ, chạy nền, FPS khi bật stream, dịch vụ, mạng nội bộ và phân quyền broker, mô hình trên tập test (vòng 1–5; vòng 6 ghi trong `tom_tat_trao_doi.md`) |
-| [docs/bao_cao/](docs/bao_cao/) | Quyển báo cáo: bản chính `word/do_an_tot_nghiep_nhom_17_(2).docx` (bản nộp), ảnh gốc các hình trong `hinh/`, slide bảo vệ, câu hỏi phản biện |
+| [docs/bao_cao/](docs/bao_cao/) | Quyển báo cáo: bản chính `word/do_an_tot_nghiep_nhom_17_(2).docx` (bản nộp), ảnh gốc các hình trong `hinh/`, [slide bảo vệ](docs/bao_cao/slide/slide_bao_ve.pdf), kịch bản thuyết trình, câu hỏi phản biện |
 
 ## Nhóm thực hiện
 
